@@ -185,5 +185,23 @@
         "left": "+1.0% Critical Strike Chance"
       }
     ]
+  },
+  "itemIcons": {
+    "12927": "inv_shoulder_10",
+    "13340": "inv_misc_cape_20",
+    "13965": "inv_misc_armorkit_09",
+    "19107": "inv_weapon_crossbow_07",
+    "19325": "inv_jewelry_ring_35",
+    "22321": "inv_misc_gem_bloodstone_01",
+    "22340": "inv_jewelry_necklace_04",
+    "226881": "inv_boots_plate_07",
+    "226883": "inv_gauntlets_10",
+    "226885": "inv_bracer_17",
+    "226888": "inv_belt_28",
+    "252483": "inv_chest_leather_08",
+    "252605": "inv_helmet_09",
+    "272408": "inv_jewelry_ring_01",
+    "278553": "inv_pant_mail_raidshamanhyjalc60_d_01",
+    "279910": "inv_spear_04"
   }
 }
