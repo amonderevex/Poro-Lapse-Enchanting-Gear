@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101614">
-<meta name="description" content="Poro Lapse — browse learned enchanting recipes and equipped gear in WoW Forever.">
-<title>Poro Lapse | Forever Enchanting</title>
+<meta name="description" content="Poro Lapse Gear and Enchants — WoW Forever enchanting catalog, class and spec enchant recommendations, character gear and stats. Alliance, NA PvE.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://amonderevex.github.io/Poro-Lapse-Enchanting-Gear/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Poro Lapse Gear and Enchants | WoW Forever">
+<meta property="og:description" content="Browse Poro's learned enchants, class and spec recommendations, Hunter gear and stats on WoW Forever.">
+<meta property="og:url" content="https://amonderevex.github.io/Poro-Lapse-Enchanting-Gear/">
+<title>Poro Lapse Gear and Enchants | WoW Forever</title>
 <link rel="preconnect" href="https://wow.zamimg.com" crossorigin>
 <link rel="dns-prefetch" href="https://wow.zamimg.com">
 <style>
@@ -123,17 +129,17 @@ select{min-width:178px}
 .tooltip-head{display:flex;align-items:center;gap:11px;margin-bottom:9px}
 .tooltip-icon{width:51px;height:51px;padding:2px}
 .tooltip-heading{flex:1;min-width:0}
-.item-tooltip h3{font:600 21px/1.18 Georgia,serif;color:var(--rarityText);margin:0 0 4px;overflow-wrap:anywhere}
+.item-tooltip h3{font:700 21px/1.18 Georgia,serif;color:var(--rarityText);margin:0 0 4px;overflow-wrap:anywhere}
 .tooltip-meta{font-size:12px;color:#d4ddd2;line-height:1.3}
 .tooltip-binding{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 9px;font-size:11px;color:#d4ddd2;margin:3px 0 4px}
 .tooltip-section{border-top:1px solid color-mix(in srgb,var(--rarity) 45%,#544a3f);margin-top:10px;padding-top:8px}
 .tooltip-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:3px 0;color:#f3f4ef;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
 .tooltip-line>span{min-width:0}.tooltip-line>span:last-child{text-align:right}.tooltip-line>span:only-child{text-align:left}
-.tooltip-base .tooltip-line{font-weight:525}
-.tooltip-line.dps{font:600 20px/1.3 Georgia,serif;color:#fcf4dc;margin:1px 0 5px}
-.tooltip-line.effect,.tooltip-enchant{color:#98f19a;font-weight:525}
+.tooltip-base .tooltip-line{font-weight:600}
+.tooltip-line.dps{font:700 20px/1.3 Georgia,serif;color:#fcf4dc;margin:1px 0 5px}
+.tooltip-line.effect,.tooltip-enchant{color:#a0f4a0;font-weight:600}
 .tooltip-line.enchant-line{color:#b3ff86}
-.tooltip-line.enchant-line{font-weight:600}
+.tooltip-line.enchant-line{font-weight:700}
 .tooltip-line.enchant-line>span::before{content:"✦ ";color:#b3ff86}
 .tooltip-footer .tooltip-line{font-size:11px;color:#c9d2c8}
 .tooltip-set .tooltip-line{font-size:12px}
@@ -141,7 +147,7 @@ select{min-width:178px}
 .tooltip-set .tooltip-line.effect{color:#a4f59d}
 .tooltip-set .tooltip-line.inactive-set{color:#9ba8a0}
 .tooltip-note{font-size:11px;color:var(--muted);margin:8px 0 0}
-.recipe-tooltip .tooltip-section{color:#a9f5b0;font-size:14px;font-weight:500;line-height:1.5}
+.recipe-tooltip .tooltip-section{color:#a9f5b0;font-size:14px;font-weight:600;line-height:1.5}
 .meta{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:30px;padding-top:15px;color:var(--muted);font-size:12px}
 .hidden{display:none!important}
 .alert{border:1px solid #725b48;background:#332a20;color:#e5cfb2;padding:12px 15px;margin:16px 0;border-radius:7px}
@@ -187,6 +193,17 @@ select{min-width:178px}
 .suggestion-chevron{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
 .suggestion-toggle[aria-expanded=true] .suggestion-chevron{transform:rotate(225deg);margin-top:4px}
 .suggestion-info{justify-content:flex-start}
+
+.class-filter{grid-column:1/-1}
+.class-picker{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.class-option{--class-color:var(--sage);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;padding:11px 4px 9px;color:var(--class-color);background:var(--surface);border:1px solid var(--line);border-radius:7px;font-size:12px;font-weight:650}
+.class-option:hover{background:var(--surface-hover);border-color:var(--class-color)}
+.class-option[aria-pressed=true]{border-color:var(--class-color);background:color-mix(in srgb,var(--class-color) 11%,var(--surface));box-shadow:inset 0 -2px var(--class-color)}
+.class-option .class-icon{width:52px;height:52px;border:1px solid var(--class-color);border-radius:5px;--rarity:var(--class-color)}
+.spec-options .suggestion-option{white-space:normal;text-align:center}
+@media(max-width:850px){.class-picker{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:430px){.class-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.class-option .class-icon{width:45px;height:45px}}
+
 </style>
 </head>
 <body>
@@ -205,16 +222,15 @@ select{min-width:178px}
 </div>
 <section id="suggestedPanel" class="hidden" aria-labelledby="suggestionToggle">
  <div class="suggestion-controls">
-  <div class="suggestion-filter" role="group" aria-label="Select your role"><span class="suggestion-filter-label">Role</span><div class="suggestion-options">
-   <button class="suggestion-option" data-suggestion-role="physical" type="button" aria-pressed="true">Physical DPS</button><button class="suggestion-option" data-suggestion-role="caster" type="button" aria-pressed="false">Caster DPS</button><button class="suggestion-option" data-suggestion-role="tank" type="button" aria-pressed="false">Tank</button><button class="suggestion-option" data-suggestion-role="healer" type="button" aria-pressed="false">Healer</button>
-  </div></div>
+  <div class="suggestion-filter class-filter" role="group" aria-label="Select your class"><span class="suggestion-filter-label">Class</span><div id="classPicker" class="class-picker"></div></div>
+  <div class="suggestion-filter" role="group" aria-label="Select your specialization"><span class="suggestion-filter-label">Specialization</span><div id="specPicker" class="suggestion-options spec-options"></div></div>
   <div class="suggestion-filter" role="group" aria-label="Character level"><span class="suggestion-filter-label">Character level</span><div class="suggestion-options">
    <button class="suggestion-option suggestion-level" type="button" data-suggestion-tier="early" aria-pressed="false">1–30<small>Budget</small></button><button class="suggestion-option suggestion-level" type="button" data-suggestion-tier="mid" aria-pressed="false">31–50<small>Midrange</small></button><button class="suggestion-option suggestion-level" type="button" data-suggestion-tier="end" aria-pressed="true">51–60<small>Endgame / BiS</small></button>
   </div></div>
  </div>
  <div class="suggestion-info"><p id="suggestionCount" class="sr-only" aria-live="polite"></p><p id="tierExplanation" class="fine"></p></div>
  <div id="suggestions" class="suggested-list"></div>
- <p class="suggestion-disclaimer">Only enchants learned by Poro are shown. The level bands are suggested spending tiers, not enchant level requirements. Actual material prices fluctuate; BiS depends on class, spec and gear. For class-specific choices, see <a id="suggestionGuide" href="https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/enchants-consumables-pve-dps" target="_blank" rel="noopener noreferrer">example class guide</a>.</p>
+ <p class="suggestion-disclaimer">Only enchants learned by Poro are shown. The level bands are suggested spending tiers, not enchant level requirements. Actual material prices fluctuate; BiS depends on class, spec and gear. For more details, see the <a id="suggestionGuide" href="https://mobalytics.gg/wow-forever/guides/enchanting-profession-guide" target="_blank" rel="noopener noreferrer">enchanting guide</a>.</p>
 </section>
 <div class="catalog" id="recipes"></div>
 </section>
@@ -396,9 +412,8 @@ function renderGear(){
 // Curated by use case, then resolved against the current learned recipe export.
 // Each line has ordered alternatives; the first learned option is shown.
 // Level brackets describe sensible spending for a character, not recipe/item level restrictions.
-const roleNames={physical:"Physical DPS",caster:"Caster DPS",tank:"Tank",healer:"Healer"};
 const levelNames={early:"1–30",mid:"31–50",end:"51–60"};
-let suggestionRole="physical",suggestionTier="end";
+let suggestionClass="hunter",suggestionSpec="ranged",suggestionTier="end";
 const pick=(slot,why,...options)=>({slot,why,options});
 const P=pick;
 const suggestions={
@@ -549,11 +564,89 @@ const suggestions={
   ]
  }
 };
+
+// Shared role templates are narrowed to class equipment and spec priorities.
+// Do not list shield enchants for classes that cannot use shields, or weapon
+// damage procs for ranged hunters and shapeshifted druids.
+const classProfiles={
+ druid:{name:"Druid",color:"#ff9a50",specs:{
+  balance:{label:"Balance",role:"caster",mode:"spell",note:"Spell power and intellect for Balance casting."},
+  cat:{label:"Feral · Cat",role:"physical",mode:"cat",note:"Agility, strength and Feral-specific weapon choices."},
+  bear:{label:"Feral · Bear",role:"tank",mode:"bear",note:"Armor, stamina and avoidance; no shield or conventional melee weapon procs."},
+  restoration:{label:"Restoration",role:"healer",mode:"hot",note:"Healing power, spirit and mana for heal-over-time spells."}}},
+ hunter:{name:"Hunter",color:"#abd473",specs:{
+  ranged:{label:"Beast Mastery / Marksmanship",role:"physical",mode:"ranged",note:"Agility and ranged damage stats; melee weapon damage does not improve ranged shots."},
+  survival:{label:"Survival",role:"physical",mode:"agility",note:"Agility and melee weapon options for Survival; choose according to your weapon setup."}}},
+ mage:{name:"Mage",color:"#75cff6",specs:{
+  all:{label:"Arcane / Fire / Frost",role:"caster",mode:"direct",note:"Spell power, intellect and direct-spell throughput."}}},
+ paladin:{name:"Paladin",color:"#f6a0cf",specs:{
+  holy:{label:"Holy",role:"healer",mode:"holyPaladin",note:"Intellect, healing throughput and direct-heal crit; shield or off-hand as equipped."},
+  protection:{label:"Protection",role:"tank",mode:"protPaladin",note:"Stamina, mitigation and spell power for threat."},
+  retribution:{label:"Retribution",role:"physical",mode:"ret",note:"Strength, two-handed damage and spell-power alternatives for hybrid damage."}}},
+ priest:{name:"Priest",color:"#eeeeee",specs:{
+  healing:{label:"Discipline / Holy",role:"healer",mode:"priestHeal",note:"Healing power, spirit and intellect for healing and mana sustain."},
+  shadow:{label:"Shadow",role:"caster",mode:"dot",note:"Spell power and mana sustain; prioritize sustained shadow damage over direct-spell crit procs."}}},
+ rogue:{name:"Rogue",color:"#fff08a",specs:{
+  all:{label:"Assassination / Combat / Subtlety",role:"physical",mode:"rogue",note:"Agility and one-handed melee damage; weapon choice and poisons affect the best enchant."}}},
+ shaman:{name:"Shaman",color:"#69adfa",specs:{
+  elemental:{label:"Elemental",role:"caster",mode:"direct",note:"Spell power and direct-spell throughput for lightning and shocks."},
+  enhancement:{label:"Enhancement",role:"physical",mode:"enhance",note:"Melee damage, strength and agility, with spell-power alternatives for hybrid builds."},
+  restoration:{label:"Restoration",role:"healer",mode:"shamanHeal",note:"Healing power, intellect and direct-heal throughput; shield or off-hand as equipped."}}},
+ warlock:{name:"Warlock",color:"#b6a0e7",specs:{
+  affliction:{label:"Affliction",role:"caster",mode:"affliction",note:"Spell power and health sustain for damage-over-time spells."},
+  direct:{label:"Demonology / Destruction",role:"caster",mode:"lockDirect",note:"Spell power and direct-spell damage; Life Tap reduces reliance on spirit procs."}}},
+ warrior:{name:"Warrior",color:"#d6b286",specs:{
+  damage:{label:"Arms / Fury",role:"physical",mode:"strength",note:"Strength and weapon damage; use the weapon option appropriate to your build."},
+  protection:{label:"Protection",role:"tank",mode:"warriorTank",note:"Defense, stamina, armor and one-handed threat."}}}
+};
+const oldRoleLinks={physical:["hunter","ranged"],caster:["mage","all"],tank:["warrior","protection"],healer:["priest","healing"]};
+const currentProfile=()=>classProfiles[suggestionClass].specs[suggestionSpec];
+function classRules(classKey,specKey,tier){
+ const profile=classProfiles[classKey]?.specs[specKey];if(!profile)return [];
+ const mode=profile.mode, role=profile.role;
+ let rows=(suggestions[role]?.[tier]||[]).slice();
+ const omit=(fn)=>{rows=rows.filter(e=>!fn(e))}, starts=(e,name)=>e.options[0]?.[0]===name, slot=(e,...keys)=>keys.includes(e.slot);
+ const strength=e=>/^Strength builds$/.test(e.why), agility=e=>/^Agility builds$/.test(e.why), move=e=>/Movement utility|Positioning and movement/.test(e.why);
+ const impact=e=>e.slot==="2H Weapon"&&e.options[0][0].includes("Impact");
+ const agi2h=e=>starts(e,"2H Weapon - Agility");
+ const spirit=e=>/Spirit-based mana|spirit-based mana|Mana regeneration|Spirit-based regen/.test(e.why);
+ const revelation=e=>starts(e,"Weapon - Revelation"), insight=e=>starts(e,"Weapon - Insight");
+ const add=(...entries)=>rows.push(...entries);
+ if(role==="physical"){
+  if(["ranged","agility","rogue","cat"].includes(mode))omit(strength);
+  if(["strength","ret"].includes(mode))omit(e=>agility(e)&&["Bracer","Gloves","Necklace"].includes(e.slot));
+  if(mode==="ranged"){omit(e=>slot(e,"Weapon")||impact(e)||move(e));if(tier==="end")add(P("Weapon","One-handed stat sticks, if dual wielding",["Weapon - Agility","+15 agility"]));}
+  if(mode==="rogue")omit(e=>slot(e,"2H Weapon"));
+  if(mode==="cat"){omit(e=>slot(e,"Weapon")||move(e));if(tier==="end")add(P("Bracer","Strength alternative for attack power",["Bracer - Superior Strength","Superior strength"],["Bracer - Greater Strength","+7 strength"]));}
+  if(["strength","ret"].includes(mode))omit(agi2h);
+  if(mode==="ret"){omit(move);if(tier==="end")add(P("2H Weapon","Spell-heavy Retribution alternative",["2H Weapon - Spellblasting","+65 spell power"],["2H Weapon - Mighty Spell Power","+55 spell power"]),P("Bracer","Spell-heavy hybrid alternative",["Bracer - Greater Spellpower","+16 spell power"]));}
+  if(mode==="enhance"&&tier==="end")add(P("Bracer","Spell-heavy hybrid alternative",["Bracer - Greater Spellpower","+16 spell power"]));
+  if(mode==="rogue"&&tier==="end"){omit(e=>/Melee proc \/ strength builds/.test(e.why));add(P("Weapon","Melee proc alternative",["Weapon - Crusader","Strength proc"],["Weapon - Fiery Weapon","Fire damage proc"]));}
+ }
+ if(role==="caster"){
+  if(["dot","affliction","spell"].includes(mode))omit(revelation);
+  if(["affliction","lockDirect"].includes(mode)){omit(e=>insight(e)||spirit(e));if(tier==="early")add(P("Bracer","Life Tap health buffer",["Bracer - Minor Stamina","+3 stamina"]));if(tier==="mid")add(P("Chest","Life Tap health buffer",["Chest - Greater Stamina","+6 stamina"]));if(tier==="end")add(P("Weapon","One-handed spell-power option",["Weapon - Spell Power","Spell power"]),P("Chest","Health pool alternative",["Chest - Major Stamina","Major stamina"],["Chest - Superior Stamina","+8 stamina"]));}
+  if(mode==="dot"&&tier==="end")add(P("Weapon","One-handed spell power",["Weapon - Spell Power","Spell power"],["Weapon - Insight","Spirit proc"]));
+ }
+ if(role==="tank"){
+  if(mode==="bear"){omit(e=>slot(e,"Shield","Weapon")||move(e));if(tier==="end")add(P("2H Weapon","Feral stat stick",["2H Weapon - Agility","+25 agility"]));}
+  if(mode==="protPaladin"){omit(e=>slot(e,"Weapon")||move(e)||/Agility-based tanks/.test(e.why));if(tier==="mid")add(P("Weapon","Mana sustain for tanking",["Weapon - Insight","Spirit proc"]));if(tier==="end")add(P("Weapon","Spell power / mana for threat",["Weapon - Spell Power","Spell power"],["Weapon - Revelation","Critical strike proc"],["Weapon - Insight","Spirit proc"]),P("Necklace","Spell-based threat",["Necklace - Spell Power","+6 spell power"]),P("Bracer","Spell-based threat",["Bracer - Greater Spellpower","+16 spell power"]));}
+  if(mode==="warriorTank")omit(e=>/Agility-based tanks/.test(e.why));
+ }
+ if(role==="healer"){
+  if(["hot","priestHeal"].includes(mode))omit(e=>slot(e,"Shield"));
+  if(mode==="hot")omit(revelation);
+  if(mode==="holyPaladin"){omit(e=>slot(e,"2H Weapon")||spirit(e)||insight(e)||slot(e,"Shield"));add(P("Shield","Health buffer",...(tier==="early"?[["Shield - Minor Stamina","+3 stamina"]]:tier==="mid"?[["Shield - Lesser Stamina","+5 stamina"]]:[["Shield - Greater Stamina","Greater stamina"],["Shield - Lesser Stamina","+5 stamina"]])));}
+  if(mode==="shamanHeal"){omit(e=>spirit(e)||insight(e)||slot(e,"Shield"));add(P("Shield","Health buffer",...(tier==="early"?[["Shield - Minor Stamina","+3 stamina"]]:tier==="mid"?[["Shield - Lesser Stamina","+5 stamina"]]:[["Shield - Greater Stamina","Greater stamina"],["Shield - Lesser Stamina","+5 stamina"]])));}
+ }
+ return rows;
+}
+
 const normalizeRecipeName=n=>String(n||"").toLowerCase().replace(/^enchant\s+/,"").replace(/\s+/g," ").replace(/spellpower/g,"spell power").trim();
-function resolveSuggestions(role,tier,recipes){
+function resolveSuggestions(classKey,specKey,tier,recipes){
  const known=new Map(recipes.filter(r=>r.isEnchant||/^enchant\b/i.test(r.name)).map(r=>[normalizeRecipeName(r.name),r]));
  const chosen=new Map(),groups=new Map();
- for(const entry of suggestions[role]?.[tier]||[]){
+ for(const entry of classRules(classKey,specKey,tier)){
   for(const [name,effect] of entry.options){
    const recipe=known.get(normalizeRecipeName(name));if(!recipe)continue;
    // Merge reasons if the same learned fallback serves more than one use.
@@ -564,23 +657,39 @@ function resolveSuggestions(role,tier,recipes){
  }
  return {groups,count:chosen.size}
 }
+let previousClass=null;
 function updateSuggestionControls(){
- for(const b of document.querySelectorAll("[data-suggestion-role]"))b.setAttribute("aria-pressed",b.dataset.suggestionRole===suggestionRole);
+ const classPicker=$("classPicker"), specPicker=$("specPicker");
+ if(!classPicker.children.length){
+  for(const [key,c] of Object.entries(classProfiles)){
+   const b=el("button","class-option");b.type="button";b.setAttribute("aria-label",c.name);b.setAttribute("data-class",key);
+   b.style.setProperty("--class-color",c.color);b.append(iconTile("classicon_"+key,c.name,"class-icon"),el("span","",c.name));
+   b.onclick=()=>{suggestionClass=key;suggestionSpec=Object.keys(c.specs)[0];renderSuggestions();syncSuggestedHash()};classPicker.append(b)
+  }
+ }
+ for(const b of classPicker.children)b.setAttribute("aria-pressed",b.getAttribute("data-class")===suggestionClass);
+ if(previousClass!==suggestionClass){
+  specPicker.replaceChildren();
+  for(const [key,profile] of Object.entries(classProfiles[suggestionClass].specs)){
+   const b=el("button","suggestion-option",profile.label);b.type="button";b.setAttribute("data-spec",key);b.onclick=()=>{suggestionSpec=key;renderSuggestions();syncSuggestedHash()};specPicker.append(b)
+  }
+  previousClass=suggestionClass;
+ }
+ for(const b of specPicker.children)b.setAttribute("aria-pressed",b.getAttribute("data-spec")===suggestionSpec);
  for(const b of document.querySelectorAll("[data-suggestion-tier]"))b.setAttribute("aria-pressed",b.dataset.suggestionTier===suggestionTier);
 }
 function renderSuggestions(){
  hideTooltip();updateSuggestionControls();
  const out=$("suggestions");out.replaceChildren();
- const {groups}=resolveSuggestions(suggestionRole,suggestionTier,data.recipes);
+ const {groups}=resolveSuggestions(suggestionClass,suggestionSpec,suggestionTier,data.recipes);
  const q=$("query").value.toLowerCase().trim(),filter=$("filter").value;
  for(const [slot,rows] of groups){
   const visible=rows.filter(e=>(!filter||category(e.recipe)===filter)&&[e.recipe.name,slot,e.effect,...e.why].join(" ").toLowerCase().includes(q));
   if(visible.length)groups.set(slot,visible);else groups.delete(slot)
  }
  const count=[...groups.values()].reduce((n,rows)=>n+rows.length,0);
- text($("suggestionCount"),count+" learned "+(count===1?"enchant":"enchants")+" · "+roleNames[suggestionRole]+" · Level "+levelNames[suggestionTier]);
- const guide=$("suggestionGuide");guide.href=suggestionTier!=="end"?"https://mobalytics.gg/wow-forever/guides/enchanting-profession-guide":{physical:"https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/enchants-consumables-pve-dps",caster:"https://www.wowhead.com/forever/guide/classes/mage/fire/enchants-consumables-pve-dps",tank:"https://www.wowhead.com/forever-ptr/guide/classes/warrior/protection/enchants-consumables-pve-tank",healer:"https://www.wowhead.com/forever/guide/classes/paladin/holy/enchants-consumables-pve-healer"}[suggestionRole];text(guide,suggestionTier!=="end"?"leveling enchant guide":"example class guide");
- text($("tierExplanation"),{early:"Keep spending low on gear you will replace quickly.",mid:"Choose good-value upgrades for equipment you will keep for several levels.",end:"Prioritize lasting pre-raid or raid gear; strongest suitable options Poro currently knows."}[suggestionTier]);
+ text($("suggestionCount"),count+" learned "+(count===1?"enchant":"enchants")+" · "+classProfiles[suggestionClass].name+" · "+currentProfile().label+" · Level "+levelNames[suggestionTier]);
+ text($("tierExplanation"),currentProfile().note+" "+{early:"Keep spending low on gear you will replace quickly.",mid:"Choose good-value upgrades for gear you will keep for several levels.",end:"Prioritize lasting pre-raid or raid gear; strongest suitable options Poro currently knows."}[suggestionTier]);
  if(!count){empty(out,"No matching suggested enchants",q||filter?"Try another search or select All categories.":"Poro will have more options as new recipes are learned.");return}
  for(const slot of groupOrder){
   if(!groups.has(slot))continue;
@@ -596,7 +705,7 @@ function renderSuggestions(){
  }
 }
 function syncSuggestedHash(){
- history.replaceState(null,"","#suggested/"+suggestionRole+"/"+suggestionTier)
+ history.replaceState(null,"","#suggested/"+suggestionClass+"/"+suggestionSpec+"/"+suggestionTier)
 }
 function setSuggestionsOpen(open,writeHash=true){
  hideTooltip();suggestionsOpen=open;
@@ -609,8 +718,12 @@ function setSuggestionsOpen(open,writeHash=true){
 function readSuggestedHash(){
  const parts=location.hash.slice(1).split("/");
  if(parts[0]==="suggested"){
-  if(Object.hasOwn(roleNames,parts[1]))suggestionRole=parts[1];
-  if(Object.hasOwn(levelNames,parts[2]))suggestionTier=parts[2];
+  if(Object.hasOwn(classProfiles,parts[1])){
+   suggestionClass=parts[1];suggestionSpec=Object.hasOwn(classProfiles[suggestionClass].specs,parts[2])?parts[2]:Object.keys(classProfiles[suggestionClass].specs)[0];
+   if(Object.hasOwn(levelNames,parts[3]))suggestionTier=parts[3];
+  }else if(Object.hasOwn(oldRoleLinks,parts[1])){
+   [suggestionClass,suggestionSpec]=oldRoleLinks[parts[1]];if(Object.hasOwn(levelNames,parts[2]))suggestionTier=parts[2];
+  }
   activate("catalog",false);setSuggestionsOpen(true,false)
  }
  else if(parts[0]==="gear")activate("gear",false);
@@ -626,7 +739,6 @@ $("gearTab").onclick=()=>activate("gear");
 $("suggestionToggle").onclick=()=>setSuggestionsOpen(!suggestionsOpen);
 function filterVisibleRecipes(){if(suggestionsOpen)renderSuggestions();else renderRecipes()}
 $("query").oninput=filterVisibleRecipes;$("filter").onchange=filterVisibleRecipes;
-for(const b of document.querySelectorAll("[data-suggestion-role]"))b.onclick=()=>{suggestionRole=b.dataset.suggestionRole;renderSuggestions();syncSuggestedHash()};
 for(const b of document.querySelectorAll("[data-suggestion-tier]"))b.onclick=()=>{suggestionTier=b.dataset.suggestionTier;renderSuggestions();syncSuggestedHash()};
 window.addEventListener("hashchange",readSuggestedHash);
 async function load(){
@@ -635,7 +747,7 @@ async function load(){
   [store,data]=await Promise.all([read("store.json"),read("data.json")]);
   if(data.schemaVersion!==1||!Array.isArray(data.recipes)||!Array.isArray(data.gear))throw Error("Unsupported or invalid snapshot");
   data.recipes.sort((a,b)=>a.name.localeCompare(b.name));
-  document.title=(store.brand||"Poro Lapse")+" | Gear and Enchants";
+  document.title=(store.brand||"Poro Lapse")+" Gear and Enchants | WoW Forever";
   text($("updated"),date(Math.max(Number(data.recipesUpdated)||0,Number(data.gearUpdated)||0)));for(const name of [...new Set(data.recipes.map(category))].sort()){const o=el("option","",name);o.value=name;$("filter").append(o)}
  }catch(e){$("warning").classList.remove("hidden");text($("warning"),"Could not read the storefront data. Reload later or upload the missing JSON files.");data={profile:null,recipes:[],gear:[]}}
  renderGear();renderRecipes();readSuggestedHash()
