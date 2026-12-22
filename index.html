@@ -204,6 +204,16 @@ select{min-width:178px}
 @media(max-width:850px){.class-picker{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:430px){.class-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.class-option .class-icon{width:45px;height:45px}}
 
+.recipe-price-block{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;gap:2px;margin-left:auto;text-align:right}
+.recipe-price{font-size:12px;font-weight:650;color:#e7c981;white-space:nowrap;font-variant-numeric:tabular-nums}
+.recipe-price.unavailable{font-size:11px;color:var(--muted);font-weight:400}
+.recipe-price-block .wowhead-label{margin-left:0}
+.market-info{margin-left:auto;font-size:11px;color:var(--muted);text-align:right;line-height:1.45}
+.market-info a{color:var(--sage);white-space:nowrap}
+.market-info .market-updated{display:inline}
+.estimate-tooltip{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#e7c981;font-weight:600;font-size:13px}
+.estimate-tooltip-note{font-size:11px;color:var(--muted);line-height:1.45;margin-top:4px}
+@media(max-width:600px){.catalog-options{flex-wrap:wrap}.market-info{text-align:left;margin-left:0;width:100%}.recipe-price{font-size:11px}.recipe-price-block{gap:1px}}
 </style>
 </head>
 <body>
@@ -219,6 +229,7 @@ select{min-width:178px}
 <div class="catalog-options">
  <button id="suggestionToggle" class="suggestion-toggle" type="button" aria-expanded="false" aria-controls="suggestedPanel">Suggested enchants<span class="suggestion-chevron" aria-hidden="true"></span></button>
  <span id="results" class="sr-only" aria-live="polite"></span>
+ <div class="market-info"><span id="priceStatus" role="status">Loading NA PvE Alliance material estimates…</span> · <a href="https://auctionhouse.tk.gg/m/us-2-111" target="_blank" rel="noopener noreferrer">Auction House data</a></div>
 </div>
 <section id="suggestedPanel" class="hidden" aria-labelledby="suggestionToggle">
  <div class="suggestion-controls">
@@ -242,7 +253,47 @@ select{min-width:178px}
 <script>
 "use strict";
 const $=s=>document.getElementById(s), text=(node,value)=>node.textContent=value??"", el=(tag,cls,content)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(content!=null)text(n,content);return n};
-let data={profile:null,recipes:[],gear:[]},store={},tab="catalog",suggestionsOpen=false;
+let data={profile:null,recipes:[],gear:[]},store={},tab="catalog",suggestionsOpen=false,priceCache=null;
+const PRICE_URL="https://raw.githubusercontent.com/amonderevex/Poro-Lapse-Enchanting-Gear/main/prices.json";
+const positiveInt=n=>Number.isSafeInteger(n)&&n>0;
+function estimateCost(r){
+ if(!r.isEnchant||!priceCache||!r.materialsKnown||!Array.isArray(r.materials)||!r.materials.length)return null;
+ let total=0;
+ for(const mat of r.materials){
+  if(!positiveInt(mat.quantity)||!Array.isArray(mat.choices))return null;
+  const candidates=mat.choices.map(c=>priceCache.items[String(c.id)]).filter(p=>p&&positiveInt(p.unitCopper)&&positiveInt(p.listed)&&p.listed>=mat.quantity);
+  if(!candidates.length)return null;
+  total+=Math.min(...candidates.map(p=>p.unitCopper))*mat.quantity;
+ }
+ return positiveInt(total)?total:null;
+}
+function goldText(copper){
+ if(copper>=10000){const silver=Math.round(copper/100);return Math.floor(silver/100)+"g"+(silver%100?" "+String(silver%100).padStart(2,"0")+"s":"")}
+ const s=Math.floor(copper/100),c=copper%100;return (s?s+"s":"")+(c?(s?" ":"")+c+"c":"")||"0c";
+}
+function priceLabel(r){
+ const box=el("span","recipe-price-block");
+ if(r.isEnchant&&priceCache){
+  const cost=estimateCost(r),price=el("span","recipe-price"+(cost===null?" unavailable":""),cost===null?"Estimate unavailable":"≈ "+goldText(cost));
+  price.title=cost===null?"One or more reagents are missing or have insufficient listings":"Estimated material cost; does not include an enchanting service fee";
+  box.append(price)
+ }
+ box.append(el("span","wowhead-label","Wowhead ↗"));return box
+}
+function priceAria(r){const cost=estimateCost(r);return cost===null?"":"; estimated materials "+goldText(cost)}
+async function loadPrices(){
+ try{
+  const response=await fetch(PRICE_URL,{cache:"default",signal:AbortSignal.timeout(8000)});
+  if(!response.ok)throw Error("Price file unavailable");
+  const value=await response.json();
+  if(value.schemaVersion!==1||value.market!=="us-2-111"||!positiveInt(value.snapshotAt)||value.snapshotAt>Date.now()+300000||!value.items||typeof value.items!=="object"||Array.isArray(value.items))throw Error("Invalid price snapshot");
+  priceCache=value;
+  const stale=Date.now()-value.snapshotAt>36*60*60*1000;
+  const stamp=new Date(value.snapshotAt).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+  text($("priceStatus"),"NA PvE Alliance · "+(stale?"Last known":"Materials estimate")+" · "+stamp);
+ }catch(e){text($("priceStatus"),"NA PvE Alliance · Daily estimates unavailable")}
+ filterVisibleRecipes()
+}
 const slots=[["2H Weapon",/\b(?:2h|two.hand(?:ed)?) weapon\b/i],["Off-Hand",/\boff[ -]?hand\b/i],["Bracer",/\b(?:bracer|wrist)s?\b/i],["Necklace",/\b(?:necklace|neck)\b/i],["Cloak",/\b(?:cloak|back)\b/i],["Chest",/\bchest\b/i],["Gloves",/\b(?:glove|hand)s?\b/i],["Boots",/\b(?:boot|feet)s?\b/i],["Shield",/\bshield\b/i],["Weapon",/\bweapon\b/i],["Head / Legs",/\b(?:head|leg)s?\b/i]];
 function category(r){const n=r.name||"";if(!r.isEnchant&&!/^enchant\b/i.test(n))return "Other crafts";return slots.find(x=>x[1].test(n))?.[0]||"Other enchants"}
 function date(ts){if(!Number.isFinite(ts)||ts<=0)return "Not exported";const d=new Date(ts*1000);return Number.isFinite(d.getTime())?d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"Not exported"}
@@ -262,7 +313,7 @@ function renderRecipes(){
   const group=el("section","recipe-group");
   group.append(el("h2","group-title",c));
   for(const r of byGroup.get(c)){
-   const a=link("spell",r.id,"");a.className="recipe-link";a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),el("span","recipe-name",r.name),el("span","wowhead-label","Wowhead ↗"));a.setAttribute("aria-label",r.name+" — view on Wowhead (opens in a new tab)");attachTooltip(a,a,()=>showRecipeTooltip(r,a));group.append(a)
+   const a=link("spell",r.id,"");a.className="recipe-link";a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),el("span","recipe-name",r.name),priceLabel(r));a.setAttribute("aria-label",r.name+priceAria(r)+" — view on Wowhead (opens in a new tab)");attachTooltip(a,a,()=>showRecipeTooltip(r,a));group.append(a)
   }
   target.append(group)
  }
@@ -363,6 +414,11 @@ function showRecipeTooltip(r,anchor){
  const description=typeof r.description==="string"?r.description.trim():"";
  if(description){t.append(el("div","tooltip-section",description))}
  else t.append(el("p","tooltip-note","Effect information unavailable. See Wowhead for details."));
+ if(r.isEnchant&&priceCache){
+  const cost=estimateCost(r),section=el("div","tooltip-section");
+  const row=el("div","estimate-tooltip");row.append(el("span","","Estimated materials"),el("span","",cost===null?"Unavailable":"≈ "+goldText(cost)));
+  section.append(row,el("div","estimate-tooltip-note",cost===null?"One or more reagents are missing or have insufficient AH listings.":"NA PvE Alliance · Daily estimate based on 24-hour median lowest buyouts. Service fee not included."));t.append(section)
+ }
  revealTooltip(t,anchor,anchor);
 }
 window.addEventListener("scroll",hideTooltip,{passive:true});window.addEventListener("resize",hideTooltip);
@@ -697,8 +753,8 @@ function renderSuggestions(){
   for(const entry of groups.get(slot)){
    const r=entry.recipe,a=link("spell",r.id,"");a.className="recipe-link suggested-link";
    const details=el("div","suggested-detail");details.append(el("span","recipe-name",r.name.replace(/^Enchant\s+/i,"")),el("span","suggested-effect",entry.effect),el("span","suggested-why",entry.why.join(" / ")));
-   a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),details,el("span","wowhead-label","Wowhead ↗"));
-   a.setAttribute("aria-label",r.name+" — "+entry.effect+"; "+entry.why.join(" / ")+"; view on Wowhead");
+   a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),details,priceLabel(r));
+   a.setAttribute("aria-label",r.name+" — "+entry.effect+"; "+entry.why.join(" / ")+priceAria(r)+"; view on Wowhead");
    attachTooltip(a,a,()=>showRecipeTooltip(r,a));section.append(a)
   }
   out.append(section)
@@ -750,7 +806,7 @@ async function load(){
   document.title=(store.brand||"Poro Lapse")+" Gear and Enchants | Amon Derevex";
   text($("updated"),date(Math.max(Number(data.recipesUpdated)||0,Number(data.gearUpdated)||0)));for(const name of [...new Set(data.recipes.map(category))].sort()){const o=el("option","",name);o.value=name;$("filter").append(o)}
  }catch(e){$("warning").classList.remove("hidden");text($("warning"),"Could not read the storefront data. Reload later or upload the missing JSON files.");data={profile:null,recipes:[],gear:[]}}
- renderGear();renderRecipes();readSuggestedHash()
+ renderGear();renderRecipes();readSuggestedHash();loadPrices()
 }
 load();
 </script>
