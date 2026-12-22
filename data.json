@@ -9,7 +9,7 @@
   },
   "skill": 300,
   "maxSkill": 300,
-  "gearUpdated": 1797913692,
+  "gearUpdated": 1797916638,
   "recipesUpdated": 1797913692,
   "recipes": [
     {
@@ -3282,129 +3282,1719 @@
       "slot": "Head",
       "itemID": 252605,
       "name": "Black Dragonscale Helm",
-      "qualityColor": "",
+      "quality": 4,
+      "qualityColor": "a335ee",
       "enchantID": 0,
-      "enchantText": ""
+      "enchantText": "",
+      "tooltip": [
+        {
+          "left": "Black Dragonscale Helm",
+          "right": "",
+          "leftColor": "a335ee",
+          "rightColor": ""
+        },
+        {
+          "left": "Transmogrified to:",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Hidden Helm",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Head",
+          "right": "Mail",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "319 Armor",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+21 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+38 Intellect",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Improves your chance to get a critical strike by 1.0%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Durability 85 / 85",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Requires Level 56",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "<Made by Richten Heisen>",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Neck",
       "itemID": 22340,
       "name": "Pendant of Celerity",
-      "qualityColor": "",
+      "quality": 3,
+      "qualityColor": "0070dd",
       "enchantID": 0,
-      "enchantText": ""
+      "enchantText": "",
+      "tooltip": [
+        {
+          "left": "Pendant of Celerity",
+          "right": "",
+          "leftColor": "0070dd",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Neck",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+10 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+10 Frost Resistance",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Improves your chance to hit by 1.0%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Requires Level 58",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Shoulders",
       "itemID": 12927,
       "name": "Truestrike Shoulders",
-      "qualityColor": "",
+      "quality": 3,
+      "qualityColor": "0070dd",
       "enchantID": 0,
-      "enchantText": ""
+      "enchantText": "",
+      "tooltip": [
+        {
+          "left": "Truestrike Shoulders",
+          "right": "",
+          "leftColor": "0070dd",
+          "rightColor": ""
+        },
+        {
+          "left": "Transmogrified to:",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Hidden Shoulder",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Shoulder",
+          "right": "Leather",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "129 Armor",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+10 Stamina",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Improves your chance to hit by 1.5%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: +24 Attack Power.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Durability 60 / 60",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Requires Level 56",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Cloak",
       "itemID": 13340,
       "name": "Cape of the Black Baron",
-      "qualityColor": "",
+      "quality": 3,
+      "qualityColor": "0070dd",
       "enchantID": 849,
-      "enchantText": "Agility +3"
+      "enchantText": "Agility +3",
+      "tooltip": [
+        {
+          "left": "Cape of the Black Baron",
+          "right": "",
+          "leftColor": "0070dd",
+          "rightColor": ""
+        },
+        {
+          "left": "Transmogrified to:",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Hunter's Simple Cloak",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Back",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "45 Armor",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+15 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: +20 Attack Power.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Enchanted: Agility +3",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Requires Level 58",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Chest",
       "itemID": 252483,
       "name": "Dawn Armor",
-      "qualityColor": "",
+      "quality": 4,
+      "qualityColor": "a335ee",
       "enchantID": 928,
-      "enchantText": "All Stats +3"
+      "enchantText": "All Stats +3",
+      "tooltip": [
+        {
+          "left": "Dawn Armor",
+          "right": "",
+          "leftColor": "a335ee",
+          "rightColor": ""
+        },
+        {
+          "left": "Transmogrified to:",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Martyr's Armor",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Chest",
+          "right": "Leather",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "187 Armor",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+37 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Improves your chance to hit by 1.0%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Improves your chance to get a critical strike by 1.0%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Enchanted: All Stats +3",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Durability 120 / 120",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Requires Level 56",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "<Made by Lactating Man>",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Wrists",
       "itemID": 226885,
       "name": "Beastmaster's Bindings",
-      "qualityColor": "",
+      "quality": 3,
+      "qualityColor": "0070dd",
       "enchantID": 7656,
-      "enchantText": "+9 Agility"
+      "enchantText": "+9 Agility",
+      "tooltip": [
+        {
+          "left": "Beastmaster's Bindings",
+          "right": "",
+          "leftColor": "0070dd",
+          "rightColor": ""
+        },
+        {
+          "left": "Transmogrified to:",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Hidden Bracers",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Wrist",
+          "right": "Mail",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "167 Armor",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+16 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+6 Stamina",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+7 Intellect",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+5 Spirit",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Enchanted: +9 Agility",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Beastmaster Armor (4/8)",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Treads",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Chest",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Gauntlets",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Helm",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Legs",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Shoulders",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Belt",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Bindings",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: +8 All Resistances.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: Restores 8 mana per 5 sec.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: Your melee and ranged autoattacks have a 5% chance to energize you for 200 mana.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "(5) Set: When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec.",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "(6) Set: +40 Attack Power.",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Durability 40 / 40",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Classes: Hunter",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Gloves",
       "itemID": 226883,
       "name": "Beastmaster's Gauntlets",
-      "qualityColor": "",
+      "quality": 4,
+      "qualityColor": "a335ee",
       "enchantID": 8206,
-      "enchantText": "Agility +10"
+      "enchantText": "Agility +10",
+      "tooltip": [
+        {
+          "left": "Beastmaster's Gauntlets",
+          "right": "",
+          "leftColor": "a335ee",
+          "rightColor": ""
+        },
+        {
+          "left": "Transmogrified to:",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Shen'dorei Skyseer's Gloves",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Hands",
+          "right": "Mail",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "223 Armor",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+14 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+12 Stamina",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+10 Intellect",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Increases your pet's critical strike chance by 2%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Enchanted: Agility +10",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Beastmaster Armor (4/8)",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Treads",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Chest",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Gauntlets",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Helm",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Legs",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Shoulders",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Belt",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Bindings",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: +8 All Resistances.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: Restores 8 mana per 5 sec.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: Your melee and ranged autoattacks have a 5% chance to energize you for 200 mana.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "(5) Set: When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec.",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "(6) Set: +40 Attack Power.",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Durability 50 / 50",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Classes: Hunter",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Waist",
       "itemID": 226888,
       "name": "Beastmaster's Belt",
-      "qualityColor": "",
+      "quality": 3,
+      "qualityColor": "0070dd",
       "enchantID": 0,
-      "enchantText": ""
+      "enchantText": "",
+      "tooltip": [
+        {
+          "left": "Beastmaster's Belt",
+          "right": "",
+          "leftColor": "0070dd",
+          "rightColor": ""
+        },
+        {
+          "left": "Transmogrified to:",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Azure Skyforged Chain",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Waist",
+          "right": "Mail",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "214 Armor",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+16 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+16 Stamina",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+10 Intellect",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Beastmaster Armor (4/8)",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Treads",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Chest",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Gauntlets",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Helm",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Legs",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Shoulders",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Belt",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Bindings",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: +8 All Resistances.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: Restores 8 mana per 5 sec.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: Your melee and ranged autoattacks have a 5% chance to energize you for 200 mana.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "(5) Set: When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec.",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "(6) Set: +40 Attack Power.",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Durability 40 / 40",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Classes: Hunter",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Legs",
       "itemID": 278553,
       "name": "Prestor's Stride",
-      "qualityColor": "",
+      "quality": 4,
+      "qualityColor": "a335ee",
       "enchantID": 0,
-      "enchantText": ""
+      "enchantText": "",
+      "tooltip": [
+        {
+          "left": "Prestor's Stride",
+          "right": "",
+          "leftColor": "a335ee",
+          "rightColor": ""
+        },
+        {
+          "left": "Transmogrified to:",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Elite Peacekeeper's Leggings",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Legs",
+          "right": "Mail",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "380 Armor",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+26 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+20 Stamina",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+15 Intellect",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+10 Fire Resistance",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Improves your chance to hit by 1.0%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: +30 Attack Power against Humanoids.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Durability 105 / 105",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Requires Level 60",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Boots",
       "itemID": 226881,
       "name": "Beastmaster's Treads",
-      "qualityColor": "",
+      "quality": 4,
+      "qualityColor": "a335ee",
       "enchantID": 0,
-      "enchantText": ""
+      "enchantText": "",
+      "tooltip": [
+        {
+          "left": "Beastmaster's Treads",
+          "right": "",
+          "leftColor": "a335ee",
+          "rightColor": ""
+        },
+        {
+          "left": "Transmogrified to:",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Shen'dorei Skyseer's Boots",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Feet",
+          "right": "Mail",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "266 Armor",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+24 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+13 Stamina",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+7 Intellect",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Increases damage dealt by your pet by 3%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Beastmaster Armor (4/8)",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Treads",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Chest",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Gauntlets",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Helm",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Legs",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Shoulders",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Belt",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": "  Beastmaster's Bindings",
+          "right": "",
+          "leftColor": "ffff97",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: +8 All Resistances.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: Restores 8 mana per 5 sec.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Set: Your melee and ranged autoattacks have a 5% chance to energize you for 200 mana.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "(5) Set: When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec.",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": "(6) Set: +40 Attack Power.",
+          "right": "",
+          "leftColor": "808080",
+          "rightColor": ""
+        },
+        {
+          "left": " ",
+          "right": "",
+          "leftColor": "ffd200",
+          "rightColor": ""
+        },
+        {
+          "left": "Durability 70 / 70",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Classes: Hunter",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Ring 1",
       "itemID": 19325,
       "name": "Don Julio's Band",
-      "qualityColor": "",
+      "quality": 4,
+      "qualityColor": "a335ee",
       "enchantID": 0,
-      "enchantText": ""
+      "enchantText": "",
+      "tooltip": [
+        {
+          "left": "Don Julio's Band",
+          "right": "",
+          "leftColor": "a335ee",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Unique-Equipped: Band of Don (1)",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Finger",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+10 Stamina",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Improves your chance to hit by 1.0%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Improves your chance to get a critical strike by 1.0%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: +14 Attack Power.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Requires Level 55",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Ring 2",
       "itemID": 272408,
       "name": "Cutthroat's Signet",
-      "qualityColor": "",
+      "quality": 3,
+      "qualityColor": "0070dd",
       "enchantID": 0,
-      "enchantText": ""
+      "enchantText": "",
+      "tooltip": [
+        {
+          "left": "Cutthroat's Signet",
+          "right": "",
+          "leftColor": "0070dd",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Unique",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Finger",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+14 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+8 Stamina",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Improves your chance to hit by 1.0%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Requires Level 60",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Trinket 1",
       "itemID": 13965,
       "name": "Blackhand's Breadth",
-      "qualityColor": "",
+      "quality": 3,
+      "qualityColor": "0070dd",
       "enchantID": 0,
-      "enchantText": ""
+      "enchantText": "",
+      "tooltip": [
+        {
+          "left": "Blackhand's Breadth",
+          "right": "",
+          "leftColor": "0070dd",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Unique-Equipped",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Trinket",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Improves your chance to get a Critical Strike with Melee and Ranged attacks by 1.0%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Use: Marks your target, increasing your Critical Strike chance against them by 5% for 20 sec. This effect is doubled against Orcs and Ogres. (5 |4Min:Min; Cooldown)",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Trinket 2",
       "itemID": 22321,
       "name": "Heart of Wyrmthalak",
-      "qualityColor": "",
+      "quality": 3,
+      "qualityColor": "0070dd",
       "enchantID": 0,
-      "enchantText": ""
+      "enchantText": "",
+      "tooltip": [
+        {
+          "left": "Heart of Wyrmthalak",
+          "right": "",
+          "leftColor": "0070dd",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Unique-Equipped",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Trinket",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+13 Fire Resistance",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Melee and Ranged attacks have a chance to deal 112 to 168 Fire damage. Deals 3 times as much damage to Orcs.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Requires Level 56",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Main Hand",
       "itemID": 279910,
       "name": "Beastslayer's Trident",
-      "qualityColor": "",
+      "quality": 3,
+      "qualityColor": "0070dd",
       "enchantID": 2646,
-      "enchantText": "Agility +25"
+      "enchantText": "Agility +25",
+      "tooltip": [
+        {
+          "left": "Beastslayer's Trident",
+          "right": "",
+          "leftColor": "0070dd",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Two-Hand",
+          "right": "Polearm",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "140 - 210 Damage",
+          "right": "Speed 3.30",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "(53.0 damage per second)",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+26 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: Improves your chance to hit by 1.6%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Equip: +33 Attack Power against Beasts.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Enchanted: Agility +25",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Durability 100 / 100",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
     },
     {
       "slot": "Ranged",
       "itemID": 19107,
       "name": "Bloodseeker",
-      "qualityColor": "",
+      "quality": 3,
+      "qualityColor": "0070dd",
       "enchantID": 664,
-      "enchantText": "Scope (+7 Damage)"
+      "enchantText": "Scope (+7 Damage)",
+      "tooltip": [
+        {
+          "left": "Bloodseeker",
+          "right": "",
+          "leftColor": "0070dd",
+          "rightColor": ""
+        },
+        {
+          "left": "Transmogrified to:",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Cremation Longbow",
+          "right": "",
+          "leftColor": "ff80ff",
+          "rightColor": ""
+        },
+        {
+          "left": "Soulbound",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Ranged",
+          "right": "Crossbow",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "85 - 128 Damage",
+          "right": "Speed 3.30",
+          "leftColor": "ffffff",
+          "rightColor": "ffffff"
+        },
+        {
+          "left": "(32.3 damage per second)",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+8 Strength",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "+7 Agility",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        },
+        {
+          "left": "Enchanted: Scope (+7 Damage)",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Durability 75 / 75",
+          "right": "",
+          "leftColor": "ffffff",
+          "rightColor": ""
+        }
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "name": "General",
+      "values": [
+        {
+          "label": "Health",
+          "value": "4757"
+        },
+        {
+          "label": "Mana",
+          "value": "3945"
+        },
+        {
+          "label": "Movement speed",
+          "value": "200.0%"
+        }
+      ]
+    },
+    {
+      "name": "Primary attributes",
+      "values": [
+        {
+          "label": "Strength",
+          "value": "69"
+        },
+        {
+          "label": "Agility",
+          "value": "443"
+        },
+        {
+          "label": "Stamina",
+          "value": "218"
+        },
+        {
+          "label": "Intellect",
+          "value": "167"
+        },
+        {
+          "label": "Spirit",
+          "value": "85"
+        }
+      ]
+    },
+    {
+      "name": "Weapons",
+      "values": [
+        {
+          "label": "Main hand",
+          "value": "374–444"
+        },
+        {
+          "label": "Ranged",
+          "value": "474–518"
+        },
+        {
+          "label": "Attack power",
+          "value": "991"
+        },
+        {
+          "label": "Ranged attack power",
+          "value": "1441"
+        }
+      ]
+    },
+    {
+      "name": "Modifiers",
+      "values": [
+        {
+          "label": "Ranged hit modifier",
+          "value": "0.0%"
+        },
+        {
+          "label": "Ranged critical strike",
+          "value": "27.4%"
+        },
+        {
+          "label": "Haste",
+          "value": "0.0%"
+        },
+        {
+          "label": "Spell damage",
+          "value": "80"
+        },
+        {
+          "label": "Spell healing",
+          "value": "80"
+        }
+      ]
+    },
+    {
+      "name": "Defense",
+      "values": [
+        {
+          "label": "Dodge",
+          "value": "17.7%"
+        },
+        {
+          "label": "Parry",
+          "value": "5.0%"
+        },
+        {
+          "label": "Armor",
+          "value": "2816"
+        }
+      ]
+    },
+    {
+      "name": "Resistances",
+      "values": [
+        {
+          "label": "Arcane",
+          "value": "8"
+        },
+        {
+          "label": "Fire",
+          "value": "31"
+        },
+        {
+          "label": "Frost",
+          "value": "18"
+        },
+        {
+          "label": "Nature",
+          "value": "8"
+        },
+        {
+          "label": "Shadow",
+          "value": "8"
+        }
+      ]
     }
   ]
 }
