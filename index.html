@@ -90,18 +90,21 @@ nav{display:flex;gap:9px;margin-bottom:18px}.tab{border:1px solid var(--line);ba
 .tooltip-note{font-size:11px;color:var(--muted);margin:8px 0 0}
 @media(max-width:850px){.gear-layout{grid-template-columns:1fr}.stat-sheet{max-width:none}.paper-doll{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:530px){.gear-grid{padding:10px}.paper-doll{gap:6px}.equipment-slot{min-height:84px}.equipment-info{padding:8px}.item-name{font-size:12px}.weapon-row{grid-template-columns:1fr}.stat-line{font-size:13px}.equipment-right{grid-column:2;grid-row:1}.equipment-left{grid-column:1;grid-row:1}}
+/* Keep content immediately accessible instead of a storefront hero. */
+.compact-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.compact-header nav{margin:0;flex-wrap:wrap}
+.last-updated{font-size:12px;color:var(--muted);white-space:nowrap;text-align:right}
+.last-updated strong{color:var(--ink);font-weight:650;margin-left:3px}
+@media(max-width:540px){.compact-header{align-items:flex-start;flex-direction:column;gap:10px;padding-bottom:12px}.last-updated{text-align:left}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header class="brandbar"><div class="brand"><span class="mark" aria-hidden="true">✦</span> <span id="brand">Poro Lapse</span></div><span class="realm" id="realm">NA PvE • Alliance</span></header>
-<section class="hero">
-<div><h1>Enchanting<span>by <span id="heroBrand" style="display:inline">Poro Lapse</span></span></h1><p id="policy">Bring your own materials. Whisper for availability and pricing.</p></div>
-<div class="contact"><strong id="contactName">Find me in Ironforge</strong><p id="contactInfo">Contact information will appear after the first character export.</p><div class="actions"><button class="btn primary" id="whisper" disabled>Copy whisper</button><button class="btn" id="share">Copy site link</button></div><p class="fine" id="feedback" role="status"></p></div>
-</section>
-<div class="metrics"><div class="metric"><strong id="count">—</strong><span>Learned enchants &amp; crafts</span></div><div class="metric"><strong id="skill">—</strong><span>Enchanting skill</span></div><div class="metric"><strong id="updated">—</strong><span>Recipe catalog updated</span></div></div>
-<p id="warning" role="alert" class="alert hidden"></p>
+<header class="compact-header">
 <nav role="tablist" aria-label="Store sections"><button id="catalogTab" class="tab" role="tab" aria-selected="true" aria-controls="catalogPanel">Recipe catalog</button><button id="gearTab" class="tab" role="tab" aria-selected="false" aria-controls="gearPanel">Character gear</button></nav>
+<div class="last-updated"><span>Last updated</span> <strong id="updated">—</strong></div>
+</header>
+<p id="warning" role="alert" class="alert hidden"></p>
 <section id="catalogPanel" role="tabpanel" aria-labelledby="catalogTab">
 <div class="toolbar"><input type="search" id="query" class="search" placeholder="Search recipes or slots…" aria-label="Search recipes"><select id="filter" aria-label="Filter enchant slot"><option value="">All categories</option></select></div>
 <div class="subline"><span id="results" class="fine" aria-live="polite"></span><span class="fine">Recipe links open Wowhead.</span></div>
@@ -114,14 +117,12 @@ nav{display:flex;gap:9px;margin-bottom:18px}.tab{border:1px solid var(--line);ba
 <script>
 "use strict";
 const $=s=>document.getElementById(s), text=(node,value)=>node.textContent=value??"", el=(tag,cls,content)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(content!=null)text(n,content);return n};
-let data={profile:null,recipes:[],gear:[]},store={},contact="",tab="catalog";
+let data={profile:null,recipes:[],gear:[]},store={},tab="catalog";
 const slots=[["2H Weapon",/\b(?:2h|two.hand(?:ed)?) weapon\b/i],["Off-Hand",/\boff[ -]?hand\b/i],["Bracer",/\b(?:bracer|wrist)s?\b/i],["Necklace",/\b(?:necklace|neck)\b/i],["Cloak",/\b(?:cloak|back)\b/i],["Chest",/\bchest\b/i],["Gloves",/\b(?:glove|hand)s?\b/i],["Boots",/\b(?:boot|feet)s?\b/i],["Shield",/\bshield\b/i],["Weapon",/\bweapon\b/i],["Head / Legs",/\b(?:head|leg)s?\b/i]];
 function category(r){const n=r.name||"";if(!r.isEnchant&&!/^enchant\b/i.test(n))return "Other crafts";return slots.find(x=>x[1].test(n))?.[0]||"Other enchants"}
 function date(ts){if(!Number.isFinite(ts)||ts<=0)return "Not exported";const d=new Date(ts*1000);return Number.isFinite(d.getTime())?d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"Not exported"}
 function link(kind,id,name){const a=el("a","",name);if(Number.isInteger(+id)&&+id>0){a.href="https://www.wowhead.com/forever/"+kind+"="+Number(id);a.target="_blank";a.rel="noopener noreferrer"}return a}
 function empty(container,title,copy){const c=el("div","empty");c.append(el("b","",title),el("div","",copy));container.replaceChildren(c)}
-async function copy(value){try{await navigator.clipboard.writeText(value);return true}catch{const t=el("textarea");t.value=value;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();try{return document.execCommand("copy")}catch{return false}finally{t.remove()}}}
-function notify(s){text($("feedback"),s)}
 const groupOrder=["Weapon","2H Weapon","Shield","Off-Hand","Head / Legs","Necklace","Cloak","Chest","Bracer","Gloves","Boots","Other enchants","Other crafts"];
 function renderRecipes(){
  const target=$("recipes"),q=$("query").value.toLowerCase().trim(),filter=$("filter").value;
@@ -228,17 +229,14 @@ function renderGear(){
 }
 function activate(which){hideTooltip();tab=which;$("catalogPanel").classList.toggle("hidden",which!=="catalog");$("gearPanel").classList.toggle("hidden",which!=="gear");$("catalogTab").setAttribute("aria-selected",which==="catalog");$("gearTab").setAttribute("aria-selected",which==="gear")}
 $("catalogTab").onclick=()=>activate("catalog");$("gearTab").onclick=()=>activate("gear");$("query").oninput=renderRecipes;$("filter").onchange=renderRecipes;
-$("share").onclick=async()=>notify(await copy(location.href.split("#")[0])?"Site link copied.":"Copy the address from your browser.");
-$("whisper").onclick=async()=>notify(await copy("/w "+contact+" Hi! Are you available for an enchant?")?"Whisper copied.":"Couldn't copy automatically.");
 async function load(){
  try{
   const read=async p=>{const r=await fetch(p,{cache:"no-store"});if(!r.ok)throw Error(p+" unavailable");return r.json()};
   store=await read("store.json");data=await read("data.json");
   if(data.schemaVersion!==1||!Array.isArray(data.recipes)||!Array.isArray(data.gear))throw Error("Unsupported or invalid snapshot");
   data.recipes.sort((a,b)=>a.name.localeCompare(b.name));
-  const brand=store.brand||"Poro Lapse";text($("brand"),brand);text($("heroBrand"),brand);document.title=brand+" | Forever Enchanting";text($("realm"),store.region||"WoW Forever");text($("policy"),store.feePolicy||"Whisper for availability and pricing.");
-  contact=store.contact||data.profile?.name||"";text($("contactName"),contact?"Whisper "+contact:"Find me in "+(store.meetingPlace||"Ironforge"));text($("contactInfo"),contact?("Usually in "+(store.meetingPlace||"Ironforge")+". Confirm location and availability in-game."):"Contact information will appear after the first character export.");$("whisper").disabled=!contact;
-  text($("count"),data.recipes.length||"—");text($("skill"),data.skill?data.skill+"/"+(data.maxSkill||300):"—");text($("updated"),date(data.recipesUpdated));for(const name of [...new Set(data.recipes.map(category))].sort()){const o=el("option","",name);o.value=name;$("filter").append(o)}
+  document.title=(store.brand||"Poro Lapse")+" | Forever Enchanting";
+  text($("updated"),date(Math.max(Number(data.recipesUpdated)||0,Number(data.gearUpdated)||0)));for(const name of [...new Set(data.recipes.map(category))].sort()){const o=el("option","",name);o.value=name;$("filter").append(o)}
  }catch(e){$("warning").classList.remove("hidden");text($("warning"),"Could not read the storefront data. Reload later or upload the missing JSON files.");data={profile:null,recipes:[],gear:[]}}
  renderRecipes();renderGear()
 }
