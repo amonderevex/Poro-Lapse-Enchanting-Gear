@@ -173,23 +173,33 @@ select{min-width:178px}
 @media(max-width:850px){.suggestion-controls{grid-template-columns:1fr;gap:10px}}
 @media(max-width:700px){.suggested-list{grid-template-columns:1fr}.suggestion-info{flex-direction:column;gap:4px}.suggestion-filter{padding:11px}.suggestion-option{padding:8px 9px;font-size:12px}}
 
+
+/* An inline disclosure keeps the recipe catalog and recommendations together. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.catalog-options{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:0 0 15px}
+.suggestion-toggle{display:inline-flex;align-items:center;gap:10px;color:var(--sage);background:var(--surface-deep);border:1px solid var(--line);border-radius:6px;padding:8px 13px;font-size:13px;font-weight:550;line-height:1.35}
+.suggestion-toggle:hover{background:var(--surface-hover);color:var(--moon)}
+.suggestion-toggle[aria-expanded=true]{color:var(--moon);border-color:#827399;background:var(--lavender)}
+.suggestion-chevron{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.suggestion-toggle[aria-expanded=true] .suggestion-chevron{transform:rotate(225deg);margin-top:4px}
+.suggestion-info{justify-content:flex-start}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header class="compact-header">
 <h1 class="site-heading">Poro Lapse <span>Gear and Enchants</span></h1>
-<nav role="tablist" aria-label="Store sections"><button id="catalogTab" class="tab" role="tab" aria-selected="true" aria-controls="catalogPanel">Recipe catalog</button><button id="suggestedTab" class="tab" role="tab" aria-selected="false" aria-controls="suggestedPanel">Suggested enchants</button><button id="gearTab" class="tab" role="tab" aria-selected="false" aria-controls="gearPanel">Character gear</button></nav>
+<nav role="tablist" aria-label="Store sections"><button id="catalogTab" class="tab" role="tab" aria-selected="true" aria-controls="catalogPanel">Recipe catalog</button><button id="gearTab" class="tab" role="tab" aria-selected="false" aria-controls="gearPanel">Character gear</button></nav>
 <div class="last-updated"><span>Last updated</span> <strong id="updated">—</strong></div>
 </header>
 <p id="warning" role="alert" class="alert hidden"></p>
 <section id="catalogPanel" role="tabpanel" aria-labelledby="catalogTab">
 <div class="toolbar"><input type="search" id="query" class="search" placeholder="Search recipes or slots…" aria-label="Search recipes"><select id="filter" aria-label="Filter enchant slot"><option value="">All categories</option></select></div>
-<div class="subline"><span id="results" class="fine" aria-live="polite"></span><span class="fine">Recipe links open Wowhead.</span></div>
-<div class="catalog" id="recipes"></div>
-</section>
-
-<section id="suggestedPanel" class="hidden" role="tabpanel" aria-labelledby="suggestedTab">
+<div class="catalog-options">
+ <button id="suggestionToggle" class="suggestion-toggle" type="button" aria-expanded="false" aria-controls="suggestedPanel">Suggested enchants<span class="suggestion-chevron" aria-hidden="true"></span></button>
+ <span id="results" class="sr-only" aria-live="polite"></span>
+</div>
+<section id="suggestedPanel" class="hidden" aria-labelledby="suggestionToggle">
  <div class="suggestion-controls">
   <div class="suggestion-filter" role="group" aria-label="Select your role"><span class="suggestion-filter-label">Role</span><div class="suggestion-options">
    <button class="suggestion-option" data-suggestion-role="physical" type="button" aria-pressed="true">Physical DPS</button><button class="suggestion-option" data-suggestion-role="caster" type="button" aria-pressed="false">Caster DPS</button><button class="suggestion-option" data-suggestion-role="tank" type="button" aria-pressed="false">Tank</button><button class="suggestion-option" data-suggestion-role="healer" type="button" aria-pressed="false">Healer</button>
@@ -198,9 +208,11 @@ select{min-width:178px}
    <button class="suggestion-option suggestion-level" type="button" data-suggestion-tier="early" aria-pressed="false">1–30<small>Budget</small></button><button class="suggestion-option suggestion-level" type="button" data-suggestion-tier="mid" aria-pressed="false">31–50<small>Midrange</small></button><button class="suggestion-option suggestion-level" type="button" data-suggestion-tier="end" aria-pressed="true">51–60<small>Endgame / BiS</small></button>
   </div></div>
  </div>
- <div class="suggestion-info"><p id="suggestionCount" class="suggestion-count" aria-live="polite"></p><p id="tierExplanation" class="fine"></p></div>
+ <div class="suggestion-info"><p id="suggestionCount" class="sr-only" aria-live="polite"></p><p id="tierExplanation" class="fine"></p></div>
  <div id="suggestions" class="suggested-list"></div>
  <p class="suggestion-disclaimer">Only enchants learned by Poro are shown. The level bands are suggested spending tiers, not enchant level requirements. Actual material prices fluctuate; BiS depends on class, spec and gear. For class-specific choices, see <a id="suggestionGuide" href="https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/enchants-consumables-pve-dps" target="_blank" rel="noopener noreferrer">example class guide</a>.</p>
+</section>
+<div class="catalog" id="recipes"></div>
 </section>
 
 <section id="gearPanel" class="hidden" role="tabpanel" aria-labelledby="gearTab"><div class="subline"><strong id="profile">Character profile</strong><span class="fine" id="gearDate"></span></div><div id="gear" class="gear-grid"></div></section>
@@ -210,7 +222,7 @@ select{min-width:178px}
 <script>
 "use strict";
 const $=s=>document.getElementById(s), text=(node,value)=>node.textContent=value??"", el=(tag,cls,content)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(content!=null)text(n,content);return n};
-let data={profile:null,recipes:[],gear:[]},store={},tab="catalog";
+let data={profile:null,recipes:[],gear:[]},store={},tab="catalog",suggestionsOpen=false;
 const slots=[["2H Weapon",/\b(?:2h|two.hand(?:ed)?) weapon\b/i],["Off-Hand",/\boff[ -]?hand\b/i],["Bracer",/\b(?:bracer|wrist)s?\b/i],["Necklace",/\b(?:necklace|neck)\b/i],["Cloak",/\b(?:cloak|back)\b/i],["Chest",/\bchest\b/i],["Gloves",/\b(?:glove|hand)s?\b/i],["Boots",/\b(?:boot|feet)s?\b/i],["Shield",/\bshield\b/i],["Weapon",/\bweapon\b/i],["Head / Legs",/\b(?:head|leg)s?\b/i]];
 function category(r){const n=r.name||"";if(!r.isEnchant&&!/^enchant\b/i.test(n))return "Other crafts";return slots.find(x=>x[1].test(n))?.[0]||"Other enchants"}
 function date(ts){if(!Number.isFinite(ts)||ts<=0)return "Not exported";const d=new Date(ts*1000);return Number.isFinite(d.getTime())?d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"Not exported"}
@@ -555,11 +567,17 @@ function updateSuggestionControls(){
 function renderSuggestions(){
  hideTooltip();updateSuggestionControls();
  const out=$("suggestions");out.replaceChildren();
- const {groups,count}=resolveSuggestions(suggestionRole,suggestionTier,data.recipes);
+ const {groups}=resolveSuggestions(suggestionRole,suggestionTier,data.recipes);
+ const q=$("query").value.toLowerCase().trim(),filter=$("filter").value;
+ for(const [slot,rows] of groups){
+  const visible=rows.filter(e=>(!filter||category(e.recipe)===filter)&&[e.recipe.name,slot,e.effect,...e.why].join(" ").toLowerCase().includes(q));
+  if(visible.length)groups.set(slot,visible);else groups.delete(slot)
+ }
+ const count=[...groups.values()].reduce((n,rows)=>n+rows.length,0);
  text($("suggestionCount"),count+" learned "+(count===1?"enchant":"enchants")+" · "+roleNames[suggestionRole]+" · Level "+levelNames[suggestionTier]);
  const guide=$("suggestionGuide");guide.href=suggestionTier!=="end"?"https://mobalytics.gg/wow-forever/guides/enchanting-profession-guide":{physical:"https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/enchants-consumables-pve-dps",caster:"https://www.wowhead.com/forever/guide/classes/mage/fire/enchants-consumables-pve-dps",tank:"https://www.wowhead.com/forever-ptr/guide/classes/warrior/protection/enchants-consumables-pve-tank",healer:"https://www.wowhead.com/forever/guide/classes/paladin/holy/enchants-consumables-pve-healer"}[suggestionRole];text(guide,suggestionTier!=="end"?"leveling enchant guide":"example class guide");
  text($("tierExplanation"),{early:"Keep spending low on gear you will replace quickly.",mid:"Choose good-value upgrades for equipment you will keep for several levels.",end:"Prioritize lasting pre-raid or raid gear; strongest suitable options Poro currently knows."}[suggestionTier]);
- if(!count){empty(out,"No matching learned enchants","Poro will have more options as new recipes are learned.");return}
+ if(!count){empty(out,"No matching suggested enchants",q||filter?"Try another search or select All categories.":"Poro will have more options as new recipes are learned.");return}
  for(const slot of groupOrder){
   if(!groups.has(slot))continue;
   const section=el("section","recipe-group suggestion-group");section.append(el("h2","group-title",slot));
@@ -576,20 +594,34 @@ function renderSuggestions(){
 function syncSuggestedHash(){
  history.replaceState(null,"","#suggested/"+suggestionRole+"/"+suggestionTier)
 }
+function setSuggestionsOpen(open,writeHash=true){
+ hideTooltip();suggestionsOpen=open;
+ $("suggestionToggle").setAttribute("aria-expanded",String(open));
+ $("suggestedPanel").classList.toggle("hidden",!open);
+ $("recipes").classList.toggle("hidden",open);
+ if(open)renderSuggestions();else renderRecipes();
+ if(writeHash){if(open)syncSuggestedHash();else history.replaceState(null,"",location.pathname+location.search)}
+}
 function readSuggestedHash(){
  const parts=location.hash.slice(1).split("/");
- if(parts[0]==="suggested"){if(Object.hasOwn(roleNames,parts[1]))suggestionRole=parts[1];if(Object.hasOwn(levelNames,parts[2]))suggestionTier=parts[2];activate("suggested",false)}
+ if(parts[0]==="suggested"){
+  if(Object.hasOwn(roleNames,parts[1]))suggestionRole=parts[1];
+  if(Object.hasOwn(levelNames,parts[2]))suggestionTier=parts[2];
+  activate("catalog",false);setSuggestionsOpen(true,false)
+ }
  else if(parts[0]==="gear")activate("gear",false);
- else activate("catalog",false)
+ else {setSuggestionsOpen(false,false);activate("catalog",false)}
 }
-
 function activate(which,writeHash=true){
  hideTooltip();tab=which;
- for(const key of ["catalog","suggested","gear"]){$(key+"Panel").classList.toggle("hidden",which!==key);$(key+"Tab").setAttribute("aria-selected",which===key)}
- if(which==="suggested")renderSuggestions();
- if(writeHash){if(which==="suggested")syncSuggestedHash();else history.replaceState(null,"",which==="gear"?"#gear":location.pathname+location.search)}
+ for(const key of ["catalog","gear"]){$(key+"Panel").classList.toggle("hidden",which!==key);$(key+"Tab").setAttribute("aria-selected",which===key)}
+ if(writeHash){if(which==="catalog"&&suggestionsOpen)syncSuggestedHash();else history.replaceState(null,"",which==="gear"?"#gear":location.pathname+location.search)}
 }
-$("catalogTab").onclick=()=>activate("catalog");$("suggestedTab").onclick=()=>activate("suggested");$("gearTab").onclick=()=>activate("gear");$("query").oninput=renderRecipes;$("filter").onchange=renderRecipes;
+$("catalogTab").onclick=()=>{setSuggestionsOpen(false,false);activate("catalog")};
+$("gearTab").onclick=()=>activate("gear");
+$("suggestionToggle").onclick=()=>setSuggestionsOpen(!suggestionsOpen);
+function filterVisibleRecipes(){if(suggestionsOpen)renderSuggestions();else renderRecipes()}
+$("query").oninput=filterVisibleRecipes;$("filter").onchange=filterVisibleRecipes;
 for(const b of document.querySelectorAll("[data-suggestion-role]"))b.onclick=()=>{suggestionRole=b.dataset.suggestionRole;renderSuggestions();syncSuggestedHash()};
 for(const b of document.querySelectorAll("[data-suggestion-tier]"))b.onclick=()=>{suggestionTier=b.dataset.suggestionTier;renderSuggestions();syncSuggestedHash()};
 window.addEventListener("hashchange",readSuggestedHash);
