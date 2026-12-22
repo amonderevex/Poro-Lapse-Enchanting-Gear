@@ -275,7 +275,7 @@ function priceLabel(r){
  const box=el("span","recipe-price-block");
  if(r.isEnchant&&priceCache){
   const cost=estimateCost(r),price=el("span","recipe-price"+(cost===null?" unavailable":""),cost===null?"Estimate unavailable":"≈ "+goldText(cost));
-  price.title=cost===null?"One or more reagents are missing or have insufficient listings":"Estimated material cost; does not include an enchanting service fee";
+  price.title=cost===null?"One or more reagents are missing or have insufficient listings":"Estimated material cost";
   box.append(price)
  }
  box.append(el("span","wowhead-label","Wowhead ↗"));return box
@@ -417,7 +417,7 @@ function showRecipeTooltip(r,anchor){
  if(r.isEnchant&&priceCache){
   const cost=estimateCost(r),section=el("div","tooltip-section");
   const row=el("div","estimate-tooltip");row.append(el("span","","Estimated materials"),el("span","",cost===null?"Unavailable":"≈ "+goldText(cost)));
-  section.append(row,el("div","estimate-tooltip-note",cost===null?"One or more reagents are missing or have insufficient AH listings.":"NA PvE Alliance · Daily estimate based on 24-hour median lowest buyouts. Service fee not included."));t.append(section)
+  section.append(row,el("div","estimate-tooltip-note",cost===null?"One or more reagents are missing or have insufficient AH listings.":"NA PvE Alliance · Daily estimate based on 24-hour median lowest buyouts."));t.append(section)
  }
  revealTooltip(t,anchor,anchor);
 }
