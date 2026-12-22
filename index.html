@@ -323,7 +323,7 @@ const shortRecipeEffects={
   1249071:"25% chance when hit: absorb 50 damage · 5s cooldown",
   13538:"5% chance when hit: absorb 25 damage · 5s cooldown",
   7426:"2% chance when hit: absorb 10 damage · 5s cooldown",
-  13898:"40 Fire damage on hit · ~6 procs/min (Classic estimate)",
+  13898:"40 Fire damage on hit · ~6 procs/min",
   20029:"Chance on hit: −30% movement, +25% time between attacks · 5s",
   1248757:"Spell proc: +100% Spirit for 10s",
   1248760:"When parried or dodged: heal 5% max HP · 10s cooldown",
@@ -510,6 +510,7 @@ function showRecipeTooltip(r,anchor){
  tooltipHeader(t,recipeIcon(r),"✦",r.name,category(r)+(q===null?"":" · "+rarityNames[q]+" formula"));
  const description=typeof r.description==="string"?r.description.trim():"";
  if(description){t.append(el("div","tooltip-section",description))}
+ if(Number(r.id)===13898)t.append(el("p","tooltip-note","Approximate proc rate; not independently verified for Forever."));
  else t.append(el("p","tooltip-note","Effect information unavailable. See Wowhead for details."));
  if(r.isEnchant&&priceCache){
   const cost=estimateCost(r),section=el("div","tooltip-section");
