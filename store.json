@@ -4,5 +4,186 @@
   "meetingPlace": "Ironforge",
   "contact": "",
   "feePolicy": "Bring your own materials. Whisper for availability and pricing.",
-  "fees": {}
+  "fees": {},
+  "itemQualities": {
+    "12927": 3,
+    "13340": 3,
+    "13965": 3,
+    "19107": 3,
+    "19325": 4,
+    "22321": 3,
+    "22340": 3,
+    "226881": 4,
+    "226883": 4,
+    "226885": 3,
+    "226888": 3,
+    "252483": 4,
+    "252605": 4,
+    "272408": 3,
+    "278553": 4,
+    "279910": 3
+  },
+  "statsSnapshot": {
+    "date": "Dec 21, 2026",
+    "groups": [
+      {
+        "name": "General",
+        "values": [
+          {
+            "label": "Health",
+            "value": "4,757"
+          },
+          {
+            "label": "Mana",
+            "value": "3,945"
+          },
+          {
+            "label": "Movement speed",
+            "value": "200%"
+          }
+        ]
+      },
+      {
+        "name": "Primary attributes",
+        "values": [
+          {
+            "label": "Strength",
+            "value": "69"
+          },
+          {
+            "label": "Agility",
+            "value": "443"
+          },
+          {
+            "label": "Stamina",
+            "value": "218"
+          },
+          {
+            "label": "Intellect",
+            "value": "167"
+          },
+          {
+            "label": "Spirit",
+            "value": "85"
+          }
+        ]
+      },
+      {
+        "name": "Weapons",
+        "values": [
+          {
+            "label": "Main hand",
+            "value": "370–441"
+          },
+          {
+            "label": "Ranged",
+            "value": "473–518"
+          },
+          {
+            "label": "Attack power",
+            "value": "977"
+          },
+          {
+            "label": "Ranged attack power",
+            "value": "1,441"
+          }
+        ]
+      },
+      {
+        "name": "Modifiers",
+        "values": [
+          {
+            "label": "Hit chance",
+            "value": "8.1%"
+          },
+          {
+            "label": "Critical strike",
+            "value": "27.4%"
+          },
+          {
+            "label": "Haste",
+            "value": "30.0%"
+          },
+          {
+            "label": "Spell damage",
+            "value": "80"
+          },
+          {
+            "label": "Spell healing",
+            "value": "80"
+          }
+        ]
+      },
+      {
+        "name": "Defense",
+        "values": [
+          {
+            "label": "Defense",
+            "value": "299 / 300"
+          },
+          {
+            "label": "Dodge",
+            "value": "17.7%"
+          },
+          {
+            "label": "Parry",
+            "value": "5.0%"
+          },
+          {
+            "label": "Armor",
+            "value": "2,816"
+          }
+        ]
+      },
+      {
+        "name": "Resistances",
+        "values": [
+          {
+            "label": "Arcane",
+            "value": "8"
+          },
+          {
+            "label": "Fire",
+            "value": "31"
+          },
+          {
+            "label": "Frost",
+            "value": "18"
+          },
+          {
+            "label": "Nature",
+            "value": "8"
+          },
+          {
+            "label": "Shadow",
+            "value": "8"
+          }
+        ]
+      }
+    ]
+  },
+  "itemTooltips": {
+    "252483": [
+      {
+        "left": "Leather · Chest",
+        "right": "Item level 61"
+      },
+      {
+        "left": "Soulbound",
+        "right": "Requires Level 56"
+      },
+      {
+        "left": "187 Armor"
+      },
+      {
+        "left": "+37 Agility"
+      },
+      {
+        "left": "+1.0% Hit Chance"
+      },
+      {
+        "left": "+1.0% Critical Strike Chance"
+      }
+    ]
+  }
 }
