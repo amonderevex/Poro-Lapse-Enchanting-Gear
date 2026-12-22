@@ -54,6 +54,42 @@ nav{display:flex;gap:9px;margin-bottom:18px}.tab{border:1px solid var(--line);ba
 .hidden{display:none!important}.alert{border:1px solid #80594a;background:#30231e;color:#f0ccad;padding:11px 15px;margin:18px 0;border-radius:8px}
 @media(max-width:850px){.paper-doll{grid-template-columns:minmax(0,1fr) minmax(160px,.65fr) minmax(0,1fr);gap:10px}.gear-grid{padding:12px}.slot-marker{flex-basis:53px}.equipment-info{padding:8px 7px}.item-name{font-size:12px}.character-name{font-size:31px}}
 @media(max-width:700px){.wrap{padding:18px 15px 40px}.hero{grid-template-columns:1fr;gap:20px;padding:30px 0 24px}.hero h1{font-size:51px}.contact{padding:16px}.catalog{columns:1}.metric{padding:12px 8px}.metric strong{font-size:18px}.metric span{font-size:11px}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}select{width:100%;min-width:0}.meta{flex-direction:column}.brandbar .realm{font-size:11px}.hero p{font-size:14px}.paper-doll{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.character-center{grid-column:1/-1;grid-row:1;min-height:175px;padding:24px 10px;gap:8px}.character-center::before{width:155px}.character-detail{margin-top:3px;padding-top:7px}.equipment-left{grid-column:1}.equipment-right{grid-column:2;grid-row:2}.equipment-right .equipment-slot{flex-direction:row;text-align:left}.equipment-right .slot-marker{border-left:0;border-right:1px solid #354451}.slot-marker{display:none}.slot-label{display:block}.equipment-info{padding:10px}.item-name{font-size:12px}.weapon-row{grid-template-columns:1fr;margin-top:14px;gap:8px}.weapon-row .equipment-slot{min-height:68px}.equipment-slot{min-height:80px}.subline{align-items:flex-start}.subline .fine:last-child{text-align:right}.recipe-link{gap:8px}}
+/* Compact equipment inspection and stat sheet. */
+.gear-grid{padding:16px}
+.gear-layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(248px,1fr);gap:18px;align-items:start}
+.equipment-pane{min-width:0}
+.paper-doll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.equipment-side{gap:8px}.equipment-left{grid-column:1;grid-row:1}.equipment-right{grid-column:2;grid-row:1}
+.equipment-slot{min-height:70px;border:1px solid color-mix(in srgb,var(--rarity,#7f909b) 55%,#354451);background:linear-gradient(100deg,color-mix(in srgb,var(--rarity,#7f909b) 8%,#111a23),#111a23 65%);border-radius:7px;overflow:hidden}
+.equipment-slot:hover,.equipment-slot:focus-within{border-color:var(--rarity,#a6b5bf);box-shadow:0 0 0 1px color-mix(in srgb,var(--rarity,#a6b5bf) 40%,transparent)}
+.equipment-slot::before{content:"";width:3px;align-self:stretch;flex-shrink:0;background:var(--rarity,#526571)}
+.equipment-right .equipment-slot{flex-direction:row;text-align:left}
+.equipment-info{padding:10px 11px;min-width:0}
+.slot-label{display:block;margin-bottom:4px;font-size:10px;color:var(--muted)}
+.item-name{color:var(--rarityText,var(--gold));font-size:13px}
+.slot-empty{border-color:var(--line);opacity:.65}.slot-empty::before{background:#364957}
+.weapon-row{margin:13px 0 0;max-width:none;gap:8px}
+.weapon-row .equipment-slot{min-height:76px}
+.inspection-note{font-size:12px;color:var(--muted);margin:12px 0 0}
+.stat-sheet{background:#121c25;border:1px solid var(--line);border-radius:9px;padding:12px;min-width:0}
+.stat-heading{font-weight:700;font-size:15px;margin:0 0 10px;color:var(--ink)}
+.stat-group{margin:0 0 11px}
+.stat-group:last-child{margin-bottom:0}
+.stat-group h3{font-size:11px;letter-spacing:.075em;text-transform:uppercase;color:var(--gold);font-weight:700;background:#23323d;margin:0;padding:6px 8px;border-radius:4px}
+.stat-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 8px;font-size:12px;border-bottom:1px solid #35445166;line-height:1.25}
+.stat-line:nth-child(even){background:#1a2731}.stat-line:last-child{border:0}
+.stat-line span:first-child{color:#bdc9d0}.stat-line span:last-child{font-variant-numeric:tabular-nums;font-weight:650;text-align:right;white-space:nowrap;color:var(--ink)}
+.stat-source{font-size:11px;color:var(--muted);margin:0 0 10px}
+.item-tooltip{position:fixed;z-index:1000;pointer-events:none;width:min(350px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:hidden;background:#121720f7;border:1px solid var(--rarity,#758792);border-left:3px solid var(--rarity,#758792);border-radius:9px;padding:14px 16px;box-shadow:0 8px 28px #0009;color:var(--ink);font-size:13px;line-height:1.42}
+.item-tooltip h3{font-size:17px;line-height:1.25;font-weight:700;color:var(--rarityText,var(--gold));margin:0 0 6px;overflow-wrap:anywhere}
+.tooltip-meta{font-size:11px;color:var(--muted);margin:0 0 9px}
+.tooltip-line{display:flex;justify-content:space-between;align-items:baseline;gap:13px;margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tooltip-line>span{min-width:0}.tooltip-line>span:last-child{text-align:right}
+.tooltip-line>span:only-child{text-align:left}
+.tooltip-enchant{font-size:13px;color:var(--jade);border-top:1px solid var(--line);margin-top:9px;padding-top:7px}
+.tooltip-note{font-size:11px;color:var(--muted);margin:8px 0 0}
+@media(max-width:850px){.gear-layout{grid-template-columns:1fr}.stat-sheet{max-width:none}.paper-doll{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){.gear-grid{padding:10px}.paper-doll{gap:6px}.equipment-slot{min-height:84px}.equipment-info{padding:8px}.item-name{font-size:12px}.weapon-row{grid-template-columns:1fr}.stat-line{font-size:13px}.equipment-right{grid-column:2;grid-row:1}.equipment-left{grid-column:1;grid-row:1}}
 </style>
 </head>
 <body>
@@ -74,6 +110,7 @@ nav{display:flex;gap:9px;margin-bottom:18px}.tab{border:1px solid var(--line);ba
 <section id="gearPanel" class="hidden" role="tabpanel" aria-labelledby="gearTab"><div class="subline"><strong id="profile">Character profile</strong><span class="fine" id="gearDate"></span></div><div id="gear" class="gear-grid"></div></section>
 <footer class="meta"><span>World of Warcraft: Forever · Independent player storefront.</span><span>Prices and availability confirmed in-game.</span></footer>
 </main>
+<div id="itemTooltip" role="tooltip" class="item-tooltip hidden"></div>
 <script>
 "use strict";
 const $=s=>document.getElementById(s), text=(node,value)=>node.textContent=value??"", el=(tag,cls,content)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(content!=null)text(n,content);return n};
@@ -108,43 +145,88 @@ const leftSlots=["Head","Neck","Shoulders","Cloak","Chest","Wrists"];
 const rightSlots=["Gloves","Waist","Legs","Boots","Ring 1","Ring 2","Trinket 1","Trinket 2"];
 const weaponSlots=["Main Hand","Off-Hand","Ranged"];
 const possible=new Set(["Head","Neck","Cloak","Chest","Wrists","Gloves","Legs","Boots","Main Hand","Off-Hand","Ranged","Shoulders"]);
+const rarityNames=["Poor","Common","Uncommon","Rare","Epic","Legendary","Artifact","Heirloom"];
+const rarityColors=["#9d9d9d","#e5e8ed","#1eff00","#0070dd","#a335ee","#ff8000","#e6cc80","#00ccff"];
+const rarityText=["#b1b1b1","#e5e8ed","#76e270","#62b2ff","#ca83ff","#ffad5a","#e6cc80","#72d8ff"];
+function validQuality(n){return Number.isInteger(n)&&n>=0&&n<rarityColors.length}
+function quality(g){if(!g)return null;if(validQuality(g.quality))return g.quality;const fallback=store.itemQualities?.[String(g.itemID)];return validQuality(fallback)?fallback:null}
+function grade(g){const q=quality(g);return {name:q===null?"":rarityNames[q],color:q===null?(/^([0-9a-f]{6})$/i.test(g?.qualityColor||"")?"#"+g.qualityColor:"#7b8e9b"):rarityColors[q],text:q===null?(/^([0-9a-f]{6})$/i.test(g?.qualityColor||"")?"#"+g.qualityColor:"var(--gold)"):rarityText[q]}}
+function putGrade(node,g){const v=grade(g);node.style.setProperty("--rarity",v.color);node.style.setProperty("--rarityText",v.text);return v}
+function hexColor(v){return typeof v==="string"&&/^[0-9a-f]{6}$/i.test(v)?"#"+v:null}
+let tipAnchor=null;
+function hideTooltip(){const t=$("itemTooltip");if(tipAnchor)tipAnchor.removeAttribute("aria-describedby");tipAnchor=null;t.classList.add("hidden")}
+function placeTooltip(anchor){
+ const t=$("itemTooltip"),r=anchor.getBoundingClientRect(),p=10,box=t.getBoundingClientRect();
+ let x=r.right+p;if(x+box.width>window.innerWidth-p)x=r.left-box.width-p;if(x<p)x=Math.min(Math.max(p,r.left),window.innerWidth-box.width-p);
+ let y=Math.min(Math.max(p,r.top),Math.max(p,window.innerHeight-box.height-p));t.style.left=Math.max(p,x)+"px";t.style.top=y+"px"
+}
+function showTooltip(g,anchor,described){
+ if(!g)return;hideTooltip();const t=$("itemTooltip");t.replaceChildren();const v=putGrade(t,g);
+ t.append(el("h3","",g.name),el("div","tooltip-meta",[g.slot,v.name].filter(Boolean).join(" · ")));
+ const live=Array.isArray(g.tooltip)&&g.tooltip.length?g.tooltip:null;
+ const fallback=store.itemTooltips?.[String(g.itemID)];const rows=live||(Array.isArray(fallback)?fallback:[]);
+ let enchantShown=false;const normalizedEnchant=v=>String(v||"").toLowerCase().replace(/^enchanted:\s*/,"").split(/\s+/).sort().join(" ");
+ for(const row of rows){
+  if(!row||typeof row!=="object")continue;
+  const left=typeof row.left==="string"?row.left:"",right=typeof row.right==="string"?row.right:"";
+  if(!left&&!right)continue;if(left.trim().toLowerCase()===String(g.name||"").trim().toLowerCase())continue;
+  if(g.enchantText&&(left.toLowerCase().includes(g.enchantText.toLowerCase())||normalizedEnchant(left)===normalizedEnchant(g.enchantText)))enchantShown=true;
+  const line=el("div","tooltip-line"),a=el("span","",left);const lc=hexColor(row.leftColor);if(lc)a.style.color=lc;line.append(a);
+  if(right){const b=el("span","",right),rc=hexColor(row.rightColor);if(rc)b.style.color=rc;line.append(b)}t.append(line)
+ }
+ if(g.enchantText&&!enchantShown)t.append(el("div","tooltip-enchant",g.enchantText));
+ else if(g.enchantID>0&&!g.enchantText)t.append(el("div","tooltip-enchant","Permanent enchant #"+g.enchantID));
+ if(!rows.length)t.append(el("p","tooltip-note","Detailed item stats available after the next gear export."));
+ else if(!live)t.append(el("p","tooltip-note","Item details from the supplied screenshot."));
+ t.classList.remove("hidden");tipAnchor=described;described.setAttribute("aria-describedby","itemTooltip");placeTooltip(anchor)
+}
+window.addEventListener("scroll",hideTooltip,{passive:true});window.addEventListener("resize",hideTooltip);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTooltip()});
 function equipmentSlot(slot,g){
- const row=el("article","equipment-slot"+(g?"":" slot-empty"));row.setAttribute("aria-label",slot);
- const marker=el("div","slot-marker",slot);marker.setAttribute("aria-hidden","true");
+ const row=el("article","equipment-slot"+(g?"":" slot-empty"));row.setAttribute("aria-label",slot);putGrade(row,g);
  const info=el("div","equipment-info");info.append(el("div","slot-label",slot));
  if(g){
-  const a=link("item",g.itemID,g.name);a.className="item-name";
-  if(/^[0-9a-f]{6}$/i.test(g.qualityColor||"")&&!["000000","ffffff"].includes(g.qualityColor.toLowerCase()))a.style.color="#"+g.qualityColor;
-  info.append(a);
+  const a=link("item",g.itemID,g.name);a.className="item-name";info.append(a);
   if(g.enchantText||g.enchantID>0)info.append(el("div","enchant",g.enchantText||"Permanent enchant #"+g.enchantID));
-  else if(possible.has(slot))info.append(el("div","enchant missing","No enchant detected"))
+  else if(possible.has(slot))info.append(el("div","enchant missing","No enchant detected"));
+  row.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")showTooltip(g,row,a)});
+  row.addEventListener("pointerleave",hideTooltip);
+  a.addEventListener("focus",()=>showTooltip(g,row,a));a.addEventListener("blur",hideTooltip);
  }else info.append(el("div","item-name","Empty"));
- row.append(marker,info);return row
+ row.append(info);return row
+}
+function renderStats(){
+ const panel=el("aside","stat-sheet");panel.setAttribute("aria-label","Character stats");panel.append(el("h2","stat-heading","Character stats"));
+ const live=Array.isArray(data.stats)&&data.stats.length?data.stats:null;
+ const groups=live||store.statsSnapshot?.groups||[];
+ if(!groups.length){panel.append(el("p","fine","No character stats exported yet."));return panel}
+ panel.append(el("p","stat-source",live?"Saved with gear · "+date(data.gearUpdated):"Screenshot snapshot · "+(store.statsSnapshot?.date||"")));
+ for(const group of groups){
+  if(!Array.isArray(group.values)||!group.values.length)continue;
+  const section=el("section","stat-group");section.append(el("h3","",group.name));
+  for(const stat of group.values){if(stat.value===null||stat.value===undefined||stat.value==="")continue;const row=el("div","stat-line");row.append(el("span","",stat.label),el("span","",String(stat.value)));section.append(row)}
+  panel.append(section)
+ }
+ return panel
 }
 function renderGear(){
- const target=$("gear");target.replaceChildren();
+ hideTooltip();const target=$("gear");target.replaceChildren();
  if(!data.gear.length){empty(target,"No gear snapshot yet","Equipped gear and permanent enchants will appear after the first export.");return}
  const p=data.profile||{};
- text($("profile"),"Equipment");text($("gearDate"),"Gear saved "+date(data.gearUpdated));
+ text($("profile"),[p.name,p.level?"Level "+p.level:null,p.class].filter(Boolean).join(" · "));text($("gearDate"),"Gear saved "+date(data.gearUpdated));
+ const layout=el("div","gear-layout"),pane=el("div","equipment-pane"),doll=el("div","paper-doll"),left=el("div","equipment-side equipment-left"),right=el("div","equipment-side equipment-right");
+ left.setAttribute("aria-label","Armor and accessories");right.setAttribute("aria-label","Armor, rings and trinkets");
  const bySlot=new Map(data.gear.map(g=>[g.slot,g]));
- const doll=el("div","paper-doll"),left=el("div","equipment-side equipment-left"),right=el("div","equipment-side equipment-right"),center=el("div","character-center");
- left.setAttribute("aria-label","Armor and accessories");right.setAttribute("aria-label","Armor, rings and trinkets");center.setAttribute("aria-label","Character summary");
  for(const slot of leftSlots)left.append(equipmentSlot(slot,bySlot.get(slot)));
  for(const slot of rightSlots)right.append(equipmentSlot(slot,bySlot.get(slot)));
- center.append(el("h2","character-name",p.name||"Character"));
- const classLine=[p.level?"Level "+p.level:null,p.class].filter(Boolean).join(" · ");
- if(classLine)center.append(el("div","character-class",classLine));
- if(p.faction||p.realm)center.append(el("div","character-faction",[p.faction,p.realm].filter(Boolean).join(" · ")));
- const enchanted=data.gear.filter(g=>g.enchantText||g.enchantID>0).length;
- const detail=el("div","character-detail");detail.append(el("strong","",String(enchanted)),el("span","","Equipment enchants detected"));center.append(detail);
- doll.append(left,center,right);target.append(doll);
- const weapons=el("div","weapon-row");weapons.setAttribute("aria-label","Weapons");
- for(const slot of weaponSlots)weapons.append(equipmentSlot(slot,bySlot.get(slot)));
- target.append(weapons);
+ doll.append(left,right);pane.append(doll);
+ const weapons=el("div","weapon-row");weapons.setAttribute("aria-label","Weapons");for(const slot of weaponSlots)weapons.append(equipmentSlot(slot,bySlot.get(slot)));pane.append(weapons);
  const known=new Set([...leftSlots,...rightSlots,...weaponSlots]);const additional=data.gear.filter(g=>!known.has(g.slot));
- if(additional.length){const more=el("div","weapon-row");for(const g of additional)more.append(equipmentSlot(g.slot,g));target.append(more)}
+ if(additional.length){const more=el("div","weapon-row");for(const g of additional)more.append(equipmentSlot(g.slot,g));pane.append(more)}
+ pane.append(el("p","inspection-note","Hover an item to inspect it. Click its name to open Wowhead."));
+ layout.append(pane,renderStats());target.append(layout)
 }
-function activate(which){tab=which;$("catalogPanel").classList.toggle("hidden",which!=="catalog");$("gearPanel").classList.toggle("hidden",which!=="gear");$("catalogTab").setAttribute("aria-selected",which==="catalog");$("gearTab").setAttribute("aria-selected",which==="gear")}
+function activate(which){hideTooltip();tab=which;$("catalogPanel").classList.toggle("hidden",which!=="catalog");$("gearPanel").classList.toggle("hidden",which!=="gear");$("catalogTab").setAttribute("aria-selected",which==="catalog");$("gearTab").setAttribute("aria-selected",which==="gear")}
 $("catalogTab").onclick=()=>activate("catalog");$("gearTab").onclick=()=>activate("gear");$("query").oninput=renderRecipes;$("filter").onchange=renderRecipes;
 $("share").onclick=async()=>notify(await copy(location.href.split("#")[0])?"Site link copied.":"Copy the address from your browser.");
 $("whisper").onclick=async()=>notify(await copy("/w "+contact+" Hi! Are you available for an enchant?")?"Whisper copied.":"Couldn't copy automatically.");
