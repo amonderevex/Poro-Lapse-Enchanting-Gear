@@ -10,7 +10,7 @@
   "skill": 300,
   "maxSkill": 300,
   "gearUpdated": 1797917272,
-  "recipesUpdated": 1797917272,
+  "recipesUpdated": 1797923135,
   "recipes": [
     {
       "id": 1249114,
@@ -639,6 +639,34 @@
             {
               "id": 11137,
               "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13931,
+      "name": "Enchant Bracer - Deflection",
+      "description": "Permanently enchant bracers to grant +7 Defense.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11174,
+              "name": "Lesser Nether Essence"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Dream Dust"
             }
           ]
         }
@@ -2151,6 +2179,25 @@
             {
               "id": 11176,
               "name": "Item #11176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20017,
+      "name": "Enchant Shield - Greater Stamina",
+      "description": "Permanently enchant a shield to grant +9 Stamina.",
+      "isEnchant": true,
+      "categoryID": 2503,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Dream Dust"
             }
           ]
         }
