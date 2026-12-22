@@ -237,6 +237,11 @@ select{min-width:178px}
   .equipment-side{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:10px}
  }
 }
+.currency-value{white-space:nowrap;font-variant-numeric:tabular-nums}
+.coin-g{color:#e7c981}
+.coin-s{color:#e0e5e9}
+.coin-c{color:#cd9b79}
+.coin-approx{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -294,10 +299,20 @@ function goldText(copper){
  if(copper>=10000){const silver=Math.round(copper/100);return Math.floor(silver/100)+"g"+(silver%100?" "+String(silver%100).padStart(2,"0")+"s":"")}
  const s=Math.floor(copper/100),c=copper%100;return (s?s+"s":"")+(c?(s?" ":"")+c+"c":"")||"0c";
 }
+function currencyDisplay(copper){
+ const span=el("span","currency-value");span.append(el("span","coin-approx","≈ "));
+ const parts=goldText(copper).split(" ");
+ parts.forEach((part,i)=>{
+  if(i)span.append(document.createTextNode(" "));
+  const unit=part.slice(-1);span.append(el("span","coin-"+unit,part));
+ });
+ return span;
+}
 function priceLabel(r){
  const box=el("span","recipe-price-block");
  if(r.isEnchant&&priceCache){
-  const cost=estimateCost(r),price=el("span","recipe-price"+(cost===null?" unavailable":""),cost===null?"Estimate unavailable":"≈ "+goldText(cost));
+  const cost=estimateCost(r),price=el("span","recipe-price"+(cost===null?" unavailable":""));
+  if(cost===null)text(price,"Estimate unavailable");else price.append(currencyDisplay(cost));
   price.title=cost===null?"One or more reagents are missing or have insufficient listings":"Estimated material cost";
   box.append(price)
  }
@@ -521,7 +536,7 @@ function showRecipeTooltip(r,anchor){
  else t.append(el("p","tooltip-note","Effect information unavailable. See Wowhead for details."));
  if(r.isEnchant&&priceCache){
   const cost=estimateCost(r),section=el("div","tooltip-section");
-  const row=el("div","estimate-tooltip");row.append(el("span","","Estimated materials"),el("span","",cost===null?"Unavailable":"≈ "+goldText(cost)));
+  const row=el("div","estimate-tooltip");row.append(el("span","","Estimated materials"),cost===null?el("span","","Unavailable"):currencyDisplay(cost));
   section.append(row,el("div","estimate-tooltip-note",cost===null?"One or more reagents are missing or have insufficient AH listings.":"NA PvE Alliance · Daily estimate based on 24-hour median lowest buyouts."));t.append(section)
  }
  revealTooltip(t,anchor,anchor);
