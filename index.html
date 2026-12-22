@@ -116,28 +116,32 @@ select{min-width:178px}
 .item-tooltip{
  --rarity:#9db8a5;--rarityText:var(--moon);
  position:fixed;z-index:1000;pointer-events:none;width:min(375px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:hidden;
- background:linear-gradient(148deg,color-mix(in srgb,var(--rarity) 10%,#1c2222),#141c19 68%);
- border:1px solid color-mix(in srgb,var(--rarity) 65%,#354b3d);border-radius:8px;padding:15px 16px;
- box-shadow:0 0 0 3px #0b110f,0 12px 36px #0009;color:var(--ink);font-size:13px;line-height:1.4;
+ background:linear-gradient(148deg,color-mix(in srgb,var(--rarity) 16%,#1b2021),#151b19 73%);
+ border:1px solid color-mix(in srgb,var(--rarity) 80%,#354b3d);border-radius:8px;padding:15px 16px;
+ box-shadow:0 0 0 3px #0b110f,0 0 10px color-mix(in srgb,var(--rarity) 18%,transparent),0 12px 36px #0009;color:#f0f3ed;font-size:13px;line-height:1.4;
 }
 .tooltip-head{display:flex;align-items:center;gap:11px;margin-bottom:9px}
 .tooltip-icon{width:51px;height:51px;padding:2px}
 .tooltip-heading{flex:1;min-width:0}
-.item-tooltip h3{font:500 20px/1.18 Georgia,serif;color:var(--rarityText);margin:0 0 4px;overflow-wrap:anywhere}
-.tooltip-meta{font-size:12px;color:var(--muted);line-height:1.3}
-.tooltip-binding{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 9px;font-size:11px;color:#b4c1b6;margin:3px 0 4px}
-.tooltip-section{border-top:1px solid color-mix(in srgb,var(--rarity) 24%,var(--line));margin-top:10px;padding-top:8px}
-.tooltip-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:3px 0;color:var(--ink);font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.item-tooltip h3{font:600 21px/1.18 Georgia,serif;color:var(--rarityText);margin:0 0 4px;overflow-wrap:anywhere}
+.tooltip-meta{font-size:12px;color:#d4ddd2;line-height:1.3}
+.tooltip-binding{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 9px;font-size:11px;color:#d4ddd2;margin:3px 0 4px}
+.tooltip-section{border-top:1px solid color-mix(in srgb,var(--rarity) 45%,#544a3f);margin-top:10px;padding-top:8px}
+.tooltip-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:3px 0;color:#f3f4ef;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
 .tooltip-line>span{min-width:0}.tooltip-line>span:last-child{text-align:right}.tooltip-line>span:only-child{text-align:left}
-.tooltip-line.dps{font:500 20px/1.3 Georgia,serif;color:#dce5da;margin:1px 0 5px}
-.tooltip-line.effect,.tooltip-enchant,.tooltip-line.enchant-line{color:var(--sage)}
+.tooltip-base .tooltip-line{font-weight:525}
+.tooltip-line.dps{font:600 20px/1.3 Georgia,serif;color:#fcf4dc;margin:1px 0 5px}
+.tooltip-line.effect,.tooltip-enchant{color:#98f19a;font-weight:525}
+.tooltip-line.enchant-line{color:#b3ff86}
 .tooltip-line.enchant-line{font-weight:600}
-.tooltip-line.enchant-line>span::before{content:"✦ ";color:var(--sage)}
-.tooltip-footer .tooltip-line{font-size:11px;color:var(--muted)}
+.tooltip-line.enchant-line>span::before{content:"✦ ";color:#b3ff86}
+.tooltip-footer .tooltip-line{font-size:11px;color:#c9d2c8}
 .tooltip-set .tooltip-line{font-size:12px}
-.tooltip-set .tooltip-line:first-child{font-weight:600;color:var(--moon)}
+.tooltip-set .tooltip-line:first-child{font-weight:700;color:#f1d382}
+.tooltip-set .tooltip-line.effect{color:#a4f59d}
+.tooltip-set .tooltip-line.inactive-set{color:#9ba8a0}
 .tooltip-note{font-size:11px;color:var(--muted);margin:8px 0 0}
-.recipe-tooltip .tooltip-section{color:#b9d9bd;font-size:14px;line-height:1.5}
+.recipe-tooltip .tooltip-section{color:#a9f5b0;font-size:14px;font-weight:500;line-height:1.5}
 .meta{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:30px;padding-top:15px;color:var(--muted);font-size:12px}
 .hidden{display:none!important}
 .alert{border:1px solid #725b48;background:#332a20;color:#e5cfb2;padding:12px 15px;margin:16px 0;border-radius:7px}
@@ -253,7 +257,7 @@ const weaponSlots=["Main Hand","Off-Hand","Ranged"];
 const possible=new Set(["Head","Neck","Cloak","Chest","Wrists","Gloves","Legs","Boots","Main Hand","Off-Hand","Ranged","Shoulders"]);
 const rarityNames=["Poor","Common","Uncommon","Rare","Epic","Legendary","Artifact","Heirloom"];
 const rarityColors=["#9d9d9d","#e5e8ed","#1eff00","#0070dd","#a335ee","#ff8000","#e6cc80","#00ccff"];
-const rarityText=["#b1b7b2","#d9e1dc","#a8d2a3","#8abce4","#c1a2ea","#e9b484","#e1d09c","#8ccbd0"];
+const rarityText=["#c0c5c0","#f1f3ef","#79e981","#72baff","#d293ff","#ffb067","#f0d78b","#7ce6f6"];
 function validQuality(n){return Number.isInteger(n)&&n>=0&&n<rarityColors.length}
 function quality(g){if(!g)return null;if(validQuality(g.quality))return g.quality;const fallback=store.itemQualities?.[String(g.itemID)];return validQuality(fallback)?fallback:null}
 function grade(g){const q=quality(g);return {name:q===null?"":rarityNames[q],color:q===null?(/^([0-9a-f]{6})$/i.test(g?.qualityColor||"")?"#"+g.qualityColor:"#7b8e9b"):rarityColors[q],text:q===null?(/^([0-9a-f]{6})$/i.test(g?.qualityColor||"")?"#"+g.qualityColor:"var(--sage)"):rarityText[q]}}
@@ -293,7 +297,7 @@ function attachTooltip(anchor,described,show){
 function tooltipLine(row,cls){
  const line=el("div","tooltip-line"+(cls?" "+cls:"")),a=el("span","",row.left);
  const color=hexColor(row.leftColor);
- if(color&&!["#ffffff","#00ff00"].includes(color.toLowerCase())&&!cls?.includes("enchant")&&cls!=="dps")a.style.color=({"#ffd200":"#c7b5e5","#ffff97":"#c2c9aa","#ff80ff":"#c9a8d7","#808080":"#929f96"})[color.toLowerCase()]||color;
+ if(color&&!["#ffffff","#00ff00"].includes(color.toLowerCase())&&!cls?.includes("enchant")&&cls!=="dps")a.style.color=({"#ffd200":"#f1d382","#ffff97":"#f2dfa7","#ff80ff":"#e5a1f6","#808080":"#9ba8a0"})[color.toLowerCase()]||color;
  line.append(a);
  if(row.right){const b=el("span","",row.right),rc=hexColor(row.rightColor);if(rc&&rc.toLowerCase()!=="#ffffff")b.style.color=rc;line.append(b)}
  return line
@@ -322,7 +326,7 @@ function showTooltip(g,anchor,described){
   if(/^Durability/i.test(l)){footer.push(row);continue}
   if(/^Enchanted:/i.test(l)){enchants.push({...row,left:l.replace(/^Enchanted:\s*/i,""),kind:"enchant-line"});continue}
   if(/\(\d+\/\d+\)$/.test(l)){inSet=true;sets.push(row);continue}
-  if(/^(?:\(\d+\) )?Set:/i.test(l)){sets.push({...row,kind:raw.leftColor?.toLowerCase()==="00ff00"?"effect":undefined});continue}
+  if(/^(?:\(\d+\) )?Set:/i.test(l)){sets.push({...row,kind:raw.leftColor?.toLowerCase()==="00ff00"?"effect":"inactive-set"});continue}
   if(inSet&&/^\s{2,}/.test(left))continue;
   if(/^\(.*damage per second\)$/i.test(l)){base.unshift({...row,left:l.slice(1,-1),kind:"dps"});continue}
   if(/^(Equip:|Use:|Chance on hit:)/i.test(l)||raw.leftColor?.toLowerCase()==="00ff00"){effects.push({...row,kind:"effect"});continue}
@@ -338,7 +342,7 @@ function showTooltip(g,anchor,described){
  revealTooltip(t,anchor,described);
 }
 function showRecipeTooltip(r,anchor){
- hideTooltip();const t=$("itemTooltip");t.replaceChildren();t.classList.add("recipe-tooltip");t.style.setProperty("--rarity","#8aa995");t.style.setProperty("--rarityText","#c7b5e5");
+ hideTooltip();const t=$("itemTooltip");t.replaceChildren();t.classList.add("recipe-tooltip");t.style.setProperty("--rarity","#83dca0");t.style.setProperty("--rarityText","#dfb3ff");
  tooltipHeader(t,recipeIcon(r),"✦",r.name,category(r));
  const description=typeof r.description==="string"?r.description.trim():"";
  if(description){t.append(el("div","tooltip-section",description))}
