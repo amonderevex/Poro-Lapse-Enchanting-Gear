@@ -217,6 +217,19 @@ select{min-width:178px}
 .recipe-link .recipe-name,.suggested-detail .recipe-name{color:var(--rarityText,var(--ink))}
 .recipe-link .recipe-icon{border-color:var(--rarity,#536c5a)}
 .recipe-link[data-formula-quality="2"] .recipe-name,.recipe-link[data-formula-quality="3"] .recipe-name,.recipe-link[data-formula-quality="4"] .recipe-name,.recipe-link[data-formula-quality="5"] .recipe-name{font-weight:600}
+
+/* Compact effect subtitles: keep rarity on the name, use restrained hues for effects. */
+.recipe-detail{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.recipe-detail .recipe-name{flex:none}
+.recipe-effect,.suggested-effect{font-size:12px;line-height:1.4;font-weight:450;color:#b3cbb9;overflow-wrap:anywhere}
+[data-effect-tone="damage"]{color:#e8a296}
+[data-effect-tone="frost"]{color:#a6cfe8}
+[data-effect-tone="healing"]{color:#a5d9a7}
+[data-effect-tone="magic"]{color:#c5b5e9}
+[data-effect-tone="mana"]{color:#abcce6}
+[data-effect-tone="stat"]{color:#b3cbb9}
+@media(max-width:560px){.recipe-effect,.suggested-effect{font-size:11.5px}}
+
 </style>
 </head>
 <body>
@@ -303,9 +316,80 @@ function date(ts){if(!Number.isFinite(ts)||ts<=0)return "Not exported";const d=n
 function link(kind,id,name){const a=el("a","",name);if(Number.isInteger(+id)&&+id>0){a.href="https://www.wowhead.com/forever/"+kind+"="+Number(id);a.target="_blank";a.rel="noopener noreferrer"}return a}
 function empty(container,title,copy){const c=el("div","empty");c.append(el("b","",title),el("div","",copy));container.replaceChildren(c)}
 const groupOrder=["Weapon","2H Weapon","Shield","Off-Hand","Head / Legs","Necklace","Cloak","Chest","Bracer","Gloves","Boots","Other enchants","Other crafts"];
+
+// Keep the catalog readable at a glance. Exact proc wording follows the learned
+// spell descriptions; omit unknown proc rates rather than inventing a percentage.
+const shortRecipeEffects={
+  1249071:"25% chance when hit: absorb 50 damage · 5s cooldown",
+  13538:"5% chance when hit: absorb 25 damage · 5s cooldown",
+  7426:"2% chance when hit: absorb 10 damage · 5s cooldown",
+  13898:"Chance on hit: 40 Fire damage",
+  20029:"Chance on hit: slow movement and attack speed",
+  1248757:"Spell proc: +100% Spirit for 10s",
+  1248760:"When parried or dodged: heal 5% max HP · 10s cooldown",
+  1248805:"Chance after a non-crit direct spell: next direct spell gains +100% crit chance",
+  1248636:"+100 Healing, +34 Spell damage",
+  1249058:"+11 Healing, +4 Spell damage",
+  1219579:"+6 Intellect, +5 Spirit",
+  25127:"+10 Mana / 5s, +20 Healing · 30 min",
+  25125:"+5 Mana / 5s, +10 Healing · 30 min",
+  25124:"+8 Spell power · 30 min",
+  25126:"+16 Spell power · 30 min",
+  25128:"+24 Spell power · 30 min",
+  1245320:"1 Strange Dust → 3 Motes of Magic"
+};
+const recipeStatLabels={
+ "agility":"Agility","strength":"Strength","stamina":"Stamina","intellect":"Intellect","spirit":"Spirit",
+ "defense":"Defense","defense skill":"Defense","armor":"Armor","damage":"Weapon damage",
+ "spell power":"Spell power","spellpower":"Spell power","spell damage and healing":"Spell power","damage and healing":"Spell power",
+ "spell damage":"Spell damage","healing":"Healing","all stats":"All stats","all resistances":"All resistances",
+ "fire resistance":"Fire resistance","frost resistance":"Frost resistance","nature resistance":"Nature resistance",
+ "shadow resistance":"Shadow resistance","arcane resistance":"Arcane resistance","holy resistance":"Holy resistance",
+ "movement speed":"Movement speed","haste":"Haste","attack power":"Attack power","critical strike chance":"Crit chance",
+ "hit chance":"Hit chance","mana":"Mana","health":"Health","block":"Block","dodge":"Dodge"
+};
+const recipeStatPattern=Object.keys(recipeStatLabels).sort((a,b)=>b.length-a.length).join("|");
+function recipeEffect(r){
+ if(Object.hasOwn(shortRecipeEffects,r.id))return shortRecipeEffects[r.id];
+ const desc=String(r.description||"").trim().replace(/\s+/g," ");
+ if(!r.isEnchant&&!/^enchant\b/i.test(r.name||""))return "";
+ // Use the numbers in the spell export itself, not guessed stat tiers.
+ const clean=desc.replace(/[.!]+$/,"");
+ const statLabel=s=>recipeStatLabels[s.toLowerCase()];
+ let m;
+ // Only use single-stat shorthand for simple single-value enchant effects.
+ const values=clean.replace(/\b[12]H\b/gi,"").match(/\d+(?:\.\d+)?/g)||[];
+ if(values.length===1&&!/\b(?:chance|proc|occasionally|often|when|sometimes)\b/i.test(clean)){
+ if(m=clean.match(/resistance to all schools of magic by (\d+)$/i))return "+"+m[1]+" All resistances";
+ if(m=clean.match(/resistance to (fire|frost|nature|shadow|arcane|holy) by (\d+)$/i))return "+"+m[2]+" "+m[1][0].toUpperCase()+m[1].slice(1).toLowerCase()+" resistance";
+ if(m=clean.match(new RegExp("\\b("+recipeStatPattern+")(?: of the (?:wearer|bearer))? (?:is increased |by up to |by |of |done by up to )?(?:by )?\\+?(\\d+%?)$","i")))return "+"+m[2]+" "+statLabel(m[1]);
+ if(m=clean.match(new RegExp("\\+?(\\d+%?)\\s+(?:(?:additional\\s+)?(?:points?\\s+of\\s+|point\\s+of\\s+|to\\s+)?(?:additional\\s+)?)("+recipeStatPattern+")$","i")))return "+"+m[1]+" "+statLabel(m[2]);
+ if(m=clean.match(new RegExp("\\+?(\\d+%?)\\s+to\\s+("+recipeStatPattern+")$","i")))return "+"+m[1]+" "+statLabel(m[2]);
+ }
+ // Later scans can add new recipes without requiring a site update. Preserve a
+ // short exported effect when it is not one of the known simple stat patterns.
+ const fallback=clean.replace(/^(?:permanently )?enchant .+?\b(?:to|so that|so it|so they)\s+/i,"");
+ if(fallback&&fallback!==clean&&fallback.length<=105)return fallback[0].toUpperCase()+fallback.slice(1);
+ return "";
+}
+function effectTone(r,effect){
+ const n=String(r.name||"").toLowerCase(),s=String(effect||"").toLowerCase();
+ if(/icy chill|frost (?:damage|power)|winter's might/.test(n+" "+s))return "frost";
+ if(/fiery weapon|fire (?:damage|power)|weapon damage|demonslaying|beastslayer|elemental slayer/.test(n+" "+s))return "damage";
+ if(/healing|heal \d|recovery|lifestealing/.test(n+" "+s)&&!/spell power/.test(s))return "healing";
+ if(/spell power|spellpower|spell damage|revelation|critical strike|crit chance/.test(n+" "+s))return "magic";
+ if(/intellect|mana|spirit|insight/.test(n+" "+s))return "mana";
+ return "stat";
+}
+function effectLine(r,effect,cls="recipe-effect"){
+ const node=el("span",cls,effect);
+ node.dataset.effectTone=effectTone(r,effect);
+ return node;
+}
+
 function renderRecipes(){
  hideTooltip();const target=$("recipes"),q=$("query").value.toLowerCase().trim(),filter=$("filter").value;
- const recipes=data.recipes.filter(r=>(!filter||category(r)===filter)&&[r.name,category(r)].join(" ").toLowerCase().includes(q));
+ const recipes=data.recipes.filter(r=>(!filter||category(r)===filter)&&[r.name,category(r),recipeEffect(r)].join(" ").toLowerCase().includes(q));
  text($("results"),recipes.length+" of "+data.recipes.length+" recipes");target.replaceChildren();
  if(!data.recipes.length){empty(target,"Catalog not exported yet","Check back after the first character snapshot is published.");return}
  if(!recipes.length){empty(target,"No matches","Try another search or select all categories.");return}
@@ -316,7 +400,11 @@ function renderRecipes(){
   const group=el("section","recipe-group");
   group.append(el("h2","group-title",c));
   for(const r of byGroup.get(c)){
-   const a=link("spell",r.id,"");a.className="recipe-link";applyRecipeGrade(a,r);a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),el("span","recipe-name",r.name),priceLabel(r));a.setAttribute("aria-label",r.name+priceAria(r)+" — view on Wowhead (opens in a new tab)");attachTooltip(a,a,()=>showRecipeTooltip(r,a));group.append(a)
+   const a=link("spell",r.id,"");a.className="recipe-link";applyRecipeGrade(a,r);
+   const effect=recipeEffect(r),details=el("span","recipe-detail");details.append(el("span","recipe-name",r.name));
+   if(effect)details.append(effectLine(r,effect));
+   a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),details,priceLabel(r));
+   a.setAttribute("aria-label",r.name+(effect?" — "+effect:"")+priceAria(r)+" — view on Wowhead (opens in a new tab)");attachTooltip(a,a,()=>showRecipeTooltip(r,a));group.append(a)
   }
   target.append(group)
  }
@@ -749,7 +837,7 @@ function renderSuggestions(){
  const {groups}=resolveSuggestions(suggestionClass,suggestionSpec,suggestionTier,data.recipes);
  const q=$("query").value.toLowerCase().trim(),filter=$("filter").value;
  for(const [slot,rows] of groups){
-  const visible=rows.filter(e=>(!filter||category(e.recipe)===filter)&&[e.recipe.name,slot,e.effect,...e.why].join(" ").toLowerCase().includes(q));
+  const visible=rows.filter(e=>(!filter||category(e.recipe)===filter)&&[e.recipe.name,slot,recipeEffect(e.recipe),e.effect,...e.why].join(" ").toLowerCase().includes(q));
   if(visible.length)groups.set(slot,visible);else groups.delete(slot)
  }
  const count=[...groups.values()].reduce((n,rows)=>n+rows.length,0);
@@ -761,9 +849,9 @@ function renderSuggestions(){
   const section=el("section","recipe-group suggestion-group");section.append(el("h2","group-title",slot));
   for(const entry of groups.get(slot)){
    const r=entry.recipe,a=link("spell",r.id,"");a.className="recipe-link suggested-link";applyRecipeGrade(a,r);
-   const details=el("div","suggested-detail");details.append(el("span","recipe-name",r.name.replace(/^Enchant\s+/i,"")),el("span","suggested-effect",entry.effect),el("span","suggested-why",entry.why.join(" / ")));
+   const effect=recipeEffect(r)||entry.effect,details=el("div","suggested-detail");details.append(el("span","recipe-name",r.name.replace(/^Enchant\s+/i,"")),effectLine(r,effect,"suggested-effect"),el("span","suggested-why",entry.why.join(" / ")));
    a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),details,priceLabel(r));
-   a.setAttribute("aria-label",r.name+" — "+entry.effect+"; "+entry.why.join(" / ")+priceAria(r)+"; view on Wowhead");
+   a.setAttribute("aria-label",r.name+" — "+effect+"; "+entry.why.join(" / ")+priceAria(r)+"; view on Wowhead");
    attachTooltip(a,a,()=>showRecipeTooltip(r,a));section.append(a)
   }
   out.append(section)
