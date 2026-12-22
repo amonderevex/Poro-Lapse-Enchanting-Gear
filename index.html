@@ -91,16 +91,20 @@ nav{display:flex;gap:9px;margin-bottom:18px}.tab{border:1px solid var(--line);ba
 @media(max-width:850px){.gear-layout{grid-template-columns:1fr}.stat-sheet{max-width:none}.paper-doll{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:530px){.gear-grid{padding:10px}.paper-doll{gap:6px}.equipment-slot{min-height:84px}.equipment-info{padding:8px}.item-name{font-size:12px}.weapon-row{grid-template-columns:1fr}.stat-line{font-size:13px}.equipment-right{grid-column:2;grid-row:1}.equipment-left{grid-column:1;grid-row:1}}
 /* Keep content immediately accessible instead of a storefront hero. */
-.compact-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.compact-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title updated" "tabs tabs";align-items:center;gap:16px 12px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.site-heading{grid-area:title;margin:0;font:normal clamp(27px,3.6vw,39px)/1.15 Georgia,serif;letter-spacing:-.025em;color:var(--gold)}
+.site-heading span{color:var(--ink);font-weight:400}
+.compact-header nav{grid-area:tabs}.compact-header .last-updated{grid-area:updated}
 .compact-header nav{margin:0;flex-wrap:wrap}
 .last-updated{font-size:12px;color:var(--muted);white-space:nowrap;text-align:right}
 .last-updated strong{color:var(--ink);font-weight:650;margin-left:3px}
-@media(max-width:540px){.compact-header{align-items:flex-start;flex-direction:column;gap:10px;padding-bottom:12px}.last-updated{text-align:left}}
+@media(max-width:540px){.compact-header{grid-template-columns:1fr;grid-template-areas:"title" "updated" "tabs";gap:10px;padding-bottom:12px}.last-updated{text-align:left}.site-heading{font-size:29px}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header class="compact-header">
+<h1 class="site-heading">Poro Lapse <span>Gear and Enchants</span></h1>
 <nav role="tablist" aria-label="Store sections"><button id="catalogTab" class="tab" role="tab" aria-selected="true" aria-controls="catalogPanel">Recipe catalog</button><button id="gearTab" class="tab" role="tab" aria-selected="false" aria-controls="gearPanel">Character gear</button></nav>
 <div class="last-updated"><span>Last updated</span> <strong id="updated">—</strong></div>
 </header>
@@ -235,7 +239,7 @@ async function load(){
   store=await read("store.json");data=await read("data.json");
   if(data.schemaVersion!==1||!Array.isArray(data.recipes)||!Array.isArray(data.gear))throw Error("Unsupported or invalid snapshot");
   data.recipes.sort((a,b)=>a.name.localeCompare(b.name));
-  document.title=(store.brand||"Poro Lapse")+" | Forever Enchanting";
+  document.title=(store.brand||"Poro Lapse")+" | Gear and Enchants";
   text($("updated"),date(Math.max(Number(data.recipesUpdated)||0,Number(data.gearUpdated)||0)));for(const name of [...new Set(data.recipes.map(category))].sort()){const o=el("option","",name);o.value=name;$("filter").append(o)}
  }catch(e){$("warning").classList.remove("hidden");text($("warning"),"Could not read the storefront data. Reload later or upload the missing JSON files.");data={profile:null,recipes:[],gear:[]}}
  renderRecipes();renderGear()
