@@ -9,8 +9,8 @@
   },
   "skill": 300,
   "maxSkill": 300,
-  "gearUpdated": 1797916638,
-  "recipesUpdated": 1797913692,
+  "gearUpdated": 1797917272,
+  "recipesUpdated": 1797917272,
   "recipes": [
     {
       "id": 1249114,
@@ -127,7 +127,7 @@
           "choices": [
             {
               "id": 11178,
-              "name": "Large Radiant Shard"
+              "name": "Item #11178"
             }
           ]
         },
@@ -592,7 +592,7 @@
           "choices": [
             {
               "id": 11178,
-              "name": "Large Radiant Shard"
+              "name": "Item #11178"
             }
           ]
         },
@@ -1080,7 +1080,7 @@
           "choices": [
             {
               "id": 11178,
-              "name": "Large Radiant Shard"
+              "name": "Item #11178"
             }
           ]
         }
@@ -1380,7 +1380,7 @@
           "choices": [
             {
               "id": 11178,
-              "name": "Large Radiant Shard"
+              "name": "Item #11178"
             }
           ]
         },
@@ -1829,7 +1829,7 @@
           "choices": [
             {
               "id": 11178,
-              "name": "Large Radiant Shard"
+              "name": "Item #11178"
             }
           ]
         },
@@ -1884,7 +1884,7 @@
           "choices": [
             {
               "id": 11178,
-              "name": "Large Radiant Shard"
+              "name": "Item #11178"
             }
           ]
         },
@@ -1939,7 +1939,7 @@
           "choices": [
             {
               "id": 11178,
-              "name": "Large Radiant Shard"
+              "name": "Item #11178"
             }
           ]
         },
@@ -1994,7 +1994,7 @@
           "choices": [
             {
               "id": 11178,
-              "name": "Large Radiant Shard"
+              "name": "Item #11178"
             }
           ]
         },
@@ -2049,7 +2049,7 @@
           "choices": [
             {
               "id": 11178,
-              "name": "Large Radiant Shard"
+              "name": "Item #11178"
             }
           ]
         },
@@ -2300,7 +2300,7 @@
           "choices": [
             {
               "id": 11178,
-              "name": "Large Radiant Shard"
+              "name": "Item #11178"
             }
           ]
         },
