@@ -214,6 +214,9 @@ select{min-width:178px}
 .estimate-tooltip{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#e7c981;font-weight:600;font-size:13px}
 .estimate-tooltip-note{font-size:11px;color:var(--muted);line-height:1.45;margin-top:4px}
 @media(max-width:600px){.catalog-options{flex-wrap:wrap}.market-info{text-align:left;margin-left:0;width:100%}.recipe-price{font-size:11px}.recipe-price-block{gap:1px}}
+.recipe-link .recipe-name,.suggested-detail .recipe-name{color:var(--rarityText,var(--ink))}
+.recipe-link .recipe-icon{border-color:var(--rarity,#536c5a)}
+.recipe-link[data-formula-quality="2"] .recipe-name,.recipe-link[data-formula-quality="3"] .recipe-name,.recipe-link[data-formula-quality="4"] .recipe-name,.recipe-link[data-formula-quality="5"] .recipe-name{font-weight:600}
 </style>
 </head>
 <body>
@@ -313,7 +316,7 @@ function renderRecipes(){
   const group=el("section","recipe-group");
   group.append(el("h2","group-title",c));
   for(const r of byGroup.get(c)){
-   const a=link("spell",r.id,"");a.className="recipe-link";a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),el("span","recipe-name",r.name),priceLabel(r));a.setAttribute("aria-label",r.name+priceAria(r)+" — view on Wowhead (opens in a new tab)");attachTooltip(a,a,()=>showRecipeTooltip(r,a));group.append(a)
+   const a=link("spell",r.id,"");a.className="recipe-link";applyRecipeGrade(a,r);a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),el("span","recipe-name",r.name),priceLabel(r));a.setAttribute("aria-label",r.name+priceAria(r)+" — view on Wowhead (opens in a new tab)");attachTooltip(a,a,()=>showRecipeTooltip(r,a));group.append(a)
   }
   target.append(group)
  }
@@ -322,6 +325,11 @@ const leftSlots=["Head","Neck","Shoulders","Cloak","Chest","Wrists","Gloves"];
 const rightSlots=["Waist","Legs","Boots","Ring 1","Ring 2","Trinket 1","Trinket 2"];
 const weaponSlots=["Main Hand","Off-Hand","Ranged"];
 const possible=new Set(["Head","Neck","Cloak","Chest","Wrists","Gloves","Legs","Boots","Main Hand","Off-Hand","Ranged","Shoulders"]);
+// Enchantment spells have no item quality. Match the actual learned formula's quality,
+// sourced from Forever Wiki's database of enchanting recipe items. Unmatched spells remain neutral.
+const formulaQualities={"enchant 2h weapon - agility":1,"enchant 2h weapon - lesser agility":2,"enchant 2h weapon - lesser intellect":1,"enchant 2h weapon - lesser spirit":2,"enchant 2h weapon - lesser strength":2,"enchant 2h weapon - major intellect":2,"enchant 2h weapon - major spirit":2,"enchant 2h weapon - mighty healing power":2,"enchant 2h weapon - mighty spell power":2,"enchant 2h weapon - spellblasting":3,"enchant 2h weapon - strength":2,"enchant 2h weapon - superior impact":2,"enchant boots - greater agility":2,"enchant boots - greater stamina":2,"enchant boots - lesser spirit":2,"enchant boots - minor agility":2,"enchant boots - speed":2,"enchant boots - spirit":2,"enchant bracer - agility":2,"enchant bracer - deflection":2,"enchant bracer - greater agility":2,"enchant bracer - greater intellect":2,"enchant bracer - greater spellpower":3,"enchant bracer - greater spirit":2,"enchant bracer - greater stamina":2,"enchant bracer - healing":1,"enchant bracer - lesser agility":2,"enchant bracer - lesser deflection":2,"enchant bracer - lesser healing power":2,"enchant bracer - lesser spirit":2,"enchant bracer - lesser strength":2,"enchant bracer - mana regeneration":1,"enchant bracer - minor healing power":2,"enchant bracer - minor intellect":2,"enchant bracer - minor spirit":2,"enchant bracer - minor strength":2,"enchant bracer - superior agility":2,"enchant bracer - superior deflection":2,"enchant bracer - superior intellect":2,"enchant bracer - superior spirit":2,"enchant bracer - superior stamina":2,"enchant bracer - superior strength":2,"enchant chest - absorption":2,"enchant chest - greater stats":2,"enchant chest - lesser intellect":2,"enchant chest - major intellect":2,"enchant chest - major stamina":1,"enchant chest - minor intellect":2,"enchant cloak - agility":3,"enchant cloak - dodge":3,"enchant cloak - greater fire resistance":1,"enchant cloak - greater nature resistance":1,"enchant cloak - greater resistance":2,"enchant cloak - lesser agility":2,"enchant cloak - lesser shadow resistance":2,"enchant cloak - minor agility":2,"enchant cloak - stealth":3,"enchant cloak - subtlety":3,"enchant cloak - superior defense":1,"enchant gloves - advanced herbalism":2,"enchant gloves - advanced mining":2,"enchant gloves - advanced skinning":2,"enchant gloves - arcane power":2,"enchant gloves - fire power":3,"enchant gloves - fishing":2,"enchant gloves - frost power":3,"enchant gloves - greater agility":2,"enchant gloves - greater strength":2,"enchant gloves - healing power":3,"enchant gloves - herbalism":2,"enchant gloves - holy power":2,"enchant gloves - lotus claw":2,"enchant gloves - mining":2,"enchant gloves - natural power":2,"enchant gloves - riding skill":2,"enchant gloves - shadow power":3,"enchant gloves - skinning":2,"enchant gloves - superior agility":3,"enchant gloves - superior strength":3,"enchant gloves - threat":3,"enchant necklace - agility":2,"enchant necklace - deflection":2,"enchant necklace - healing power":2,"enchant necklace - spell power":2,"enchant necklace - strength":2,"enchant offhand - excellent spirit":3,"enchant offhand - superior intellect":3,"enchant offhand - wisdom":3,"enchant shield - critical strike":3,"enchant shield - excellent stamina":3,"enchant shield - frost resistance":2,"enchant shield - greater stamina":1,"enchant shield - lesser block":2,"enchant shield - lesser protection":2,"enchant shield - stamina":2,"enchant shield - superior spirit":2,"enchant weapon - agility":1,"enchant weapon - crusader":2,"enchant weapon - demonslaying":2,"enchant weapon - fiery weapon":2,"enchant weapon - healing power":3,"enchant weapon - icy chill":2,"enchant weapon - insight":2,"enchant weapon - lesser beastslayer":2,"enchant weapon - lesser elemental slayer":2,"enchant weapon - lifestealing":3,"enchant weapon - mighty intellect":1,"enchant weapon - mighty spirit":1,"enchant weapon - minor beastslayer":2,"enchant weapon - recovery":2,"enchant weapon - revelation":2,"enchant weapon - spell power":3,"enchant weapon - strength":1,"enchant weapon - superior striking":2,"enchant weapon - unholy weapon":2,"enchant weapon - winter's might":2};
+function formulaRarity(r){if(!r?.isEnchant)return null;const key=String(r.name||"").toLowerCase().replace(/^formula:\s*/,"").replace(/off[ -]hand/g,"offhand").trim();return Object.hasOwn(formulaQualities,key)?formulaQualities[key]:null}
+function applyRecipeGrade(node,r){const q=formulaRarity(r);if(q!==null){node.style.setProperty("--rarity",rarityColors[q]);node.style.setProperty("--rarityText",rarityText[q]);node.setAttribute("data-formula-quality",String(q))}else{node.style.setProperty("--rarity","#536c5a");node.style.setProperty("--rarityText","var(--ink)");node.removeAttribute("data-formula-quality")}return q}
 const rarityNames=["Poor","Common","Uncommon","Rare","Epic","Legendary","Artifact","Heirloom"];
 const rarityColors=["#9d9d9d","#e5e8ed","#1eff00","#0070dd","#a335ee","#ff8000","#e6cc80","#00ccff"];
 const rarityText=["#c0c5c0","#f1f3ef","#79e981","#72baff","#d293ff","#ffb067","#f0d78b","#7ce6f6"];
@@ -409,8 +417,9 @@ function showTooltip(g,anchor,described){
  revealTooltip(t,anchor,described);
 }
 function showRecipeTooltip(r,anchor){
- hideTooltip();const t=$("itemTooltip");t.replaceChildren();t.classList.add("recipe-tooltip");t.style.setProperty("--rarity","#83dca0");t.style.setProperty("--rarityText","#dfb3ff");
- tooltipHeader(t,recipeIcon(r),"✦",r.name,category(r));
+ hideTooltip();const t=$("itemTooltip");t.replaceChildren();t.classList.add("recipe-tooltip");const q=applyRecipeGrade(t,r);
+ if(!r.isEnchant){t.style.setProperty("--rarity","#83dca0");t.style.setProperty("--rarityText","#dfb3ff")}
+ tooltipHeader(t,recipeIcon(r),"✦",r.name,category(r)+(q===null?"":" · "+rarityNames[q]+" formula"));
  const description=typeof r.description==="string"?r.description.trim():"";
  if(description){t.append(el("div","tooltip-section",description))}
  else t.append(el("p","tooltip-note","Effect information unavailable. See Wowhead for details."));
@@ -751,7 +760,7 @@ function renderSuggestions(){
   if(!groups.has(slot))continue;
   const section=el("section","recipe-group suggestion-group");section.append(el("h2","group-title",slot));
   for(const entry of groups.get(slot)){
-   const r=entry.recipe,a=link("spell",r.id,"");a.className="recipe-link suggested-link";
+   const r=entry.recipe,a=link("spell",r.id,"");a.className="recipe-link suggested-link";applyRecipeGrade(a,r);
    const details=el("div","suggested-detail");details.append(el("span","recipe-name",r.name.replace(/^Enchant\s+/i,"")),el("span","suggested-effect",entry.effect),el("span","suggested-why",entry.why.join(" / ")));
    a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),details,priceLabel(r));
    a.setAttribute("aria-label",r.name+" — "+entry.effect+"; "+entry.why.join(" / ")+priceAria(r)+"; view on Wowhead");
