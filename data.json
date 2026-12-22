@@ -1,1 +1,3410 @@
-{"schemaVersion":1,"profile":null,"skill":0,"maxSkill":300,"gearUpdated":null,"recipesUpdated":null,"recipes":[],"gear":[]}
+{
+  "schemaVersion": 1,
+  "profile": {
+    "name": "Poro",
+    "realm": "",
+    "class": "Hunter",
+    "level": 60,
+    "faction": "Alliance"
+  },
+  "skill": 300,
+  "maxSkill": 300,
+  "gearUpdated": 1797913692,
+  "recipesUpdated": 1797913692,
+  "recipes": [
+    {
+      "id": 1249114,
+      "name": "Dormant Heart of the Mountain",
+      "description": "",
+      "isEnchant": false,
+      "categoryID": 2510,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11382,
+              "name": "Item #11382"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7080,
+              "name": "Item #7080"
+            }
+          ]
+        },
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 14343,
+              "name": "Item #14343"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1245320,
+      "name": "Dust to Motes",
+      "description": "Divides 1 pile of Strange Dust into 3 Motes of Magic.",
+      "isEnchant": false,
+      "categoryID": 2490,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27837,
+      "name": "Enchant 2H Weapon - Agility",
+      "description": "Permanently enchant a two-handed melee weapon to grant +25 Agility.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 10,
+          "choices": [
+            {
+              "id": 14344,
+              "name": "Item #14344"
+            }
+          ]
+        },
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Item #16203"
+            }
+          ]
+        },
+        {
+          "quantity": 14,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 7082,
+              "name": "Item #7082"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13937,
+      "name": "Enchant 2H Weapon - Greater Impact",
+      "description": "Permanently enchant a two-handed melee weapon to do +7 damage.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11178,
+              "name": "Large Radiant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13695,
+      "name": "Enchant 2H Weapon - Impact",
+      "description": "Permanently enchant a Two-handed Melee Weapon to do 6 additional points of damage.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11139,
+              "name": "Item #11139"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13529,
+      "name": "Enchant 2H Weapon - Lesser Impact",
+      "description": "Permanently enchant a Two-handed Melee Weapon to do 5 additional points of damage.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11084,
+              "name": "Item #11084"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1248636,
+      "name": "Enchant 2H Weapon - Mighty Healing Power",
+      "description": "Permanently enchant a two-handed melee weapon to increase healing by up to 100 and damage by up to 34.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 248819,
+              "name": "Item #248819"
+            }
+          ]
+        },
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Item #16203"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 249726,
+              "name": "Item #249726"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 249274,
+              "name": "Item #249274"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 20725,
+              "name": "Item #20725"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 248820,
+              "name": "Item #248820"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1248607,
+      "name": "Enchant 2H Weapon - Mighty Spell Power",
+      "description": "Permanently enchant a two-handed melee weapon to increase damage and healing by up to 55.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 248819,
+              "name": "Item #248819"
+            }
+          ]
+        },
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Item #16203"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 7076,
+              "name": "Item #7076"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 12808,
+              "name": "Item #12808"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 20725,
+              "name": "Item #20725"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 248820,
+              "name": "Item #248820"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7745,
+      "name": "Enchant 2H Weapon - Minor Impact",
+      "description": "Permanently enchant a Two-Handed Melee Weapon to do 4 additional points of damage.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10978,
+              "name": "Item #10978"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1219580,
+      "name": "Enchant 2H Weapon - Spellblasting",
+      "description": "Permanently enchant a 2H Weapon to add 65 Spell Power.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 20725,
+              "name": "Item #20725"
+            }
+          ]
+        },
+        {
+          "quantity": 24,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 12938,
+              "name": "Item #12938"
+            }
+          ]
+        },
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 8831,
+              "name": "Item #8831"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20030,
+      "name": "Enchant 2H Weapon - Superior Impact",
+      "description": "Permanently enchant a two-handed melee weapon to do +9 damage.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 14344,
+              "name": "Item #14344"
+            }
+          ]
+        },
+        {
+          "quantity": 10,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13935,
+      "name": "Enchant Boots - Agility",
+      "description": "Permanently enchant boots to give +5 Agility.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11175,
+              "name": "Item #11175"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20023,
+      "name": "Enchant Boots - Greater Agility",
+      "description": "Permanently enchant boots to give +7 Agility.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 8,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Item #16203"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20020,
+      "name": "Enchant Boots - Greater Stamina",
+      "description": "Permanently enchant boots to give +7 Stamina.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13637,
+      "name": "Enchant Boots - Lesser Agility",
+      "description": "Permanently enchant boots to give +4 Agility.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13644,
+      "name": "Enchant Boots - Lesser Stamina",
+      "description": "Permanently enchant boots to give +4 Stamina.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13890,
+      "name": "Enchant Boots - Minor Speed",
+      "description": "Permanently enchant boots to increase movement speed by 4%.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11177,
+              "name": "Item #11177"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7909,
+              "name": "Aquamarine"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11174,
+              "name": "Item #11174"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7863,
+      "name": "Enchant Boots - Minor Stamina",
+      "description": "Permanently enchant a pair of boots so they increase the wearer's Stamina by 3.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1328948,
+      "name": "Enchant Boots - Speed",
+      "description": "Permanently enchant boots to increase movement speed by 8%.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11178,
+              "name": "Large Radiant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 8,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11175,
+              "name": "Item #11175"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 12361,
+              "name": "Item #12361"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13836,
+      "name": "Enchant Boots - Stamina",
+      "description": "Permanently enchant boots to give +5 Stamina.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1220624,
+      "name": "Enchant Bracer - Greater Spellpower",
+      "description": "Permanently enchant Bracers to add 16 to spell power.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Item #16203"
+            }
+          ]
+        },
+        {
+          "quantity": 9,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 12,
+          "choices": [
+            {
+              "id": 12808,
+              "name": "Item #12808"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 8831,
+              "name": "Item #8831"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13945,
+      "name": "Enchant Bracer - Greater Stamina",
+      "description": "Permanently enchant bracers to give +7 Stamina.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13939,
+      "name": "Enchant Bracer - Greater Strength",
+      "description": "Permanently enchant bracers to give +7 Strength.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11174,
+              "name": "Item #11174"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7418,
+      "name": "Enchant Bracer - Inferior Stamina",
+      "description": "Permanently enchant bracers to increase the Stamina of the wearer by 2.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 247786,
+              "name": "Mote of Magic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13822,
+      "name": "Enchant Bracer - Intellect",
+      "description": "Permanently enchant bracers to give +5 Intellect.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11174,
+              "name": "Item #11174"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13622,
+      "name": "Enchant Bracer - Lesser Intellect",
+      "description": "Permanently enchant a bracer so it increases the wearer's Intellect by 3.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11082,
+              "name": "Item #11082"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13501,
+      "name": "Enchant Bracer - Lesser Stamina",
+      "description": "Permanently enchant a bracer so it increases the wearer's Stamina by 4.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7779,
+      "name": "Enchant Bracer - Minor Agility",
+      "description": "Permanently enchant bracers so they increase the wearer's Agility by 3.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Item #10938"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7428,
+      "name": "Enchant Bracer - Minor Deflect",
+      "description": "Permanently enchant bracers so that the defense skill of the wearer is increased by 3.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Item #10938"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7766,
+      "name": "Enchant Bracer - Minor Spirit",
+      "description": "Permanently enchant bracers so they increase the wearer's Spirit by 3.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Item #10938"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7457,
+      "name": "Enchant Bracer - Minor Stamina",
+      "description": "Permanently enchant bracers so they increase the wearer's Stamina by 3.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13642,
+      "name": "Enchant Bracer - Spirit",
+      "description": "Permanently enchant bracers to give +5 Spirit.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11134,
+              "name": "Item #11134"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13648,
+      "name": "Enchant Bracer - Stamina",
+      "description": "Permanently enchant bracers to give +5 Stamina.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13661,
+      "name": "Enchant Bracer - Strength",
+      "description": "Permanently enchant bracers to give +5 Strength.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1248599,
+      "name": "Enchant Bracer - Superior Agility",
+      "description": "Permanently enchant bracers to give +9 Agility.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Item #16203"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 14344,
+              "name": "Item #14344"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1248665,
+      "name": "Enchant Bracer - Superior Deflection",
+      "description": "Permanently enchant bracers to give +9 defense skill.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 14344,
+              "name": "Item #14344"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1248661,
+      "name": "Enchant Bracer - Superior Intellect",
+      "description": "Permanently enchant bracers to give +9 Intellect.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 10,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Item #16203"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20011,
+      "name": "Enchant Bracer - Superior Stamina",
+      "description": "Permanently enchant bracers to give +9 Stamina.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 15,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1249071,
+      "name": "Enchant Chest - Absorption",
+      "description": "Enchant a piece of chest armor so it has a 25% chance per hit of giving you 50 points of damage absorption. Cannot occur more often than once every 5 sec.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 10,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 11175,
+              "name": "Item #11175"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11178,
+              "name": "Large Radiant Shard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13663,
+      "name": "Enchant Chest - Greater Intellect",
+      "description": "Permanently enchant a piece of chest armor to give +6 Intellect.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11134,
+              "name": "Item #11134"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13640,
+      "name": "Enchant Chest - Greater Stamina",
+      "description": "Permanently enchant a piece of chest armor to give +6 Stamina.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7420,
+      "name": "Enchant Chest - Inferior Stamina",
+      "description": "Permanently enchant a piece of chest armor so that it increases the Stamina of the wearer by 2.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13607,
+      "name": "Enchant Chest - Intellect",
+      "description": "Permanently enchant a piece of chest armor to increase the Intellect of the wearer by 4.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11082,
+              "name": "Item #11082"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13538,
+      "name": "Enchant Chest - Lesser Absorption",
+      "description": "Enchant a piece of chest armor so it has a 5% chance per hit of giving you 25 points of damage absorption. Cannot occur more often than once every 5 sec.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10998,
+              "name": "Item #10998"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11084,
+              "name": "Item #11084"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7748,
+      "name": "Enchant Chest - Lesser Stamina",
+      "description": "Permanently enchant a piece of chest armor so that it increases the Stamina of the wearer by 3.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Item #10938"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13700,
+      "name": "Enchant Chest - Lesser Stats",
+      "description": "Permanently enchant a piece of chest armor to grant +2 to all stats.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11135,
+              "name": "Item #11135"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11139,
+              "name": "Item #11139"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7426,
+      "name": "Enchant Chest - Minor Absorption",
+      "description": "Enchant a piece of chest armor so it has a 2% chance per hit of giving you 10 points of damage absorption. Cannot occur more often than once every 5 sec.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Item #10938"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7443,
+      "name": "Enchant Chest - Minor Intellect",
+      "description": "Permanently enchant a piece of chest armor so that it increases the Intellect of the wearer by 2.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Item #10938"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13626,
+      "name": "Enchant Chest - Minor Stats",
+      "description": "Permanently enchant a piece of chest armor to grant +1 to all stats.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10998,
+              "name": "Item #10998"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11084,
+              "name": "Item #11084"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7857,
+      "name": "Enchant Chest - Stamina",
+      "description": "Permanently enchant a piece of chest armor to increase the Stamina of the wearer by 4.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10998,
+              "name": "Item #10998"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13941,
+      "name": "Enchant Chest - Stats",
+      "description": "Permanently enchant a piece of chest armor to grant +3 to all stats.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11178,
+              "name": "Large Radiant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11175,
+              "name": "Item #11175"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13917,
+      "name": "Enchant Chest - Superior Intellect",
+      "description": "Permanently enchant a piece of chest armor to give +8 Intellect.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11175,
+              "name": "Item #11175"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13858,
+      "name": "Enchant Chest - Superior Stamina",
+      "description": "Permanently enchant a piece of chest armor to grant +8 Stamina.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1219587,
+      "name": "Enchant Cloak - Agility",
+      "description": "Permanently enchant a Cloak to add 5 to agility.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Item #16203"
+            }
+          ]
+        },
+        {
+          "quantity": 9,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7078,
+              "name": "Item #7078"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13635,
+      "name": "Enchant Cloak - Defense",
+      "description": "Permanently enchant a cloak to give 30 additional armor.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11138,
+              "name": "Item #11138"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13657,
+      "name": "Enchant Cloak - Fire Resistance",
+      "description": "Permanently enchant a cloak to give 12 Fire Resistance.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11134,
+              "name": "Item #11134"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7068,
+              "name": "Item #7068"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13746,
+      "name": "Enchant Cloak - Greater Defense",
+      "description": "Permanently enchant a cloak to give 60 additional armor.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13882,
+      "name": "Enchant Cloak - Lesser Agility",
+      "description": "Permanently enchant a cloak to give 3 Agility.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11174,
+              "name": "Item #11174"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7861,
+      "name": "Enchant Cloak - Lesser Fire Resistance",
+      "description": "Permanently enchant a cloak so that it increases resistance to fire by 10.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 6371,
+              "name": "Item #6371"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10998,
+              "name": "Item #10998"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13421,
+      "name": "Enchant Cloak - Lesser Protection",
+      "description": "Permanently enchant a cloak to increase armor by 20.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10978,
+              "name": "Item #10978"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7771,
+      "name": "Enchant Cloak - Minor Protection",
+      "description": "Permanently enchant a cloak to increase armor by 10.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7454,
+      "name": "Enchant Cloak - Minor Resistance",
+      "description": "Permanently enchant a cloak so that it increases the resistance to all schools of magic by 2.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Item #10938"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13794,
+      "name": "Enchant Cloak - Resistance",
+      "description": "Permanently enchant a cloak to give 3 to all resistances.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11174,
+              "name": "Item #11174"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13815,
+      "name": "Enchant Gloves - Agility",
+      "description": "Permanently enchant gloves to grant +7 Agility.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20012,
+      "name": "Enchant Gloves - Greater Agility",
+      "description": "Permanently enchant gloves to grant +10 Agility.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 16202,
+              "name": "Item #16202"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13887,
+      "name": "Enchant Gloves - Strength",
+      "description": "Permanently enchant gloves to grant +7 Strength.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11174,
+              "name": "Item #11174"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1248640,
+      "name": "Enchant Gloves - Superior Strength",
+      "description": "Permanently enchant gloves to increase Strength by 15.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 20725,
+              "name": "Item #20725"
+            }
+          ]
+        },
+        {
+          "quantity": 8,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Item #16203"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 7076,
+              "name": "Item #7076"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1249059,
+      "name": "Enchant Necklace - Agility",
+      "description": "Permanently enchant a necklace to increase Agility by 5.",
+      "isEnchant": true,
+      "categoryID": 2505,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11175,
+              "name": "Item #11175"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11178,
+              "name": "Large Radiant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 249410,
+              "name": "Item #249410"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 249430,
+              "name": "Item #249430"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1249060,
+      "name": "Enchant Necklace - Deflection",
+      "description": "Permanently enchant a necklace to increase defense skill by 5.",
+      "isEnchant": true,
+      "categoryID": 2505,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 8,
+          "choices": [
+            {
+              "id": 11175,
+              "name": "Item #11175"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11178,
+              "name": "Large Radiant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 249409,
+              "name": "Item #249409"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 249430,
+              "name": "Item #249430"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1249058,
+      "name": "Enchant Necklace - Healing Power",
+      "description": "Permanently enchant a necklace to increase healing by up to 11 and spell damage by up to 4.",
+      "isEnchant": true,
+      "categoryID": 2505,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 11175,
+              "name": "Item #11175"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11178,
+              "name": "Large Radiant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 249391,
+              "name": "Item #249391"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 249424,
+              "name": "Item #249424"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1249057,
+      "name": "Enchant Necklace - Spell Power",
+      "description": "Permanently enchant a necklace to increase spell damage and healing by up to 6.",
+      "isEnchant": true,
+      "categoryID": 2505,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 5,
+          "choices": [
+            {
+              "id": 11175,
+              "name": "Item #11175"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11178,
+              "name": "Large Radiant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 8,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 249409,
+              "name": "Item #249409"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 249430,
+              "name": "Item #249430"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1249019,
+      "name": "Enchant Necklace - Strength",
+      "description": "Permanently enchant a necklace to increase Strength by 5.",
+      "isEnchant": true,
+      "categoryID": 2505,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 11175,
+              "name": "Item #11175"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11178,
+              "name": "Large Radiant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 10,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 249410,
+              "name": "Item #249410"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 249425,
+              "name": "Item #249425"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1219579,
+      "name": "Enchant Off-Hand - Wisdom",
+      "description": "Permanently enchant an Off-Hand to add 6 to intellect and 5 to spirit.",
+      "isEnchant": true,
+      "categoryID": 2504,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 14344,
+              "name": "Item #14344"
+            }
+          ]
+        },
+        {
+          "quantity": 18,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7082,
+              "name": "Item #7082"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7080,
+              "name": "Item #7080"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13905,
+      "name": "Enchant Shield - Greater Spirit",
+      "description": "Permanently enchant a shield to give +7 Spirit.",
+      "isEnchant": true,
+      "categoryID": 2503,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11174,
+              "name": "Item #11174"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13485,
+      "name": "Enchant Shield - Lesser Spirit",
+      "description": "Permanently enchant a shield to give 3 spirit.",
+      "isEnchant": true,
+      "categoryID": 2503,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10998,
+              "name": "Item #10998"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13631,
+      "name": "Enchant Shield - Lesser Stamina",
+      "description": "Permanently enchant a shield to give 5 Stamina.",
+      "isEnchant": true,
+      "categoryID": 2503,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11134,
+              "name": "Item #11134"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13378,
+      "name": "Enchant Shield - Minor Stamina",
+      "description": "Permanently enchant a shield so that it increases the Stamina of the bearer by 3.",
+      "isEnchant": true,
+      "categoryID": 2503,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10998,
+              "name": "Item #10998"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13659,
+      "name": "Enchant Shield - Spirit",
+      "description": "Permanently enchant a shield to give 5 Spirit.",
+      "isEnchant": true,
+      "categoryID": 2503,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11134,
+              "name": "Item #11134"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13898,
+      "name": "Enchant Weapon - Fiery Weapon",
+      "description": "Permanently enchant a melee weapon to often strike for 40 additional fire damage.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11177,
+              "name": "Item #11177"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7078,
+              "name": "Item #7078"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13943,
+      "name": "Enchant Weapon - Greater Striking",
+      "description": "Permanently enchant a Melee Weapon to do 4 additional points of damage.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11178,
+              "name": "Large Radiant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11175,
+              "name": "Item #11175"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20029,
+      "name": "Enchant Weapon - Icy Chill",
+      "description": "Permanently enchant a melee weapon to often chill the target reducing their movement and attack speed.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 14343,
+              "name": "Item #14343"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7080,
+              "name": "Item #7080"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7082,
+              "name": "Item #7082"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 13467,
+              "name": "Item #13467"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1248757,
+      "name": "Enchant Weapon - Insight",
+      "description": "Permanently enchant a Melee Weapon to have a chance to grant Insight when you cast a spell, increasing Spirit by 100% for 10 sec.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 10,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 11084,
+              "name": "Item #11084"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 11082,
+              "name": "Item #11082"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 249391,
+              "name": "Item #249391"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 249399,
+              "name": "Item #249399"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13503,
+      "name": "Enchant Weapon - Lesser Striking",
+      "description": "Permanently enchant a Melee Weapon to do 2 additional points of damage.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11084,
+              "name": "Item #11084"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7788,
+      "name": "Enchant Weapon - Minor Striking",
+      "description": "Permanently enchant a Melee Weapon to do 1 additional point of damage.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Item #10938"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10978,
+              "name": "Item #10978"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1248760,
+      "name": "Enchant Weapon - Recovery",
+      "description": "Permanently enchant a Melee Weapon to trigger Recovery when you are Parried or Dodged, healing you for 5% of your maximum health. Cannot occur more often than once every 10 sec.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 11084,
+              "name": "Item #11084"
+            }
+          ]
+        },
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 11082,
+              "name": "Item #11082"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 249391,
+              "name": "Item #249391"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 2775,
+              "name": "Item #2775"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1248805,
+      "name": "Enchant Weapon - Revelation",
+      "description": "Permanently enchant a Melee Weapon to have a chance to trigger Revelation when a non-periodic spell fails to critically strike. Revelation grants 100% increased critical strike chance to the next non-periodic spell cast. Revelation's chance to trigger is diminished as your critical strike chance increases.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 8,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        },
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 11084,
+              "name": "Item #11084"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11082,
+              "name": "Item #11082"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 249409,
+              "name": "Item #249409"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 249410,
+              "name": "Item #249410"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13693,
+      "name": "Enchant Weapon - Striking",
+      "description": "Permanently enchant a Melee Weapon to do 3 additional points of damage.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11135,
+              "name": "Item #11135"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11139,
+              "name": "Item #11139"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20031,
+      "name": "Enchant Weapon - Superior Striking",
+      "description": "Permanently enchant a Melee Weapon to do 5 additional points of damage.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 14344,
+              "name": "Item #14344"
+            }
+          ]
+        },
+        {
+          "quantity": 10,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Item #16203"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1230643,
+      "name": "Enchanted Lute",
+      "description": "Craft an Enchanted Lute.",
+      "isEnchant": false,
+      "categoryID": 2514,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 4470,
+              "name": "Simple Wood"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14807,
+      "name": "Greater Magic Wand",
+      "description": "Creates a greater magic wand.",
+      "isEnchant": false,
+      "categoryID": 2512,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 4470,
+              "name": "Simple Wood"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Item #10938"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14810,
+      "name": "Greater Mystic Wand",
+      "description": "Creates a greater mystic wand.",
+      "isEnchant": false,
+      "categoryID": 2512,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11291,
+              "name": "Item #11291"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11134,
+              "name": "Item #11134"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14293,
+      "name": "Lesser Magic Wand",
+      "description": "Creates a lesser magic wand.",
+      "isEnchant": false,
+      "categoryID": 2512,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 4470,
+              "name": "Simple Wood"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Item #10938"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25127,
+      "name": "Lesser Mana Oil",
+      "description": "Creates Lesser Mana Oil.",
+      "isEnchant": false,
+      "categoryID": 2492,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Item #11176"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 8831,
+              "name": "Item #8831"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 8925,
+              "name": "Item #8925"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14809,
+      "name": "Lesser Mystic Wand",
+      "description": "Creates a lesser mystic wand.",
+      "isEnchant": false,
+      "categoryID": 2512,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11291,
+              "name": "Item #11291"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11134,
+              "name": "Item #11134"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25126,
+      "name": "Lesser Wizard Oil",
+      "description": "Creates Lesser Wizard Oil.",
+      "isEnchant": false,
+      "categoryID": 2492,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 17035,
+              "name": "Item #17035"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 3372,
+              "name": "Item #3372"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25125,
+      "name": "Minor Mana Oil",
+      "description": "Creates Minor Mana Oil.",
+      "isEnchant": false,
+      "categoryID": 2492,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 17034,
+              "name": "Item #17034"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 3372,
+              "name": "Item #3372"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25124,
+      "name": "Minor Wizard Oil",
+      "description": "Creates Minor Wizard Oil.",
+      "isEnchant": false,
+      "categoryID": 2492,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 17034,
+              "name": "Item #17034"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 3371,
+              "name": "Item #3371"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1249112,
+      "name": "Molten Heart of the Mountain",
+      "description": "",
+      "isEnchant": false,
+      "categoryID": 2510,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11382,
+              "name": "Item #11382"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7076,
+              "name": "Item #7076"
+            }
+          ]
+        },
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 14343,
+              "name": "Item #14343"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1245321,
+      "name": "Novice's Practice Wand",
+      "description": "Creates a lesser magic wand.",
+      "isEnchant": false,
+      "categoryID": 2512,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 4470,
+              "name": "Simple Wood"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 247786,
+              "name": "Mote of Magic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20051,
+      "name": "Runed Arcanite Rod",
+      "description": "",
+      "isEnchant": false,
+      "categoryID": 2491,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 16206,
+              "name": "Item #16206"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 13926,
+              "name": "Item #13926"
+            }
+          ]
+        },
+        {
+          "quantity": 10,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Item #16203"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 14343,
+              "name": "Item #14343"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 14344,
+              "name": "Item #14344"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7421,
+      "name": "Runed Copper Rod",
+      "description": "",
+      "isEnchant": false,
+      "categoryID": 2491,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 6217,
+              "name": "Item #6217"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 247786,
+              "name": "Mote of Magic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13628,
+      "name": "Runed Golden Rod",
+      "description": "",
+      "isEnchant": false,
+      "categoryID": 2491,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11128,
+              "name": "Item #11128"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 5500,
+              "name": "Item #5500"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11082,
+              "name": "Item #11082"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Item #11083"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7795,
+      "name": "Runed Silver Rod",
+      "description": "",
+      "isEnchant": false,
+      "categoryID": 2491,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 6338,
+              "name": "Item #6338"
+            }
+          ]
+        },
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Item #10938"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 1210,
+              "name": "Item #1210"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13702,
+      "name": "Runed Truesilver Rod",
+      "description": "",
+      "isEnchant": false,
+      "categoryID": 2491,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11144,
+              "name": "Item #11144"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7971,
+              "name": "Item #7971"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11135,
+              "name": "Item #11135"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25128,
+      "name": "Wizard Oil",
+      "description": "Creates Wizard Oil.",
+      "isEnchant": false,
+      "categoryID": 2492,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 4625,
+              "name": "Item #4625"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 8925,
+              "name": "Item #8925"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gear": [
+    {
+      "slot": "Head",
+      "itemID": 252605,
+      "name": "Black Dragonscale Helm",
+      "qualityColor": "",
+      "enchantID": 0,
+      "enchantText": ""
+    },
+    {
+      "slot": "Neck",
+      "itemID": 22340,
+      "name": "Pendant of Celerity",
+      "qualityColor": "",
+      "enchantID": 0,
+      "enchantText": ""
+    },
+    {
+      "slot": "Shoulders",
+      "itemID": 12927,
+      "name": "Truestrike Shoulders",
+      "qualityColor": "",
+      "enchantID": 0,
+      "enchantText": ""
+    },
+    {
+      "slot": "Cloak",
+      "itemID": 13340,
+      "name": "Cape of the Black Baron",
+      "qualityColor": "",
+      "enchantID": 849,
+      "enchantText": "Agility +3"
+    },
+    {
+      "slot": "Chest",
+      "itemID": 252483,
+      "name": "Dawn Armor",
+      "qualityColor": "",
+      "enchantID": 928,
+      "enchantText": "All Stats +3"
+    },
+    {
+      "slot": "Wrists",
+      "itemID": 226885,
+      "name": "Beastmaster's Bindings",
+      "qualityColor": "",
+      "enchantID": 7656,
+      "enchantText": "+9 Agility"
+    },
+    {
+      "slot": "Gloves",
+      "itemID": 226883,
+      "name": "Beastmaster's Gauntlets",
+      "qualityColor": "",
+      "enchantID": 8206,
+      "enchantText": "Agility +10"
+    },
+    {
+      "slot": "Waist",
+      "itemID": 226888,
+      "name": "Beastmaster's Belt",
+      "qualityColor": "",
+      "enchantID": 0,
+      "enchantText": ""
+    },
+    {
+      "slot": "Legs",
+      "itemID": 278553,
+      "name": "Prestor's Stride",
+      "qualityColor": "",
+      "enchantID": 0,
+      "enchantText": ""
+    },
+    {
+      "slot": "Boots",
+      "itemID": 226881,
+      "name": "Beastmaster's Treads",
+      "qualityColor": "",
+      "enchantID": 0,
+      "enchantText": ""
+    },
+    {
+      "slot": "Ring 1",
+      "itemID": 19325,
+      "name": "Don Julio's Band",
+      "qualityColor": "",
+      "enchantID": 0,
+      "enchantText": ""
+    },
+    {
+      "slot": "Ring 2",
+      "itemID": 272408,
+      "name": "Cutthroat's Signet",
+      "qualityColor": "",
+      "enchantID": 0,
+      "enchantText": ""
+    },
+    {
+      "slot": "Trinket 1",
+      "itemID": 13965,
+      "name": "Blackhand's Breadth",
+      "qualityColor": "",
+      "enchantID": 0,
+      "enchantText": ""
+    },
+    {
+      "slot": "Trinket 2",
+      "itemID": 22321,
+      "name": "Heart of Wyrmthalak",
+      "qualityColor": "",
+      "enchantID": 0,
+      "enchantText": ""
+    },
+    {
+      "slot": "Main Hand",
+      "itemID": 279910,
+      "name": "Beastslayer's Trident",
+      "qualityColor": "",
+      "enchantID": 2646,
+      "enchantText": "Agility +25"
+    },
+    {
+      "slot": "Ranged",
+      "itemID": 19107,
+      "name": "Bloodseeker",
+      "qualityColor": "",
+      "enchantID": 664,
+      "enchantText": "Scope (+7 Damage)"
+    }
+  ]
+}
