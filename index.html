@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101614">
-<meta name="description" content="Poro Lapse Gear and Enchants — WoW Forever enchanting catalog, class and spec enchant recommendations, character gear and stats. Alliance, NA PvE.">
+<meta name="description" content="Poro Lapse Gear and Enchants by Amon Derevex (amonderevex.github.io). WoW Forever enchanting catalog, class and spec recommendations, character gear and stats.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://amonderevex.github.io/Poro-Lapse-Enchanting-Gear/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Poro Lapse Gear and Enchants | WoW Forever">
 <meta property="og:description" content="Browse Poro's learned enchants, class and spec recommendations, Hunter gear and stats on WoW Forever.">
 <meta property="og:url" content="https://amonderevex.github.io/Poro-Lapse-Enchanting-Gear/">
-<title>Poro Lapse Gear and Enchants | WoW Forever</title>
+<title>Poro Lapse Gear and Enchants | Amon Derevex</title>
 <link rel="preconnect" href="https://wow.zamimg.com" crossorigin>
 <link rel="dns-prefetch" href="https://wow.zamimg.com">
 <style>
@@ -236,7 +236,7 @@ select{min-width:178px}
 </section>
 
 <section id="gearPanel" class="hidden" role="tabpanel" aria-labelledby="gearTab"><div class="subline"><strong id="profile">Character profile</strong><span class="fine" id="gearDate"></span></div><div id="gear" class="gear-grid"></div></section>
-<footer class="meta"><span>World of Warcraft: Forever · Independent player storefront.</span><span>Prices and availability confirmed in-game.</span></footer>
+<footer class="meta"><span>World of Warcraft: Forever · Independent player storefront by Amon Derevex · <a href="https://amonderevex.github.io/">amonderevex.github.io</a></span><span>Prices and availability confirmed in-game.</span></footer>
 </main>
 <div id="itemTooltip" role="tooltip" class="item-tooltip hidden"></div>
 <script>
@@ -747,7 +747,7 @@ async function load(){
   [store,data]=await Promise.all([read("store.json"),read("data.json")]);
   if(data.schemaVersion!==1||!Array.isArray(data.recipes)||!Array.isArray(data.gear))throw Error("Unsupported or invalid snapshot");
   data.recipes.sort((a,b)=>a.name.localeCompare(b.name));
-  document.title=(store.brand||"Poro Lapse")+" Gear and Enchants | WoW Forever";
+  document.title=(store.brand||"Poro Lapse")+" Gear and Enchants | Amon Derevex";
   text($("updated"),date(Math.max(Number(data.recipesUpdated)||0,Number(data.gearUpdated)||0)));for(const name of [...new Set(data.recipes.map(category))].sort()){const o=el("option","",name);o.value=name;$("filter").append(o)}
  }catch(e){$("warning").classList.remove("hidden");text($("warning"),"Could not read the storefront data. Reload later or upload the missing JSON files.");data={profile:null,recipes:[],gear:[]}}
  renderGear();renderRecipes();readSuggestedHash()
