@@ -146,13 +146,40 @@ select{min-width:178px}
 @media(max-width:700px){.wrap{padding:22px 16px 36px}.compact-header{gap:14px 10px}.site-heading span{display:block;margin:5px 0 0;letter-spacing:-.01em}.catalog{columns:1}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}select{width:100%}.meta{flex-direction:column}.weapon-row{grid-template-columns:1fr}.subline{align-items:flex-start}.subline .fine:last-child{text-align:right}}
 @media(max-width:560px){.compact-header{grid-template-columns:1fr;grid-template-areas:"title" "updated" "tabs";gap:10px}.last-updated{text-align:left}.paper-doll{grid-template-columns:1fr}.gear-grid{padding:9px}.equipment-slot{min-height:68px;padding:9px 10px}.equipment-side{gap:8px}.recipe-link{padding:8px 10px;gap:9px}.recipe-name{font-size:13px}.wowhead-label{font-size:10px}.tooltip-icon{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Recommendations use the same calm, compact visual language as the catalog. */
+.suggestion-controls{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:18px;margin-bottom:17px}
+.suggestion-filter{min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--surface-deep);padding:14px}
+.suggestion-filter-label{display:block;margin-bottom:9px;font-size:12px;font-weight:600;color:var(--muted)}
+.suggestion-options{display:flex;gap:6px;flex-wrap:wrap}
+.suggestion-option{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-width:0;gap:3px;border-radius:5px;border:1px solid var(--line);background:var(--surface);padding:9px 10px;font-size:13px;font-weight:550;color:var(--muted);white-space:nowrap}
+.suggestion-option:hover{background:var(--surface-hover);color:var(--ink)}
+.suggestion-option[aria-pressed=true]{color:var(--moon);background:var(--lavender);border-color:#827399}
+.suggestion-level{flex-direction:column;line-height:1.3;flex:1 1 95px}
+.suggestion-level small{font-size:10px;font-weight:400;letter-spacing:.015em;color:var(--muted)}
+.suggestion-level[aria-pressed=true] small{color:#c9bad9}
+.suggestion-info{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:13px}
+.suggestion-info p{margin:0}
+.suggestion-count{font-size:13px;color:var(--sage);font-weight:550}
+.suggested-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px 20px}
+.suggested-list .recipe-group{margin:0}
+.suggested-link{min-height:68px;gap:11px;align-items:center;padding:10px 13px}
+.suggested-detail{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.suggested-detail .recipe-name{font-weight:550;color:var(--ink);font-size:14px}
+.suggested-effect{color:var(--sage);font-size:12px;line-height:1.3}
+.suggested-why{color:var(--muted);font-size:11px;line-height:1.3}
+.suggested-list .empty{grid-column:1/-1}
+.suggestion-disclaimer{color:var(--muted);font-size:12px;margin:16px 0 0;line-height:1.5}
+.suggestion-disclaimer a{color:var(--sage)}
+@media(max-width:850px){.suggestion-controls{grid-template-columns:1fr;gap:10px}}
+@media(max-width:700px){.suggested-list{grid-template-columns:1fr}.suggestion-info{flex-direction:column;gap:4px}.suggestion-filter{padding:11px}.suggestion-option{padding:8px 9px;font-size:12px}}
+
 </style>
 </head>
 <body>
 <main class="wrap">
 <header class="compact-header">
 <h1 class="site-heading">Poro Lapse <span>Gear and Enchants</span></h1>
-<nav role="tablist" aria-label="Store sections"><button id="catalogTab" class="tab" role="tab" aria-selected="true" aria-controls="catalogPanel">Recipe catalog</button><button id="gearTab" class="tab" role="tab" aria-selected="false" aria-controls="gearPanel">Character gear</button></nav>
+<nav role="tablist" aria-label="Store sections"><button id="catalogTab" class="tab" role="tab" aria-selected="true" aria-controls="catalogPanel">Recipe catalog</button><button id="suggestedTab" class="tab" role="tab" aria-selected="false" aria-controls="suggestedPanel">Suggested enchants</button><button id="gearTab" class="tab" role="tab" aria-selected="false" aria-controls="gearPanel">Character gear</button></nav>
 <div class="last-updated"><span>Last updated</span> <strong id="updated">—</strong></div>
 </header>
 <p id="warning" role="alert" class="alert hidden"></p>
@@ -161,6 +188,21 @@ select{min-width:178px}
 <div class="subline"><span id="results" class="fine" aria-live="polite"></span><span class="fine">Recipe links open Wowhead.</span></div>
 <div class="catalog" id="recipes"></div>
 </section>
+
+<section id="suggestedPanel" class="hidden" role="tabpanel" aria-labelledby="suggestedTab">
+ <div class="suggestion-controls">
+  <div class="suggestion-filter" role="group" aria-label="Select your role"><span class="suggestion-filter-label">Role</span><div class="suggestion-options">
+   <button class="suggestion-option" data-suggestion-role="physical" type="button" aria-pressed="true">Physical DPS</button><button class="suggestion-option" data-suggestion-role="caster" type="button" aria-pressed="false">Caster DPS</button><button class="suggestion-option" data-suggestion-role="tank" type="button" aria-pressed="false">Tank</button><button class="suggestion-option" data-suggestion-role="healer" type="button" aria-pressed="false">Healer</button>
+  </div></div>
+  <div class="suggestion-filter" role="group" aria-label="Character level"><span class="suggestion-filter-label">Character level</span><div class="suggestion-options">
+   <button class="suggestion-option suggestion-level" type="button" data-suggestion-tier="early" aria-pressed="false">1–30<small>Budget</small></button><button class="suggestion-option suggestion-level" type="button" data-suggestion-tier="mid" aria-pressed="false">31–50<small>Midrange</small></button><button class="suggestion-option suggestion-level" type="button" data-suggestion-tier="end" aria-pressed="true">51–60<small>Endgame / BiS</small></button>
+  </div></div>
+ </div>
+ <div class="suggestion-info"><p id="suggestionCount" class="suggestion-count" aria-live="polite"></p><p id="tierExplanation" class="fine"></p></div>
+ <div id="suggestions" class="suggested-list"></div>
+ <p class="suggestion-disclaimer">Only enchants learned by Poro are shown. The level bands are suggested spending tiers, not enchant level requirements. Actual material prices fluctuate; BiS depends on class, spec and gear. For class-specific choices, see <a id="suggestionGuide" href="https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/enchants-consumables-pve-dps" target="_blank" rel="noopener noreferrer">example class guide</a>.</p>
+</section>
+
 <section id="gearPanel" class="hidden" role="tabpanel" aria-labelledby="gearTab"><div class="subline"><strong id="profile">Character profile</strong><span class="fine" id="gearDate"></span></div><div id="gear" class="gear-grid"></div></section>
 <footer class="meta"><span>World of Warcraft: Forever · Independent player storefront.</span><span>Prices and availability confirmed in-game.</span></footer>
 </main>
@@ -335,8 +377,222 @@ function renderGear(){
  pane.append(el("p","inspection-note","Hover an item to inspect it. Click its name to open Wowhead."));
  layout.append(pane,renderStats());target.append(layout)
 }
-function activate(which){hideTooltip();tab=which;$("catalogPanel").classList.toggle("hidden",which!=="catalog");$("gearPanel").classList.toggle("hidden",which!=="gear");$("catalogTab").setAttribute("aria-selected",which==="catalog");$("gearTab").setAttribute("aria-selected",which==="gear")}
-$("catalogTab").onclick=()=>activate("catalog");$("gearTab").onclick=()=>activate("gear");$("query").oninput=renderRecipes;$("filter").onchange=renderRecipes;
+// Curated by use case, then resolved against the current learned recipe export.
+// Each line has ordered alternatives; the first learned option is shown.
+// Level brackets describe sensible spending for a character, not recipe/item level restrictions.
+const roleNames={physical:"Physical DPS",caster:"Caster DPS",tank:"Tank",healer:"Healer"};
+const levelNames={early:"1–30",mid:"31–50",end:"51–60"};
+let suggestionRole="physical",suggestionTier="end";
+const pick=(slot,why,...options)=>({slot,why,options});
+const P=pick;
+const suggestions={
+ physical:{
+  early:[
+   P("Weapon","For melee attacks",["Weapon - Lesser Striking","+2 weapon damage"],["Weapon - Minor Striking","+1 weapon damage"]),
+   P("2H Weapon","For melee attacks",["2H Weapon - Minor Impact","+4 weapon damage"]),
+   P("Chest","General leveling",["Chest - Minor Stats","+1 all stats"],["Chest - Lesser Stamina","+3 stamina"]),
+   P("Bracer","Agility builds",["Bracer - Minor Agility","+3 agility"]),
+   P("Bracer","Strength builds",["Bracer - Strength","+5 strength"],["Bracer - Minor Stamina","+3 stamina"]),
+   P("Gloves","Agility builds",["Gloves - Agility","+7 agility"]),
+   P("Gloves","Strength builds",["Gloves - Strength","+7 strength"]),
+   P("Boots","Agility builds",["Boots - Lesser Agility","+4 agility"],["Boots - Minor Stamina","+3 stamina"])
+  ],
+  mid:[
+   P("Weapon","Melee damage proc",["Weapon - Fiery Weapon","Fire damage proc"],["Weapon - Greater Striking","+4 weapon damage"]),
+   P("Weapon","Budget melee alternative",["Weapon - Striking","+3 weapon damage"],["Weapon - Lesser Striking","+2 weapon damage"]),
+   P("2H Weapon","Two-handed melee",["2H Weapon - Greater Impact","+7 weapon damage"],["2H Weapon - Impact","+6 weapon damage"]),
+   P("Chest","Agility and strength builds",["Chest - Lesser Stats","+2 all stats"],["Chest - Minor Stats","+1 all stats"]),
+   P("Cloak","Agility and physical crit",["Cloak - Lesser Agility","+3 agility"]),
+   P("Bracer","Agility builds",["Bracer - Minor Agility","+3 agility"]),
+   P("Bracer","Strength builds",["Bracer - Greater Strength","+7 strength"],["Bracer - Strength","+5 strength"]),
+   P("Gloves","Agility builds",["Gloves - Agility","+7 agility"]),
+   P("Gloves","Strength builds",["Gloves - Strength","+7 strength"]),
+   P("Boots","Agility builds",["Boots - Agility","+5 agility"],["Boots - Lesser Agility","+4 agility"]),
+   P("Boots","Movement utility",["Boots - Minor Speed","+4% movement speed"])
+  ],
+  end:[
+   P("Weapon","Melee proc / strength builds",["Weapon - Crusader","Strength proc"],["Weapon - Fiery Weapon","Fire damage proc"],["Weapon - Superior Striking","+5 weapon damage"]),
+   P("Weapon","One-handed agility builds",["Weapon - Agility","+15 agility"]),
+   P("Weapon","Melee damage alternative",["Weapon - Superior Striking","+5 melee weapon damage"],["Weapon - Greater Striking","+4 melee weapon damage"]),
+   P("2H Weapon","Hunters and agility builds",["2H Weapon - Agility","+25 agility"]),
+   P("2H Weapon","Weapon damage for melee",["2H Weapon - Superior Impact","+9 weapon damage"],["2H Weapon - Greater Impact","+7 weapon damage"]),
+   P("Necklace","Agility builds",["Necklace - Agility","+5 agility"]),
+   P("Necklace","Strength builds",["Necklace - Strength","+5 strength"]),
+   P("Cloak","Physical DPS",["Cloak - Agility","+5 agility"],["Cloak - Lesser Agility","+3 agility"]),
+   P("Chest","All-around damage stats",["Chest - Greater Stats","+4 all stats"],["Chest - Stats","+3 all stats"],["Chest - Lesser Stats","+2 all stats"]),
+   P("Bracer","Agility builds",["Bracer - Superior Agility","+9 agility"],["Bracer - Minor Agility","+3 agility"]),
+   P("Bracer","Strength builds",["Bracer - Superior Strength","Superior strength"],["Bracer - Greater Strength","+7 strength"],["Bracer - Strength","+5 strength"]),
+   P("Gloves","Agility builds",["Gloves - Greater Agility","+10 agility"],["Gloves - Agility","+7 agility"]),
+   P("Gloves","Strength builds",["Gloves - Superior Strength","+15 strength"],["Gloves - Greater Strength","Greater strength"],["Gloves - Strength","+7 strength"]),
+   P("Boots","Agility builds",["Boots - Greater Agility","+7 agility"],["Boots - Agility","+5 agility"]),
+   P("Boots","Movement utility",["Boots - Speed","+8% movement speed"],["Boots - Minor Speed","+4% movement speed"])
+  ]
+ },
+ caster:{
+  early:[
+   P("Chest","Mana pool",["Chest - Minor Intellect","+2 intellect"],["Chest - Inferior Stamina","+2 stamina"]),
+   P("Bracer","Mana pool",["Bracer - Lesser Intellect","+3 intellect"]),
+   P("Bracer","Mana regeneration",["Bracer - Minor Spirit","+3 spirit"]),
+   P("Cloak","Cheap protection",["Cloak - Minor Protection","+10 armor"]),
+   P("Boots","Survivability",["Boots - Minor Stamina","+3 stamina"])
+  ],
+  mid:[
+   P("Weapon","Direct-spell damage",["Weapon - Revelation","Critical strike proc"]),
+   P("Weapon","Mana sustain",["Weapon - Insight","Spirit proc"]),
+   P("Chest","Mana pool",["Chest - Greater Intellect","+6 intellect"],["Chest - Intellect","+4 intellect"]),
+   P("Bracer","Mana pool",["Bracer - Intellect","+5 intellect"],["Bracer - Lesser Intellect","+3 intellect"]),
+   P("Cloak","General magic defense",["Cloak - Resistance","+3 all resistances"],["Cloak - Minor Resistance","+2 all resistances"]),
+   P("Boots","Movement utility",["Boots - Minor Speed","+4% movement speed"],["Boots - Stamina","+5 stamina"])
+  ],
+  end:[
+   P("2H Weapon","Spell damage",["2H Weapon - Spellblasting","+65 spell power"],["2H Weapon - Mighty Spell Power","+55 spell power"]),
+   P("Weapon","Direct-spell crit builds",["Weapon - Revelation","Critical strike proc"]),
+   P("Weapon","Mana sustain alternative",["Weapon - Insight","Spirit proc"]),
+   P("Off-Hand","For off-hand setups",["Off-Hand - Wisdom","+6 intellect, +5 spirit"]),
+   P("Necklace","Spell damage",["Necklace - Spell Power","+6 spell power"]),
+   P("Bracer","Spell damage",["Bracer - Greater Spellpower","+16 spell power"]),
+   P("Bracer","Mana-pool alternative",["Bracer - Superior Intellect","+9 intellect"],["Bracer - Intellect","+5 intellect"]),
+   P("Chest","General stats",["Chest - Greater Stats","+4 all stats"],["Chest - Stats","+3 all stats"]),
+   P("Chest","Mana-pool alternative",["Chest - Major Intellect","Major intellect"],["Chest - Superior Intellect","+8 intellect"]),
+   P("Cloak","Situational resistance",["Cloak - Greater Resistance","Greater all resistances"],["Cloak - Resistance","+3 all resistances"]),
+   P("Gloves","Spell throughput",["Gloves - Minor Haste","+1% haste"]),
+   P("Boots","Movement utility",["Boots - Speed","+8% movement speed"],["Boots - Minor Speed","+4% movement speed"])
+  ]
+ },
+ tank:{
+  early:[
+   P("Weapon","One-handed melee threat",["Weapon - Minor Striking","+1 weapon damage"]),
+   P("Shield","Shield users only",["Shield - Minor Stamina","+3 stamina"]),
+   P("Cloak","Physical mitigation",["Cloak - Lesser Protection","+20 armor"],["Cloak - Minor Protection","+10 armor"]),
+   P("Chest","Health pool",["Chest - Stamina","+4 stamina"],["Chest - Lesser Stamina","+3 stamina"]),
+   P("Bracer","Health pool",["Bracer - Minor Stamina","+3 stamina"],["Bracer - Inferior Stamina","+2 stamina"]),
+   P("Bracer","Defense-skilled tanks",["Bracer - Minor Deflect","+3 defense"]),
+   P("Boots","Health pool",["Boots - Lesser Stamina","+4 stamina"],["Boots - Minor Stamina","+3 stamina"])
+  ],
+  mid:[
+   P("Weapon","Self-healing when attacks are dodged or parried",["Weapon - Recovery","5% max-health recovery proc"]),
+   P("Weapon","Melee threat",["Weapon - Fiery Weapon","Fire damage proc"],["Weapon - Greater Striking","+4 weapon damage"]),
+   P("Shield","Shield users only",["Shield - Lesser Stamina","+5 stamina"]),
+   P("Cloak","Physical mitigation",["Cloak - Greater Defense","+60 armor"],["Cloak - Defense","+30 armor"]),
+   P("Chest","Health pool",["Chest - Superior Stamina","+8 stamina"],["Chest - Greater Stamina","+6 stamina"]),
+   P("Bracer","Health pool",["Bracer - Greater Stamina","+7 stamina"],["Bracer - Stamina","+5 stamina"]),
+   P("Gloves","Avoidance / agility-based tanks",["Gloves - Agility","+7 agility"]),
+   P("Boots","Health pool",["Boots - Greater Stamina","+7 stamina"],["Boots - Stamina","+5 stamina"]),
+   P("Boots","Movement utility",["Boots - Minor Speed","+4% movement speed"])
+  ],
+  end:[
+   P("Weapon","Sustain alternative for melee tanks",["Weapon - Recovery","5% max-health recovery proc"]),
+   P("Weapon","Melee threat",["Weapon - Crusader","Strength proc"],["Weapon - Fiery Weapon","Fire damage proc"],["Weapon - Superior Striking","+5 weapon damage"]),
+   P("Shield","Shield users only",["Shield - Greater Stamina","Greater stamina"],["Shield - Lesser Stamina","+5 stamina"]),
+   P("Necklace","Defense-skilled tanks",["Necklace - Deflection","+5 defense"]),
+   P("Necklace","Agility-based tanks",["Necklace - Agility","+5 agility"]),
+   P("Cloak","Physical mitigation",["Cloak - Superior Defense","Superior armor"],["Cloak - Greater Defense","+60 armor"]),
+   P("Cloak","Agility / avoidance",["Cloak - Agility","+5 agility"],["Cloak - Lesser Agility","+3 agility"]),
+   P("Chest","Health pool",["Chest - Major Stamina","Major stamina"],["Chest - Superior Stamina","+8 stamina"]),
+   P("Chest","Proc-based mitigation alternative",["Chest - Absorption","50 damage absorption proc"]),
+   P("Bracer","Health pool",["Bracer - Superior Stamina","+9 stamina"],["Bracer - Greater Stamina","+7 stamina"]),
+   P("Bracer","Defense-skilled tanks",["Bracer - Superior Deflection","+9 defense"],["Bracer - Minor Deflect","+3 defense"]),
+   P("Gloves","Agility / avoidance",["Gloves - Greater Agility","+10 agility"],["Gloves - Agility","+7 agility"]),
+   P("Boots","Health pool",["Boots - Greater Stamina","+7 stamina"]),
+   P("Boots","Positioning and movement",["Boots - Speed","+8% movement speed"],["Boots - Minor Speed","+4% movement speed"])
+  ]
+ },
+ healer:{
+  early:[
+   P("Chest","Mana pool",["Chest - Minor Intellect","+2 intellect"]),
+   P("Bracer","Mana regeneration",["Bracer - Minor Spirit","+3 spirit"]),
+   P("Bracer","Mana pool",["Bracer - Lesser Intellect","+3 intellect"]),
+   P("Shield","Spirit-based shield users",["Shield - Lesser Spirit","+3 spirit"]),
+   P("Cloak","Cheap protection",["Cloak - Minor Protection","+10 armor"]),
+   P("Boots","Survivability",["Boots - Minor Stamina","+3 stamina"])
+  ],
+  mid:[
+   P("Weapon","For spirit-based mana sustain",["Weapon - Insight","Spirit proc"]),
+   P("Weapon","For direct-heal crit builds",["Weapon - Revelation","Critical strike proc"]),
+   P("Chest","Mana pool",["Chest - Greater Intellect","+6 intellect"],["Chest - Intellect","+4 intellect"]),
+   P("Bracer","Mana pool",["Bracer - Intellect","+5 intellect"]),
+   P("Bracer","Spirit-based regen",["Bracer - Spirit","+5 spirit"]),
+   P("Shield","Spirit-based shield users",["Shield - Spirit","+5 spirit"],["Shield - Lesser Spirit","+3 spirit"]),
+   P("Cloak","Situational resistance",["Cloak - Resistance","+3 all resistances"]),
+   P("Boots","Movement utility",["Boots - Minor Speed","+4% movement speed"])
+  ],
+  end:[
+   P("2H Weapon","Raw healing throughput",["2H Weapon - Mighty Healing Power","+100 healing / +34 spell damage"]),
+   P("Weapon","Spirit-based mana sustain",["Weapon - Insight","Spirit proc"]),
+   P("Weapon","Direct-heal crit builds",["Weapon - Revelation","Critical strike proc"]),
+   P("Off-Hand","Off-hand mana stats",["Off-Hand - Wisdom","+6 intellect, +5 spirit"]),
+   P("Shield","Spirit-based shield users",["Shield - Greater Spirit","+7 spirit"],["Shield - Spirit","+5 spirit"]),
+   P("Necklace","Healing throughput",["Necklace - Healing Power","+11 healing / +4 spell damage"]),
+   P("Chest","Mana pool",["Chest - Major Intellect","Major intellect"],["Chest - Superior Intellect","+8 intellect"]),
+   P("Chest","General stats alternative",["Chest - Greater Stats","+4 all stats"],["Chest - Stats","+3 all stats"]),
+   P("Bracer","Healing throughput / mana fallback",["Bracer - Healing Power","Healing power"],["Bracer - Lesser Healing Power","Lesser healing power"],["Bracer - Superior Intellect","+9 intellect"],["Bracer - Intellect","+5 intellect"]),
+   P("Bracer","Spirit-based mana regen",["Bracer - Spirit","+5 spirit"]),
+   P("Cloak","Situational resistance",["Cloak - Greater Resistance","Greater all resistances"],["Cloak - Resistance","+3 all resistances"]),
+   P("Gloves","Spell throughput",["Gloves - Minor Haste","+1% haste"]),
+   P("Boots","Movement utility",["Boots - Speed","+8% movement speed"],["Boots - Minor Speed","+4% movement speed"])
+  ]
+ }
+};
+const normalizeRecipeName=n=>String(n||"").toLowerCase().replace(/^enchant\s+/,"").replace(/\s+/g," ").replace(/spellpower/g,"spell power").trim();
+function resolveSuggestions(role,tier,recipes){
+ const known=new Map(recipes.filter(r=>r.isEnchant||/^enchant\b/i.test(r.name)).map(r=>[normalizeRecipeName(r.name),r]));
+ const chosen=new Map(),groups=new Map();
+ for(const entry of suggestions[role]?.[tier]||[]){
+  for(const [name,effect] of entry.options){
+   const recipe=known.get(normalizeRecipeName(name));if(!recipe)continue;
+   // Merge reasons if the same learned fallback serves more than one use.
+   if(chosen.has(recipe.id)){const prior=chosen.get(recipe.id);if(!prior.why.includes(entry.why))prior.why.push(entry.why);break}
+   const resolved={recipe,effect,why:[entry.why]};chosen.set(recipe.id,resolved);
+   if(!groups.has(entry.slot))groups.set(entry.slot,[]);groups.get(entry.slot).push(resolved);break
+  }
+ }
+ return {groups,count:chosen.size}
+}
+function updateSuggestionControls(){
+ for(const b of document.querySelectorAll("[data-suggestion-role]"))b.setAttribute("aria-pressed",b.dataset.suggestionRole===suggestionRole);
+ for(const b of document.querySelectorAll("[data-suggestion-tier]"))b.setAttribute("aria-pressed",b.dataset.suggestionTier===suggestionTier);
+}
+function renderSuggestions(){
+ hideTooltip();updateSuggestionControls();
+ const out=$("suggestions");out.replaceChildren();
+ const {groups,count}=resolveSuggestions(suggestionRole,suggestionTier,data.recipes);
+ text($("suggestionCount"),count+" learned "+(count===1?"enchant":"enchants")+" · "+roleNames[suggestionRole]+" · Level "+levelNames[suggestionTier]);
+ const guide=$("suggestionGuide");guide.href=suggestionTier!=="end"?"https://mobalytics.gg/wow-forever/guides/enchanting-profession-guide":{physical:"https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/enchants-consumables-pve-dps",caster:"https://www.wowhead.com/forever/guide/classes/mage/fire/enchants-consumables-pve-dps",tank:"https://www.wowhead.com/forever-ptr/guide/classes/warrior/protection/enchants-consumables-pve-tank",healer:"https://www.wowhead.com/forever/guide/classes/paladin/holy/enchants-consumables-pve-healer"}[suggestionRole];text(guide,suggestionTier!=="end"?"leveling enchant guide":"example class guide");
+ text($("tierExplanation"),{early:"Keep spending low on gear you will replace quickly.",mid:"Choose good-value upgrades for equipment you will keep for several levels.",end:"Prioritize lasting pre-raid or raid gear; strongest suitable options Poro currently knows."}[suggestionTier]);
+ if(!count){empty(out,"No matching learned enchants","Poro will have more options as new recipes are learned.");return}
+ for(const slot of groupOrder){
+  if(!groups.has(slot))continue;
+  const section=el("section","recipe-group suggestion-group");section.append(el("h2","group-title",slot));
+  for(const entry of groups.get(slot)){
+   const r=entry.recipe,a=link("spell",r.id,"");a.className="recipe-link suggested-link";
+   const details=el("div","suggested-detail");details.append(el("span","recipe-name",r.name.replace(/^Enchant\s+/i,"")),el("span","suggested-effect",entry.effect),el("span","suggested-why",entry.why.join(" / ")));
+   a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),details,el("span","wowhead-label","Wowhead ↗"));
+   a.setAttribute("aria-label",r.name+" — "+entry.effect+"; "+entry.why.join(" / ")+"; view on Wowhead");
+   attachTooltip(a,a,()=>showRecipeTooltip(r,a));section.append(a)
+  }
+  out.append(section)
+ }
+}
+function syncSuggestedHash(){
+ history.replaceState(null,"","#suggested/"+suggestionRole+"/"+suggestionTier)
+}
+function readSuggestedHash(){
+ const parts=location.hash.slice(1).split("/");
+ if(parts[0]==="suggested"){if(Object.hasOwn(roleNames,parts[1]))suggestionRole=parts[1];if(Object.hasOwn(levelNames,parts[2]))suggestionTier=parts[2];activate("suggested",false)}
+ else if(parts[0]==="gear")activate("gear",false);
+ else activate("catalog",false)
+}
+
+function activate(which,writeHash=true){
+ hideTooltip();tab=which;
+ for(const key of ["catalog","suggested","gear"]){$(key+"Panel").classList.toggle("hidden",which!==key);$(key+"Tab").setAttribute("aria-selected",which===key)}
+ if(which==="suggested")renderSuggestions();
+ if(writeHash){if(which==="suggested")syncSuggestedHash();else history.replaceState(null,"",which==="gear"?"#gear":location.pathname+location.search)}
+}
+$("catalogTab").onclick=()=>activate("catalog");$("suggestedTab").onclick=()=>activate("suggested");$("gearTab").onclick=()=>activate("gear");$("query").oninput=renderRecipes;$("filter").onchange=renderRecipes;
+for(const b of document.querySelectorAll("[data-suggestion-role]"))b.onclick=()=>{suggestionRole=b.dataset.suggestionRole;renderSuggestions();syncSuggestedHash()};
+for(const b of document.querySelectorAll("[data-suggestion-tier]"))b.onclick=()=>{suggestionTier=b.dataset.suggestionTier;renderSuggestions();syncSuggestedHash()};
+window.addEventListener("hashchange",readSuggestedHash);
 async function load(){
  try{
   const read=async p=>{const r=await fetch(p,{cache:"no-store"});if(!r.ok)throw Error(p+" unavailable");return r.json()};
@@ -346,7 +602,7 @@ async function load(){
   document.title=(store.brand||"Poro Lapse")+" | Gear and Enchants";
   text($("updated"),date(Math.max(Number(data.recipesUpdated)||0,Number(data.gearUpdated)||0)));for(const name of [...new Set(data.recipes.map(category))].sort()){const o=el("option","",name);o.value=name;$("filter").append(o)}
  }catch(e){$("warning").classList.remove("hidden");text($("warning"),"Could not read the storefront data. Reload later or upload the missing JSON files.");data={profile:null,recipes:[],gear:[]}}
- renderGear();renderRecipes()
+ renderGear();renderRecipes();readSuggestedHash()
 }
 load();
 </script>
