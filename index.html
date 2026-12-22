@@ -99,6 +99,35 @@ nav{display:flex;gap:9px;margin-bottom:18px}.tab{border:1px solid var(--line);ba
 .last-updated{font-size:12px;color:var(--muted);white-space:nowrap;text-align:right}
 .last-updated strong{color:var(--ink);font-weight:650;margin-left:3px}
 @media(max-width:540px){.compact-header{grid-template-columns:1fr;grid-template-areas:"title" "updated" "tabs";gap:10px;padding-bottom:12px}.last-updated{text-align:left}.site-heading{font-size:29px}}
+
+/* Framed item tiles and compact inspection panels. */
+.icon-tile{--icon-accent:var(--rarity,#9b805a);position:relative;display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border:1px solid var(--icon-accent);border-radius:7px;padding:3px;background:linear-gradient(140deg,#2d3540,#10161e);box-shadow:0 0 0 1px #090e15,inset 0 0 0 1px #ffffff13,0 2px 5px #0005;overflow:hidden}
+.icon-tile img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px;position:relative}
+.icon-tile .icon-fallback{position:absolute;color:#a8b1bb;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.equipment-slot{min-height:78px;align-items:center;gap:10px;padding:10px;border:1px solid color-mix(in srgb,var(--rarity,#7f909b) 45%,#354451);box-shadow:inset 0 1px 0 #ffffff09;background:linear-gradient(105deg,color-mix(in srgb,var(--rarity,#7f909b) 10%,#151e27),#111a23 75%)}
+.equipment-slot::before{display:none}.equipment-info{padding:0;flex:1}.equipment-side{gap:9px}.equipment-slot.slot-empty{background:#111a23;box-shadow:none}
+.recipe-link{justify-content:initial;gap:11px;padding:9px 13px;min-height:48px}.recipe-name{flex:1;min-width:0}.recipe-icon{width:31px;height:31px;padding:2px;--icon-accent:#a58c62;border-radius:5px}.recipe-icon img{border-radius:2px}
+.item-tooltip{--rarity:#a58c62;--rarityText:#eac58d;width:min(375px,calc(100vw - 24px));color:#f1ece5;border:1px solid var(--rarity);border-radius:10px;padding:14px 15px;background:linear-gradient(155deg,color-mix(in srgb,var(--rarity) 22%,#171522),#181922 48%,#14171e);box-shadow:0 0 0 3px #10131a,0 0 0 4px color-mix(in srgb,var(--rarity) 30%,#222631),0 10px 32px #000b;font-size:13px;line-height:1.42}
+.tooltip-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.tooltip-icon{width:51px;height:51px;padding:3px}
+.tooltip-heading{min-width:0;flex:1}
+.item-tooltip h3{font-family:Georgia,serif;font-size:20px;font-weight:600;line-height:1.15;letter-spacing:.01em;color:var(--rarityText);margin:0 0 4px}
+.tooltip-meta{font-size:12px;color:#c3b9cc;margin:0;line-height:1.3}.tooltip-binding{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 9px;font-size:11px;color:#c6bdc9;margin:2px 0 4px}
+.tooltip-section{position:relative;border-top:1px solid color-mix(in srgb,var(--rarity) 27%,#62513b);margin-top:10px;padding-top:9px}
+.tooltip-section .tooltip-line{margin:3px 0}
+.tooltip-line{color:#efeae7;gap:9px;font-size:13px}
+.tooltip-line.dps{font-family:Georgia,serif;font-size:20px;color:#eee3d7;font-weight:600;margin:1px 0 5px}
+.tooltip-line.effect,.tooltip-enchant{color:#a3e8ad}
+.tooltip-line.enchant-line{color:#a3e8ad;font-weight:600}
+.tooltip-line.enchant-line>span::before{content:"✦ ";color:#a3e8ad}
+.tooltip-section.tooltip-footer{font-size:11px;color:#b8aabf}
+.tooltip-footer .tooltip-line{font-size:11px}
+.tooltip-set .tooltip-line{font-size:12px}.tooltip-set .tooltip-line:first-child{font-weight:650;color:#e8c98a}
+.tooltip-note{font-size:11px;color:#b8aebc;margin:7px 0 0}
+.recipe-tooltip .tooltip-section{color:#bce7bf;font-size:14px;line-height:1.5}
+@media(max-width:850px){.equipment-slot{padding:10px}.equipment-info{padding:0}}
+@media(max-width:560px){.paper-doll{grid-template-columns:1fr}.equipment-left,.equipment-right{grid-column:1;grid-row:auto}.equipment-slot{min-height:66px}.weapon-row .equipment-slot{min-height:66px}.recipe-link{gap:8px;padding:8px 10px}.tooltip-icon{width:43px;height:43px}.item-tooltip{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -129,7 +158,7 @@ function link(kind,id,name){const a=el("a","",name);if(Number.isInteger(+id)&&+i
 function empty(container,title,copy){const c=el("div","empty");c.append(el("b","",title),el("div","",copy));container.replaceChildren(c)}
 const groupOrder=["Weapon","2H Weapon","Shield","Off-Hand","Head / Legs","Necklace","Cloak","Chest","Bracer","Gloves","Boots","Other enchants","Other crafts"];
 function renderRecipes(){
- const target=$("recipes"),q=$("query").value.toLowerCase().trim(),filter=$("filter").value;
+ hideTooltip();const target=$("recipes"),q=$("query").value.toLowerCase().trim(),filter=$("filter").value;
  const recipes=data.recipes.filter(r=>(!filter||category(r)===filter)&&[r.name,category(r)].join(" ").toLowerCase().includes(q));
  text($("results"),recipes.length+" of "+data.recipes.length+" recipes");target.replaceChildren();
  if(!data.recipes.length){empty(target,"Catalog not exported yet","Check back after the first character snapshot is published.");return}
@@ -141,7 +170,7 @@ function renderRecipes(){
   const group=el("section","recipe-group");
   group.append(el("h2","group-title",c));
   for(const r of byGroup.get(c)){
-   const a=link("spell",r.id,"");a.className="recipe-link";a.append(el("span","recipe-name",r.name),el("span","wowhead-label","Wowhead ↗"));a.setAttribute("aria-label",r.name+" — view on Wowhead (opens in a new tab)");group.append(a)
+   const a=link("spell",r.id,"");a.className="recipe-link";a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),el("span","recipe-name",r.name),el("span","wowhead-label","Wowhead ↗"));a.setAttribute("aria-label",r.name+" — view on Wowhead (opens in a new tab)");attachTooltip(a,a,()=>showRecipeTooltip(r,a));group.append(a)
   }
   target.append(group)
  }
@@ -162,41 +191,98 @@ let tipAnchor=null;
 function hideTooltip(){const t=$("itemTooltip");if(tipAnchor)tipAnchor.removeAttribute("aria-describedby");tipAnchor=null;t.classList.add("hidden")}
 function placeTooltip(anchor){
  const t=$("itemTooltip"),r=anchor.getBoundingClientRect(),p=10,box=t.getBoundingClientRect();
- let x=r.right+p;if(x+box.width>window.innerWidth-p)x=r.left-box.width-p;if(x<p)x=Math.min(Math.max(p,r.left),window.innerWidth-box.width-p);
- let y=Math.min(Math.max(p,r.top),Math.max(p,window.innerHeight-box.height-p));t.style.left=Math.max(p,x)+"px";t.style.top=y+"px"
+ let x=r.right+p;if(x+box.width>window.innerWidth-p)x=r.left-box.width-p;let y=Math.min(Math.max(p,r.top),Math.max(p,window.innerHeight-box.height-p));
+ if(x<p){x=Math.min(Math.max(p,r.left),window.innerWidth-box.width-p);y=r.bottom+box.height+p<=window.innerHeight?r.bottom+p:r.top-box.height-p>=p?r.top-box.height-p:y;}t.style.left=Math.max(p,x)+"px";t.style.top=y+"px"
+}
+function iconTile(icon,label,cls){
+ const tile=el("span","icon-tile "+(cls||""));tile.setAttribute("aria-hidden","true");
+ tile.append(el("span","icon-fallback",String(label||"—").slice(0,3)));
+ if(typeof icon==="string"&&/^[a-z0-9_]+$/.test(icon)){
+  const img=el("img");img.alt="";img.loading="lazy";img.decoding="async";
+  const sizes=["large","medium","small"];let i=0;
+  const next=()=>{if(i<sizes.length)img.src="https://wow.zamimg.com/images/wow/icons/"+sizes[i++]+"/"+icon+".jpg";else img.remove()};
+  img.addEventListener("error",next);next();tile.append(img);
+ }
+ return tile;
+}
+function itemIcon(g){return g?store.itemIcons?.[String(g.itemID)]:null}
+function recipeIcon(r){return store.recipeIcons?.[String(r.id)]||(category(r)==="Other crafts"?"inv_misc_note_01":"inv_misc_enchantedscroll")}
+function tooltipHeader(t,icon,label,name,detail){
+ const head=el("div","tooltip-head"),heading=el("div","tooltip-heading");
+ heading.append(el("h3","",name),el("div","tooltip-meta",detail));head.append(iconTile(icon,label,"tooltip-icon"),heading);t.append(head);
+}
+function revealTooltip(t,anchor,described){
+ t.classList.remove("hidden");tipAnchor=described;described.setAttribute("aria-describedby","itemTooltip");placeTooltip(anchor);
+}
+function attachTooltip(anchor,described,show){
+ anchor.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")show()});
+ anchor.addEventListener("pointerleave",hideTooltip);described.addEventListener("focus",show);described.addEventListener("blur",hideTooltip);
+}
+function tooltipLine(row,cls){
+ const line=el("div","tooltip-line"+(cls?" "+cls:"")),a=el("span","",row.left);
+ const color=hexColor(row.leftColor);
+ if(color&&!["#ffffff","#00ff00"].includes(color.toLowerCase())&&!cls?.includes("enchant")&&cls!=="dps")a.style.color=color;
+ line.append(a);
+ if(row.right){const b=el("span","",row.right),rc=hexColor(row.rightColor);if(rc&&rc.toLowerCase()!=="#ffffff")b.style.color=rc;line.append(b)}
+ return line
+}
+function tooltipSection(t,rows,cls){
+ if(!rows.length)return;
+ const section=el("div","tooltip-section "+(cls||""));
+ for(const row of rows)section.append(tooltipLine(row,row.kind));t.append(section);
 }
 function showTooltip(g,anchor,described){
- if(!g)return;hideTooltip();const t=$("itemTooltip");t.replaceChildren();const v=putGrade(t,g);
- t.append(el("h3","",g.name),el("div","tooltip-meta",[g.slot,v.name].filter(Boolean).join(" · ")));
+ if(!g)return;hideTooltip();const t=$("itemTooltip");t.replaceChildren();t.classList.remove("recipe-tooltip");const v=putGrade(t,g);
  const live=Array.isArray(g.tooltip)&&g.tooltip.length?g.tooltip:null;
  const fallback=store.itemTooltips?.[String(g.itemID)];const rows=live||(Array.isArray(fallback)?fallback:[]);
- let enchantShown=false;const normalizedEnchant=v=>String(v||"").toLowerCase().replace(/^enchanted:\s*/,"").split(/\s+/).sort().join(" ");
- for(const row of rows){
-  if(!row||typeof row!=="object")continue;
-  const left=typeof row.left==="string"?row.left:"",right=typeof row.right==="string"?row.right:"";
-  if(!left&&!right)continue;if(left.trim().toLowerCase()===String(g.name||"").trim().toLowerCase())continue;
-  if(g.enchantText&&(left.toLowerCase().includes(g.enchantText.toLowerCase())||normalizedEnchant(left)===normalizedEnchant(g.enchantText)))enchantShown=true;
-  const line=el("div","tooltip-line"),a=el("span","",left);const lc=hexColor(row.leftColor);if(lc)a.style.color=lc;line.append(a);
-  if(right){const b=el("span","",right),rc=hexColor(row.rightColor);if(rc)b.style.color=rc;line.append(b)}t.append(line)
+ const slotsRe=/^(Head|Neck|Shoulders?|Back|Cloak|Chest|Wrist|Wrists|Hands|Gloves|Waist|Legs|Feet|Boots|Finger|Trinket|Two-Hand|One-Hand|Ranged|Main Hand|Off-Hand|Held In Off-hand)$/i;
+ const info=[],base=[],effects=[],enchants=[],sets=[],footer=[];let slotType=g.slot,transmog=false,inSet=false;
+ for(const raw of rows){
+  if(!raw||typeof raw!=="object")continue;
+  const left=typeof raw.left==="string"?raw.left:"",right=typeof raw.right==="string"?raw.right:"";const l=left.trim();
+  if(!l&&!right)continue;
+  if(l.toLowerCase()===String(g.name||"").trim().toLowerCase()||/^[<\s]*(?:made by|crafted by|created by|vendor|auction|disenchant|inventory|sell price|total:|equipped:|expected value|buy price)\b/i.test(l))continue;
+  const row={...raw,left:l.replace(/\|4([^:;]+):[^;]+;/g,"$1"),right};
+  if(/^Transmogrified to:/i.test(l)){transmog=true;continue}
+  if(transmog){footer.push({left:"Transmog: "+l,leftColor:raw.leftColor});transmog=false;continue}
+  if(slotsRe.test(l)){slotType=[l,right].filter(Boolean).join(" · ");continue}
+  if(/^(Soulbound|Binds |Unique|Requires |Classes:|Item Level)/i.test(l)){info.push(row);continue}
+  if(/^Durability/i.test(l)){footer.push(row);continue}
+  if(/^Enchanted:/i.test(l)){enchants.push({...row,left:l.replace(/^Enchanted:\s*/i,""),kind:"enchant-line"});continue}
+  if(/\(\d+\/\d+\)$/.test(l)){inSet=true;sets.push(row);continue}
+  if(/^(?:\(\d+\) )?Set:/i.test(l)){sets.push({...row,kind:raw.leftColor?.toLowerCase()==="00ff00"?"effect":undefined});continue}
+  if(inSet&&/^\s{2,}/.test(left))continue;
+  if(/^\(.*damage per second\)$/i.test(l)){base.unshift({...row,left:l.slice(1,-1),kind:"dps"});continue}
+  if(/^(Equip:|Use:|Chance on hit:)/i.test(l)||raw.leftColor?.toLowerCase()==="00ff00"){effects.push({...row,kind:"effect"});continue}
+  base.push(row);
  }
- if(g.enchantText&&!enchantShown)t.append(el("div","tooltip-enchant",g.enchantText));
- else if(g.enchantID>0&&!g.enchantText)t.append(el("div","tooltip-enchant","Permanent enchant #"+g.enchantID));
+ if(g.enchantText&&!enchants.length)enchants.push({left:g.enchantText,kind:"enchant-line"});
+ else if(g.enchantID>0&&!enchants.length)enchants.push({left:"Permanent enchant #"+g.enchantID,kind:"enchant-line"});
+ tooltipHeader(t,itemIcon(g),g.slot,g.name,[v.name,slotType].filter(Boolean).join(" · "));
+ if(info.length){const meta=el("div","tooltip-binding");for(const r of info)meta.append(el("span","",r.left+(r.right?" · "+r.right:"")));t.append(meta)}
+ tooltipSection(t,base,"tooltip-base");tooltipSection(t,effects,"tooltip-effects");tooltipSection(t,enchants,"tooltip-enchants");tooltipSection(t,sets,"tooltip-set");tooltipSection(t,footer,"tooltip-footer");
  if(!rows.length)t.append(el("p","tooltip-note","Detailed item stats available after the next gear export."));
  else if(!live)t.append(el("p","tooltip-note","Item details from the supplied screenshot."));
- t.classList.remove("hidden");tipAnchor=described;described.setAttribute("aria-describedby","itemTooltip");placeTooltip(anchor)
+ revealTooltip(t,anchor,described);
+}
+function showRecipeTooltip(r,anchor){
+ hideTooltip();const t=$("itemTooltip");t.replaceChildren();t.classList.add("recipe-tooltip");t.style.setProperty("--rarity","#b69a63");t.style.setProperty("--rarityText","#edc486");
+ tooltipHeader(t,recipeIcon(r),"✦",r.name,category(r));
+ const description=typeof r.description==="string"?r.description.trim():"";
+ if(description){t.append(el("div","tooltip-section",description))}
+ else t.append(el("p","tooltip-note","Effect information unavailable. See Wowhead for details."));
+ revealTooltip(t,anchor,anchor);
 }
 window.addEventListener("scroll",hideTooltip,{passive:true});window.addEventListener("resize",hideTooltip);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTooltip()});
 function equipmentSlot(slot,g){
  const row=el("article","equipment-slot"+(g?"":" slot-empty"));row.setAttribute("aria-label",slot);putGrade(row,g);
- const info=el("div","equipment-info");info.append(el("div","slot-label",slot));
+ row.append(iconTile(itemIcon(g),slot,"equipment-icon"));const info=el("div","equipment-info");info.append(el("div","slot-label",slot));
  if(g){
   const a=link("item",g.itemID,g.name);a.className="item-name";info.append(a);
   if(g.enchantText||g.enchantID>0)info.append(el("div","enchant",g.enchantText||"Permanent enchant #"+g.enchantID));
   else if(possible.has(slot))info.append(el("div","enchant missing","No enchant detected"));
-  row.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")showTooltip(g,row,a)});
-  row.addEventListener("pointerleave",hideTooltip);
-  a.addEventListener("focus",()=>showTooltip(g,row,a));a.addEventListener("blur",hideTooltip);
+  attachTooltip(row,a,()=>showTooltip(g,row,a));
  }else info.append(el("div","item-name","Empty"));
  row.append(info);return row
 }
