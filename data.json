@@ -10,7 +10,7 @@
   "skill": 300,
   "maxSkill": 300,
   "gearUpdated": 1797917272,
-  "recipesUpdated": 1797923135,
+  "recipesUpdated": 1797974207,
   "recipes": [
     {
       "id": 1249114,
@@ -1771,6 +1771,34 @@
       ]
     },
     {
+      "id": 13948,
+      "name": "Enchant Gloves - Minor Haste",
+      "description": "Permanently enchant gloves to grant a +1% attack and casting speed bonus.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11178,
+              "name": "Large Radiant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 8153,
+              "name": "Wildvine"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 13887,
       "name": "Enchant Gloves - Strength",
       "description": "Permanently enchant gloves to grant +7 Strength.",
@@ -2695,6 +2723,34 @@
       ]
     },
     {
+      "id": 17181,
+      "name": "Enchanted Leather",
+      "description": "Creates Enchanted Leather, a crafting reagent.",
+      "isEnchant": false,
+      "categoryID": 2490,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 8170,
+              "name": "Rugged Leather"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 16202,
+              "name": "Lesser Eternal Essence"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 1230643,
       "name": "Enchanted Lute",
       "description": "Craft an Enchanted Lute.",
@@ -2717,6 +2773,34 @@
             {
               "id": 10940,
               "name": "Strange Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17180,
+      "name": "Enchanted Thorium",
+      "description": "Creates an Enchanted Thorium Bar, a crafting reagent.",
+      "isEnchant": false,
+      "categoryID": 2490,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 12359,
+              "name": "Thorium Bar"
+            }
+          ]
+        },
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Dream Dust"
             }
           ]
         }
