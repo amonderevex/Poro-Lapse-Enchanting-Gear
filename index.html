@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101821">
+<meta name="description" content="Poro Lapse — browse learned enchanting recipes, materials and equipped gear in WoW Forever.">
+<title>Poro Lapse | Forever Enchanting</title>
+<style>
+:root{color-scheme:dark;--bg:#101821;--panel:#17222c;--panel2:#1d2a36;--line:#354451;--ink:#f1eedf;--muted:#a6b5bf;--gold:#edc486;--jade:#9dd8bb;--shadow:#090d12}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 600px 380px at 90% 0%,#28383d 0%,transparent 90%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--gold);text-underline-offset:3px}a:hover{color:#fff0d4}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1150px;margin:auto;padding:24px 26px 54px}.brandbar{display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:17px}.brand{font-weight:700;letter-spacing:.02em}.mark{color:var(--gold);font-size:22px;line-height:1}.realm{color:var(--muted);font-size:13px}
+.hero{display:grid;grid-template-columns:1fr 330px;gap:40px;align-items:center;padding:48px 0 37px}.hero h1{font:normal clamp(40px,5.8vw,76px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:0 0 14px}.hero h1 span{display:block;color:var(--gold)}.hero p{margin:0;color:var(--muted);max-width:540px;font-size:16px}.contact{border:1px solid var(--line);background:#17222ce0;border-radius:14px;padding:20px}.contact strong{display:block;font-size:17px;margin:0 0 6px}.contact p{font-size:13px}.btn{border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--panel2);padding:9px 13px;font-weight:600}.btn:hover{background:#2c3c48}.primary{background:var(--gold);border-color:var(--gold);color:#17212a}.primary:hover{background:#ffda9f}.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.fine{font-size:12px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:29px}.metric{padding:16px 20px;border-right:1px solid var(--line)}.metric:first-child{padding-left:0}.metric:last-child{border:0}.metric strong{display:block;font-size:23px;font-weight:650;letter-spacing:-.02em}.metric span{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:9px;margin-bottom:18px}.tab{border:1px solid var(--line);background:transparent;padding:10px 17px;border-radius:8px;color:var(--muted);font-weight:650}.tab[aria-selected=true]{background:var(--panel2);color:var(--gold);border-color:#7b684e}.toolbar{display:flex;gap:10px;align-items:center;margin:0 0 16px}.search{flex:1;min-width:0}.search,select{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:11px 13px}.search::placeholder{color:var(--muted)}select{min-width:150px}.subline{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:10px}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.recipe,.gear-card{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:17px 18px;min-width:0}.recipe:hover,.gear-card:hover{border-color:#677b85}.recipe-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.recipe h3,.gear-card h3{font-size:17px;font-weight:650;line-height:1.35;margin:5px 0 8px;overflow-wrap:anywhere}.slot{color:var(--gold);font-size:11px;letter-spacing:.09em;font-weight:700;text-transform:uppercase}.fee{border:1px solid #456354;color:var(--jade);background:#1e342f;border-radius:6px;padding:4px 8px;font-size:11px;white-space:nowrap}.description{font-size:13px;color:var(--muted);margin:3px 0 9px;white-space:pre-line;max-height:8em;overflow:auto}.materials{border-top:1px solid var(--line);margin-top:11px;padding-top:10px;font-size:13px;color:#d2d9d5;display:flex;flex-direction:column;gap:5px}.materials a{color:inherit}.recipe-foot{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:13px}.recipe-foot a{font-size:12px}.recipe-foot button{font-size:12px;padding:6px 9px}.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:55px 18px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:19px;margin-bottom:6px}.gear-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gear-card{padding:14px}.gear-card h3 a{font-size:15px}.enchant{font-size:12px;color:var(--jade);margin:3px 0}.missing{color:#c6ae8d}.meta{margin-top:32px;border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}.hidden{display:none!important}.alert{border:1px solid #80594a;background:#30231e;color:#f0ccad;padding:11px 15px;margin:18px 0;border-radius:8px}
+@media(max-width:700px){.wrap{padding:18px 15px 40px}.hero{grid-template-columns:1fr;gap:20px;padding:30px 0 24px}.hero h1{font-size:51px}.contact{padding:16px}.catalog,.gear-grid{grid-template-columns:1fr}.metric{padding:12px 8px}.metric strong{font-size:18px}.metric span{font-size:11px}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}select{width:100%;min-width:0}.meta{flex-direction:column}.brandbar .realm{font-size:11px}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="brandbar"><div class="brand"><span class="mark" aria-hidden="true">✦</span> <span id="brand">Poro Lapse</span></div><span class="realm" id="realm">NA PvE • Alliance</span></header>
+<section class="hero">
+<div><h1>Enchanting<span>by <span id="heroBrand" style="display:inline">Poro Lapse</span></span></h1><p id="policy">Bring your own materials. Whisper for availability and pricing.</p></div>
+<div class="contact"><strong id="contactName">Find me in Ironforge</strong><p id="contactInfo">Contact information will appear after the first character export.</p><div class="actions"><button class="btn primary" id="whisper" disabled>Copy whisper</button><button class="btn" id="share">Copy site link</button></div><p class="fine" id="feedback" role="status"></p></div>
+</section>
+<div class="metrics"><div class="metric"><strong id="count">—</strong><span>Learned enchants &amp; crafts</span></div><div class="metric"><strong id="skill">—</strong><span>Enchanting skill</span></div><div class="metric"><strong id="updated">—</strong><span>Recipe catalog updated</span></div></div>
+<p id="warning" role="alert" class="alert hidden"></p>
+<nav role="tablist" aria-label="Store sections"><button id="catalogTab" class="tab" role="tab" aria-selected="true" aria-controls="catalogPanel">Recipe catalog</button><button id="gearTab" class="tab" role="tab" aria-selected="false" aria-controls="gearPanel">Character gear</button></nav>
+<section id="catalogPanel" role="tabpanel" aria-labelledby="catalogTab">
+<div class="toolbar"><input type="search" id="query" class="search" placeholder="Search recipes, effects or materials…" aria-label="Search recipes"><select id="filter" aria-label="Filter enchant slot"><option value="">All categories</option></select></div>
+<div class="subline"><span id="results" class="fine" aria-live="polite"></span><span class="fine">Click a recipe to view details on Wowhead.</span></div>
+<div class="catalog" id="recipes"></div>
+</section>
+<section id="gearPanel" class="hidden" role="tabpanel" aria-labelledby="gearTab"><div class="subline"><strong id="profile">Character profile</strong><span class="fine" id="gearDate"></span></div><div id="gear" class="gear-grid"></div></section>
+<footer class="meta"><span>World of Warcraft: Forever · Independent player storefront.</span><span>Prices and availability confirmed in-game.</span></footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.getElementById(s), text=(node,value)=>node.textContent=value??"", el=(tag,cls,content)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(content!=null)text(n,content);return n};
+let data={profile:null,recipes:[],gear:[]},store={},contact="",tab="catalog";
+const slots=[["2H Weapon",/\b(?:2h|two.hand(?:ed)?) weapon\b/i],["Off-Hand",/\boff[ -]?hand\b/i],["Bracer",/\b(?:bracer|wrist)s?\b/i],["Necklace",/\b(?:necklace|neck)\b/i],["Cloak",/\b(?:cloak|back)\b/i],["Chest",/\bchest\b/i],["Gloves",/\b(?:glove|hand)s?\b/i],["Boots",/\b(?:boot|feet)s?\b/i],["Shield",/\bshield\b/i],["Weapon",/\bweapon\b/i],["Head / Legs",/\b(?:head|leg)s?\b/i]];
+function category(r){const n=r.name||"";if(!r.isEnchant&&!/^enchant\b/i.test(n))return "Other crafts";return slots.find(x=>x[1].test(n))?.[0]||"Other enchants"}
+function date(ts){if(!Number.isFinite(ts)||ts<=0)return "Not exported";const d=new Date(ts*1000);return Number.isFinite(d.getTime())?d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"Not exported"}
+function link(kind,id,name){const a=el("a","",name);if(Number.isInteger(+id)&&+id>0){a.href="https://www.wowhead.com/forever/"+kind+"="+Number(id);a.target="_blank";a.rel="noopener noreferrer"}return a}
+function empty(container,title,copy){const c=el("div","empty");c.append(el("b","",title),el("div","",copy));container.replaceChildren(c)}
+async function copy(value){try{await navigator.clipboard.writeText(value);return true}catch{const t=el("textarea");t.value=value;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();try{return document.execCommand("copy")}catch{return false}finally{t.remove()}}}
+function notify(s){text($("feedback"),s)}
+function request(recipe){return "/w "+contact+" Hi! Can you do "+recipe+"?"}
+function materialSearch(r){return (r.materials||[]).flatMap(m=>(m.choices||[]).map(c=>c.name)).join(" ")}
+function renderRecipes(){
+ const target=$("recipes"),q=$("query").value.toLowerCase().trim(),filter=$("filter").value;
+ let recipes=data.recipes.filter(r=>(!filter||category(r)===filter)&&[r.name,r.description,category(r),materialSearch(r)].join(" ").toLowerCase().includes(q));
+ text($("results"),recipes.length+" of "+data.recipes.length+" recipes");target.replaceChildren();
+ if(!data.recipes.length){empty(target,"Catalog not exported yet","Check back after the first character snapshot is published.");return}
+ if(!recipes.length){empty(target,"No matches","Try another search or select all categories.");return}
+ for(const r of recipes){
+  const card=el("article","recipe");const top=el("div","recipe-top");top.append(el("div","slot",category(r)));const fee=store.fees?.[String(r.id)];top.append(el("span","fee",fee==null||fee===""?"Ask for quote":String(fee)));card.append(top);
+  const h=el("h3");h.append(link("spell",r.id,r.name));card.append(h);
+  if(r.description)card.append(el("p","description",r.description));
+  const mats=el("div","materials");
+  if(!r.materialsKnown||!r.materials?.length){mats.append(el("span","fine","Check required materials in-game."))}
+  for(const m of r.materials||[]){const line=el("span");line.append(document.createTextNode(m.quantity+" × "));(m.choices||[]).forEach((c,i)=>{if(i)line.append(document.createTextNode(" or "));line.append(link("item",c.id,c.name))});mats.append(line)}
+  card.append(mats);const foot=el("div","recipe-foot");foot.append(link("spell",r.id,"View on Wowhead"));const b=el("button","btn","Copy request");b.disabled=!contact;b.addEventListener("click",async()=>{const msg=request(r.name);const ok=await copy(msg);b.textContent=ok?"Copied":"Copy unavailable";setTimeout(()=>b.textContent="Copy request",1500)});foot.append(b);card.append(foot);target.append(card)
+ }
+}
+function renderGear(){
+ const target=$("gear");target.replaceChildren();
+ if(!data.gear.length){empty(target,"No gear snapshot yet","Equipped gear and permanent enchants will appear after the first export.");return}
+ if(data.profile)text($("profile"),[data.profile.name,data.profile.level?"Level "+data.profile.level:null,data.profile.class,data.profile.realm].filter(Boolean).join(" · "));
+ text($("gearDate"),"Gear saved "+date(data.gearUpdated));const possible=new Set(["Head","Neck","Cloak","Chest","Wrists","Gloves","Legs","Boots","Main Hand","Off-Hand","Ranged","Shoulders"]);
+ for(const g of data.gear){const card=el("article","gear-card");card.append(el("div","slot",g.slot));const h=el("h3");const a=link("item",g.itemID,g.name);if(/^[0-9a-f]{6}$/i.test(g.qualityColor||"")&&!["000000","ffffff"].includes(g.qualityColor.toLowerCase()))a.style.color="#"+g.qualityColor;h.append(a);card.append(h);if(g.enchantText||g.enchantID>0)card.append(el("div","enchant",g.enchantText||"Permanent enchant #"+g.enchantID));else if(possible.has(g.slot))card.append(el("div","enchant missing","No permanent enchant detected"));target.append(card)}
+}
+function activate(which){tab=which;$("catalogPanel").classList.toggle("hidden",which!=="catalog");$("gearPanel").classList.toggle("hidden",which!=="gear");$("catalogTab").setAttribute("aria-selected",which==="catalog");$("gearTab").setAttribute("aria-selected",which==="gear")}
+$("catalogTab").onclick=()=>activate("catalog");$("gearTab").onclick=()=>activate("gear");$("query").oninput=renderRecipes;$("filter").onchange=renderRecipes;
+$("share").onclick=async()=>notify(await copy(location.href.split("#")[0])?"Site link copied.":"Copy the address from your browser.");
+$("whisper").onclick=async()=>notify(await copy("/w "+contact+" Hi! Are you available for an enchant?")?"Whisper copied.":"Couldn't copy automatically.");
+async function load(){
+ try{
+  const read=async p=>{const r=await fetch(p,{cache:"no-store"});if(!r.ok)throw Error(p+" unavailable");return r.json()};
+  store=await read("store.json");data=await read("data.json");
+  if(data.schemaVersion!==1||!Array.isArray(data.recipes)||!Array.isArray(data.gear))throw Error("Unsupported or invalid snapshot");
+  data.recipes.sort((a,b)=>a.name.localeCompare(b.name));
+  const brand=store.brand||"Poro Lapse";text($("brand"),brand);text($("heroBrand"),brand);document.title=brand+" | Forever Enchanting";text($("realm"),store.region||"WoW Forever");text($("policy"),store.feePolicy||"Whisper for availability and pricing.");
+  contact=store.contact||data.profile?.name||"";text($("contactName"),contact?"Whisper "+contact:"Find me in "+(store.meetingPlace||"Ironforge"));text($("contactInfo"),contact?("Usually in "+(store.meetingPlace||"Ironforge")+". Confirm location and availability in-game."):"Contact information will appear after the first character export.");$("whisper").disabled=!contact;
+  text($("count"),data.recipes.length||"—");text($("skill"),data.skill?data.skill+"/"+(data.maxSkill||300):"—");text($("updated"),date(data.recipesUpdated));for(const name of [...new Set(data.recipes.map(category))].sort()){const o=el("option","",name);o.value=name;$("filter").append(o)}
+ }catch(e){$("warning").classList.remove("hidden");text($("warning"),"Could not read the storefront data. Reload later or upload the missing JSON files.");data={profile:null,recipes:[],gear:[]}}
+ renderRecipes();renderGear()
+}
+load();
+</script>
+</body>
+</html>
