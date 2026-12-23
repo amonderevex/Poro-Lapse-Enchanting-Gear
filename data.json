@@ -10,7 +10,7 @@
   "skill": 300,
   "maxSkill": 300,
   "gearUpdated": 1797917272,
-  "recipesUpdated": 1797974207,
+  "recipesUpdated": 1798004981,
   "recipes": [
     {
       "id": 1249114,
@@ -193,6 +193,53 @@
             {
               "id": 11084,
               "name": "Item #11084"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7793,
+      "name": "Enchant 2H Weapon - Lesser Intellect",
+      "description": "Permanently enchant a two-handed weapon to grant +5 Intellect.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Lesser Magic Essence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13380,
+      "name": "Enchant 2H Weapon - Lesser Spirit",
+      "description": "Permanently enchant a two-handed weapon to grant +5 Spirit.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10998,
+              "name": "Lesser Astral Essence"
+            }
+          ]
+        },
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
             }
           ]
         }
@@ -719,6 +766,34 @@
       ]
     },
     {
+      "id": 13846,
+      "name": "Enchant Bracer - Greater Spirit",
+      "description": "Permanently enchant bracers to grant +7 Spirit.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11174,
+              "name": "Lesser Nether Essence"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Vision Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 13945,
       "name": "Enchant Bracer - Greater Stamina",
       "description": "Permanently enchant bracers to give +7 Stamina.",
@@ -823,6 +898,25 @@
       ]
     },
     {
+      "id": 7859,
+      "name": "Enchant Bracer - Lesser Spirit",
+      "description": "Permanently enchant bracers to grant +4 Spirit.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10998,
+              "name": "Lesser Astral Essence"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 13501,
       "name": "Enchant Bracer - Lesser Stamina",
       "description": "Permanently enchant a bracer so it increases the wearer's Stamina by 4.",
@@ -917,6 +1011,25 @@
       "materials": [
         {
           "quantity": 2,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7782,
+      "name": "Enchant Bracer - Minor Strength",
+      "description": "Permanently enchant bracers to grant +3 Strength.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
           "choices": [
             {
               "id": 10940,
@@ -1658,6 +1771,34 @@
       ]
     },
     {
+      "id": 13522,
+      "name": "Enchant Cloak - Lesser Shadow Resistance",
+      "description": "Permanently enchant a cloak to grant +10 Shadow resistance.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10998,
+              "name": "Lesser Astral Essence"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 6048,
+              "name": "Shadow Protection Potion"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 7771,
       "name": "Enchant Cloak - Minor Protection",
       "description": "Permanently enchant a cloak to increase armor by 10.",
@@ -1724,6 +1865,34 @@
       ]
     },
     {
+      "id": 13841,
+      "name": "Enchant Gloves - Advanced Mining",
+      "description": "Permanently enchant gloves to grant +5 Mining skill.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Vision Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 6037,
+              "name": "Truesilver Bar"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 13815,
       "name": "Enchant Gloves - Agility",
       "description": "Permanently enchant gloves to grant +7 Agility.",
@@ -1737,6 +1906,34 @@
             {
               "id": 11137,
               "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13620,
+      "name": "Enchant Gloves - Fishing",
+      "description": "Permanently enchant gloves to grant +2 Fishing skill.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Soul Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 6370,
+              "name": "Blackmouth Oil"
             }
           ]
         }
@@ -1771,6 +1968,34 @@
       ]
     },
     {
+      "id": 13612,
+      "name": "Enchant Gloves - Mining",
+      "description": "Permanently enchant gloves to grant +2 Mining skill.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Soul Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 2772,
+              "name": "Iron Ore"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 13948,
       "name": "Enchant Gloves - Minor Haste",
       "description": "Permanently enchant gloves to grant a +1% attack and casting speed bonus.",
@@ -1793,6 +2018,34 @@
             {
               "id": 8153,
               "name": "Wildvine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13698,
+      "name": "Enchant Gloves - Skinning",
+      "description": "Permanently enchant gloves to grant +5 Skinning skill.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Vision Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7392,
+              "name": "Green Whelp Scale"
             }
           ]
         }
@@ -2232,6 +2485,34 @@
       ]
     },
     {
+      "id": 13464,
+      "name": "Enchant Shield - Lesser Protection",
+      "description": "Permanently enchant a shield to grant +30 Armor.",
+      "isEnchant": true,
+      "categoryID": 2503,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10978,
+              "name": "Small Glimmering Shard"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 13485,
       "name": "Enchant Shield - Lesser Spirit",
       "description": "Permanently enchant a shield to give 3 spirit.",
@@ -2329,6 +2610,25 @@
             {
               "id": 11137,
               "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13817,
+      "name": "Enchant Shield - Stamina",
+      "description": "Permanently enchant a shield to grant +7 Stamina.",
+      "isEnchant": true,
+      "categoryID": 2503,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Vision Dust"
             }
           ]
         }
@@ -2492,6 +2792,62 @@
       ]
     },
     {
+      "id": 13653,
+      "name": "Enchant Weapon - Lesser Beastslayer",
+      "description": "Permanently enchant a melee weapon to deal +6 damage against beasts.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 5637,
+              "name": "Large Fang"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11138,
+              "name": "Small Glowing Shard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13655,
+      "name": "Enchant Weapon - Lesser Elemental Slayer",
+      "description": "Permanently enchant a melee weapon to deal +6 damage against elementals.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7067,
+              "name": "Elemental Earth"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11138,
+              "name": "Small Glowing Shard"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 13503,
       "name": "Enchant Weapon - Lesser Striking",
       "description": "Permanently enchant a Melee Weapon to do 2 additional points of damage.",
@@ -2514,6 +2870,34 @@
             {
               "id": 11084,
               "name": "Item #11084"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7786,
+      "name": "Enchant Weapon - Minor Beastslayer",
+      "description": "Permanently enchant a melee weapon to deal +2 damage against beasts.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10939,
+              "name": "Greater Magic Essence"
             }
           ]
         }
