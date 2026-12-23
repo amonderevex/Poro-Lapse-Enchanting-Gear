@@ -424,7 +424,10 @@ function renderRecipes(){
  for(const c of sorted){
   const group=el("section","recipe-group");
   group.append(el("h2","group-title",c));
-  for(const r of byGroup.get(c)){
+  const rows=byGroup.get(c);
+  const costs=new Map(rows.map(r=>[r,estimateCost(r)??-1]));
+  rows.sort((a,b)=>costs.get(b)-costs.get(a)||a.name.localeCompare(b.name));
+  for(const r of rows){
    const a=link("spell",r.id,"");a.className="recipe-link";applyRecipeGrade(a,r);
    const effect=recipeEffect(r),details=el("span","recipe-detail");details.append(el("span","recipe-name",r.name));
    if(effect)details.append(effectLine(r,effect));
