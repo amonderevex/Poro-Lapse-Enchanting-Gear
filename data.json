@@ -4444,8 +4444,8 @@
       "name": "Beastmaster's Treads",
       "quality": 4,
       "qualityColor": "a335ee",
-      "enchantID": 0,
-      "enchantText": "",
+      "enchantID": 1887,
+      "enchantText": "Agility +7",
       "tooltip": [
         {
           "left": "Beastmaster's Treads",
@@ -4503,6 +4503,12 @@
         },
         {
           "left": "Equip: Increases damage dealt by your pet by 3%.",
+          "right": "",
+          "leftColor": "00ff00",
+          "rightColor": ""
+        },
+        {
+          "left": "Enchanted: Agility +7",
           "right": "",
           "leftColor": "00ff00",
           "rightColor": ""
