@@ -10,7 +10,7 @@
   "skill": 300,
   "maxSkill": 300,
   "gearUpdated": 1797917272,
-  "recipesUpdated": 1798004981,
+  "recipesUpdated": 1798005085,
   "recipes": [
     {
       "id": 1249114,
@@ -240,6 +240,34 @@
             {
               "id": 10940,
               "name": "Strange Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20035,
+      "name": "Enchant 2H Weapon - Major Spirit",
+      "description": "Permanently enchant a two-handed melee weapon to grant +9 Spirit.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 12,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Greater Eternal Essence"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 14344,
+              "name": "Large Brilliant Shard"
             }
           ]
         }
@@ -552,6 +580,25 @@
       ]
     },
     {
+      "id": 13687,
+      "name": "Enchant Boots - Lesser Spirit",
+      "description": "Permanently enchant boots to grant +4 Spirit.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11134,
+              "name": "Lesser Mystic Essence"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 13644,
       "name": "Enchant Boots - Lesser Stamina",
       "description": "Permanently enchant boots to give +4 Stamina.",
@@ -565,6 +612,34 @@
             {
               "id": 11083,
               "name": "Item #11083"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7867,
+      "name": "Enchant Boots - Minor Agility",
+      "description": "Permanently enchant boots to grant +3 Agility.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 10940,
+              "name": "Strange Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 10998,
+              "name": "Lesser Astral Essence"
             }
           ]
         }
@@ -667,6 +742,34 @@
             {
               "id": 12361,
               "name": "Item #12361"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20024,
+      "name": "Enchant Boots - Spirit",
+      "description": "Permanently enchant boots to grant +5 Spirit.",
+      "isEnchant": true,
+      "categoryID": 2500,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Greater Eternal Essence"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 16202,
+              "name": "Lesser Eternal Essence"
             }
           ]
         }
@@ -936,6 +1039,25 @@
       ]
     },
     {
+      "id": 13536,
+      "name": "Enchant Bracer - Lesser Strength",
+      "description": "Permanently enchant bracers to grant +4 Strength.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Soul Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 7779,
       "name": "Enchant Bracer - Minor Agility",
       "description": "Permanently enchant bracers so they increase the wearer's Agility by 3.",
@@ -1166,6 +1288,34 @@
             {
               "id": 16203,
               "name": "Item #16203"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20009,
+      "name": "Enchant Bracer - Superior Spirit",
+      "description": "Permanently enchant bracers to grant +9 Spirit.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 16202,
+              "name": "Lesser Eternal Essence"
+            }
+          ]
+        },
+        {
+          "quantity": 7,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Dream Dust"
             }
           ]
         }
@@ -2635,6 +2785,43 @@
       ]
     },
     {
+      "id": 13915,
+      "name": "Enchant Weapon - Demonslaying",
+      "description": "Permanently enchant a melee weapon to occasionally deal 100 Holy damage to demons and stun them for 5 sec.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11177,
+              "name": "Small Radiant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Dream Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 9224,
+              "name": "Potion of Demon Slaying"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 13898,
       "name": "Enchant Weapon - Fiery Weapon",
       "description": "Permanently enchant a melee weapon to often strike for 40 additional fire damage.",
@@ -3101,6 +3288,80 @@
             {
               "id": 16203,
               "name": "Item #16203"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20033,
+      "name": "Enchant Weapon - Unholy Weapon",
+      "description": "Permanently enchant a melee weapon to occasionally reduce the target's melee damage by 15 for 12 sec.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 14344,
+              "name": "Large Brilliant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 12808,
+              "name": "Essence of Undeath"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21931,
+      "name": "Enchant Weapon - Winter's Might",
+      "description": "Permanently enchant a weapon to grant up to +15 Frost spell damage.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11135,
+              "name": "Greater Mystic Essence"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Vision Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11139,
+              "name": "Large Glowing Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 3819,
+              "name": "Wintersbite"
             }
           ]
         }
