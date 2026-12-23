@@ -10,7 +10,7 @@
   "skill": 300,
   "maxSkill": 300,
   "gearUpdated": 1797917272,
-  "recipesUpdated": 1798005085,
+  "recipesUpdated": 1798005250,
   "recipes": [
     {
       "id": 1249114,
@@ -2015,6 +2015,34 @@
       ]
     },
     {
+      "id": 13868,
+      "name": "Enchant Gloves - Advanced Herbalism",
+      "description": "Permanently enchant gloves to grant +5 Herbalism skill.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Vision Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 8838,
+              "name": "Sungrass"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 13841,
       "name": "Enchant Gloves - Advanced Mining",
       "description": "Permanently enchant gloves to grant +5 Mining skill.",
@@ -2112,6 +2140,34 @@
             {
               "id": 16204,
               "name": "Illusion Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13617,
+      "name": "Enchant Gloves - Herbalism",
+      "description": "Permanently enchant gloves to grant +2 Herbalism skill.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11083,
+              "name": "Soul Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 3356,
+              "name": "Kingsblood"
             }
           ]
         }
@@ -3057,6 +3113,43 @@
             {
               "id": 11084,
               "name": "Item #11084"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20032,
+      "name": "Enchant Weapon - Lifestealing",
+      "description": "Permanently enchant a melee weapon to occasionally drain 30 health from the enemy and restore it to the wielder.",
+      "isEnchant": true,
+      "categoryID": 2502,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 14344,
+              "name": "Large Brilliant Shard"
+            }
+          ]
+        },
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 12808,
+              "name": "Essence of Undeath"
+            }
+          ]
+        },
+        {
+          "quantity": 6,
+          "choices": [
+            {
+              "id": 12803,
+              "name": "Living Essence"
             }
           ]
         }
