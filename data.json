@@ -10,8 +10,36 @@
   "skill": 300,
   "maxSkill": 300,
   "gearUpdated": 1797917272,
-  "recipesUpdated": 1798005250,
+  "recipesUpdated": 1798133981,
   "recipes": [
+    {
+      "id": 1263056,
+      "name": "Arcane Salvager",
+      "description": "Set up at a campfire to improve disenchanting and gain the benefits of an Enchanted Lute.",
+      "isEnchant": false,
+      "categoryID": 2514,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11137,
+              "name": "Vision Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11174,
+              "name": "Lesser Nether Essence"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": 1249114,
       "name": "Dormant Heart of the Mountain",
@@ -845,6 +873,25 @@
             {
               "id": 11176,
               "name": "Dream Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20008,
+      "name": "Enchant Bracer - Greater Intellect",
+      "description": "Permanently enchant bracers to grant +7 Intellect.",
+      "isEnchant": true,
+      "categoryID": 2496,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 16202,
+              "name": "Lesser Eternal Essence"
             }
           ]
         }
