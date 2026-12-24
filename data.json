@@ -246,6 +246,34 @@
       ]
     },
     {
+      "id": 20036,
+      "name": "Enchant 2H Weapon - Major Intellect",
+      "description": "Permanently enchant a two-handed melee weapon to grant +9 Intellect.",
+      "isEnchant": true,
+      "categoryID": 2501,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 12,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Greater Eternal Essence"
+            }
+          ]
+        },
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 14344,
+              "name": "Large Brilliant Shard"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 20035,
       "name": "Enchant 2H Weapon - Major Spirit",
       "description": "Permanently enchant a two-handed melee weapon to grant +9 Spirit.",
@@ -1491,6 +1519,25 @@
       ]
     },
     {
+      "id": 7776,
+      "name": "Enchant Chest - Lesser Intellect",
+      "description": "Permanently enchant chest armor to grant +3 Intellect.",
+      "isEnchant": true,
+      "categoryID": 2495,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 10938,
+              "name": "Lesser Magic Essence"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 7748,
       "name": "Enchant Chest - Lesser Stamina",
       "description": "Permanently enchant a piece of chest armor so that it increases the Stamina of the wearer by 3.",
@@ -1846,6 +1893,70 @@
       ]
     },
     {
+      "id": 20014,
+      "name": "Enchant Cloak - Greater Resistance",
+      "description": "Permanently enchant a cloak to increase resistance to all schools of magic by 5.",
+      "isEnchant": true,
+      "categoryID": 2506,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 16202,
+              "name": "Lesser Eternal Essence"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7081,
+              "name": "Breath of Wind"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7075,
+              "name": "Core of Earth"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7079,
+              "name": "Globe of Water"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7077,
+              "name": "Heart of Fire"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7972,
+              "name": "Ichor of Undeath"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 13882,
       "name": "Enchant Cloak - Lesser Agility",
       "description": "Permanently enchant a cloak to give 3 Agility.",
@@ -2136,6 +2247,34 @@
         },
         {
           "quantity": 2,
+          "choices": [
+            {
+              "id": 16204,
+              "name": "Illusion Dust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20013,
+      "name": "Enchant Gloves - Greater Strength",
+      "description": "Permanently enchant gloves to grant +10 Strength.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 4,
+          "choices": [
+            {
+              "id": 16203,
+              "name": "Greater Eternal Essence"
+            }
+          ]
+        },
+        {
+          "quantity": 4,
           "choices": [
             {
               "id": 16204,
@@ -4103,6 +4242,43 @@
             {
               "id": 11137,
               "name": "Item #11137"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15596,
+      "name": "Smoking Heart of the Mountain",
+      "description": "Bind-on-pickup trinket. Increases armor by 520 for 20 seconds on use.",
+      "isEnchant": false,
+      "categoryID": 2510,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 11382,
+              "name": "Blood of the Mountain"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 7078,
+              "name": "Essence of Fire"
+            }
+          ]
+        },
+        {
+          "quantity": 3,
+          "choices": [
+            {
+              "id": 14343,
+              "name": "Small Brilliant Shard"
             }
           ]
         }
