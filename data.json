@@ -10,7 +10,7 @@
   "skill": 300,
   "maxSkill": 300,
   "gearUpdated": 1797917272,
-  "recipesUpdated": 1798133981,
+  "recipesUpdated": 1798138759,
   "recipes": [
     {
       "id": 1263056,
@@ -2223,6 +2223,34 @@
             {
               "id": 6037,
               "name": "Truesilver Bar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1248528,
+      "name": "Enchant Gloves - Advanced Skinning",
+      "description": "Permanently enchant gloves to grant +10 Skinning skill.",
+      "isEnchant": true,
+      "categoryID": 2497,
+      "materialsKnown": true,
+      "materials": [
+        {
+          "quantity": 2,
+          "choices": [
+            {
+              "id": 11176,
+              "name": "Dream Dust"
+            }
+          ]
+        },
+        {
+          "quantity": 1,
+          "choices": [
+            {
+              "id": 15407,
+              "name": "Cured Rugged Hide"
             }
           ]
         }
