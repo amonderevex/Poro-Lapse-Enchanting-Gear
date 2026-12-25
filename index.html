@@ -172,6 +172,8 @@ select{min-width:178px}
 .suggestion-count{font-size:13px;color:var(--sage);font-weight:550}
 .suggested-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px 20px}
 .suggested-list .recipe-group{margin:0}
+.other-options summary{cursor:pointer;padding:12px 14px;color:#c1e9dc;font-size:14px;font-weight:600;border-top:1px solid var(--line)}
+.other-options summary:hover,.other-options summary:focus-visible{background:#29433b;color:white}
 .suggested-link{min-height:68px;gap:11px;align-items:center;padding:10px 13px}
 .suggested-detail{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .suggested-detail .recipe-name{font-weight:550;color:var(--ink);font-size:14px}
@@ -828,6 +830,65 @@ function classRules(classKey,specKey,tier){
 }
 
 const normalizeRecipeName=n=>String(n||"").toLowerCase().replace(/^enchant\s+/,"").replace(/\s+/g," ").replace(/spellpower/g,"spell power").trim();
+// Compare learned ranks across all tiers without replacing the selected tier's picks.
+function enchantFamily(name){
+ return normalizeRecipeName(name).replace(/ - (?:inferior|minor|lesser|greater|superior|major|mighty|advanced) /," - ").replace(/ - deflect$/," - deflection").replace(/^cloak - protection$/,"cloak - defense");
+}
+function includeAlternatives(groups,known,classKey,specKey){
+ const profile=classProfiles[classKey]?.specs[specKey];if(!profile)return;
+ const families=new Set();
+ for(const tier of ["early","mid","end"]){
+  for(const entry of classRules(classKey,specKey,tier)){
+   for(const [name] of entry.options)families.add(enchantFamily(name));
+  }
+ }
+ const {role,mode}=profile;
+ const allow=(...names)=>names.forEach(n=>families.add(enchantFamily(n)));
+ allow("Chest - Stamina","Boots - Stamina","Bracer - Stamina","Cloak - Defense","Cloak - Resistance","Chest - Stats");
+ if(role==="healer"&&mode!=="holyPaladin")allow("2H Weapon - Intellect");
+ if(role==="healer"&&!["holyPaladin","shamanHeal"].includes(mode))allow("2H Weapon - Spirit","Boots - Spirit");
+ if(classKey==="shaman")allow("Shield - Stamina");
+ if(role==="physical"&&!["ranged","cat"].includes(mode))allow("Weapon - Lifestealing","Weapon - Unholy Weapon","Weapon - Icy Chill");
+ if(classKey==="mage")allow("Weapon - Winter's Might");
+ const cost=e=>estimateCost(e.recipe)??Infinity;
+ for(const recipe of known.values()){
+  const slot=category(recipe),family=enchantFamily(recipe.name);
+  const utility=/^gloves - (skinning|mining|fishing|herbalism)$/.test(family);
+  const situational=/^cloak - (fire|shadow) resistance$/.test(family)
+   ||(slot==="Weapon"&&families.has("weapon - striking")&&/slayer|slaying/.test(family))
+   ||(slot==="Shield"&&families.has("shield - stamina")&&["shield - protection","shield - spirit"].includes(family));
+  if(!utility&&!situational&&!families.has(family))continue;
+  if(!groups.has(slot))groups.set(slot,[]);
+  const rows=groups.get(slot);
+  if(rows.some(e=>e.recipe.id===recipe.id))continue;
+  const label=utility?"Profession bonus":situational?"Situational":family==="weapon - winter's might"?"Frost spells only":"Alternative";
+  rows.push({recipe,effect:"",why:[label],extra:true,comparable:label==="Alternative"});
+ }
+ for(const rows of groups.values()){
+  const choices=rows.filter(e=>!e.extra||e.comparable).sort((a,b)=>cost(a)-cost(b));
+  const picks=choices.filter(e=>!e.extra);
+  // Keep the cheapest rank of each recommended stat visible, even when
+  // a different stat in the same slot costs less.
+  function showLowest(options,label){
+   const low=options[0];
+   if(!low||!Number.isFinite(cost(low))||!options.some(e=>Number.isFinite(cost(e))&&cost(e)>cost(low)))return;
+   const visible=options.find(e=>!e.extra&&cost(e)===cost(low));
+   if(visible){
+    if(label==="Lowest estimated cost"&&!visible.why.includes(label))visible.why.unshift(label);
+   }else{
+    low.extra=false;low.why=[label];
+   }
+  }
+  if(picks.length){
+   showLowest(choices,"Lowest estimated cost");
+   for(const pick of picks){
+    const family=enchantFamily(pick.recipe.name);
+    showLowest(choices.filter(e=>enchantFamily(e.recipe.name)===family),"Lower-cost rank");
+   }
+  }
+  rows.sort((a,b)=>Number(!!a.extra)-Number(!!b.extra)||(a.extra?cost(a)-cost(b):cost(b)-cost(a))||a.recipe.name.localeCompare(b.recipe.name));
+ }
+}
 function resolveSuggestions(classKey,specKey,tier,recipes){
  const known=new Map(recipes.filter(r=>r.isEnchant||/^enchant\b/i.test(r.name)).map(r=>[normalizeRecipeName(r.name),r]));
  const chosen=new Map(),groups=new Map();
@@ -840,7 +901,8 @@ function resolveSuggestions(classKey,specKey,tier,recipes){
    if(!groups.has(entry.slot))groups.set(entry.slot,[]);groups.get(entry.slot).push(resolved);break
   }
  }
- return {groups,count:chosen.size}
+ includeAlternatives(groups,known,classKey,specKey);
+ return {groups,count:[...groups.values()].reduce((n,r)=>n+r.length,0)}
 }
 let previousClass=null;
 function updateSuggestionControls(){
@@ -874,18 +936,26 @@ function renderSuggestions(){
  }
  const count=[...groups.values()].reduce((n,rows)=>n+rows.length,0);
  text($("suggestionCount"),count+" learned "+(count===1?"enchant":"enchants")+" · "+classProfiles[suggestionClass].name+" · "+currentProfile().label+" · Level "+levelNames[suggestionTier]);
- text($("tierExplanation"),currentProfile().note+" "+{early:"Keep spending low on gear you will replace quickly.",mid:"Choose good-value upgrades for gear you will keep for several levels.",end:"Prioritize lasting pre-raid or raid gear; strongest suitable options Poro currently knows."}[suggestionTier]);
+ text($("tierExplanation"),currentProfile().note+" "+{early:"Keep spending low on gear you will replace quickly.",mid:"Choose good-value upgrades for gear you will keep for several levels.",end:"Prioritize lasting pre-raid or raid gear; strongest suitable options Poro currently knows."}[suggestionTier]+" Open More options to compare other ranks and situational enchants.");
  if(!count){empty(out,"No matching suggested enchants",q||filter?"Try another search or select All categories.":"Poro will have more options as new recipes are learned.");return}
  for(const slot of groupOrder){
   if(!groups.has(slot))continue;
   const section=el("section","recipe-group suggestion-group");section.append(el("h2","group-title",slot));
-  for(const entry of groups.get(slot)){
+  const rows=groups.get(slot),extras=rows.filter(e=>e.extra);
+  const more=el("details","other-options");
+  const onlyExtras=extras.length===rows.length;
+  const cheapest=extras.find(e=>e.comparable&&estimateCost(e.recipe)!==null);
+  const from=onlyExtras&&cheapest?" · from ≈ "+goldText(estimateCost(cheapest.recipe)):"";
+  more.append(el("summary","","More options ("+extras.length+")"+from));
+  more.open=!!q||!!filter;
+  for(const entry of rows){
    const r=entry.recipe,a=link("spell",r.id,"");a.className="recipe-link suggested-link";applyRecipeGrade(a,r);
    const effect=recipeEffect(r)||entry.effect,details=el("div","suggested-detail");details.append(el("span","recipe-name",r.name.replace(/^Enchant\s+/i,"")),effectLine(r,effect,"suggested-effect"),el("span","suggested-why",entry.why.join(" / ")));
    a.append(iconTile(recipeIcon(r),"✦","recipe-icon"),details,priceLabel(r));
    a.setAttribute("aria-label",r.name+" — "+effect+"; "+entry.why.join(" / ")+priceAria(r)+"; view on Wowhead");
-   attachTooltip(a,a,()=>showRecipeTooltip(r,a));section.append(a)
+   attachTooltip(a,a,()=>showRecipeTooltip(r,a));(entry.extra?more:section).append(a)
   }
+  if(extras.length)section.append(more);
   out.append(section)
  }
 }
